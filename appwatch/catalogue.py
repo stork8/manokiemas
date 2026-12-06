@@ -12,7 +12,12 @@ KINDS = ("delegated", "application")
 GUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 KNOWN_RULES = ("allowedToCreateApps_is_false", "user_consent_not_legacy",
                "admin_consent_workflow_enabled")
-REVOKE_SECTIONS = ("open", "disable_signin", "delete_app", "microsoft_owned", "after", "advanced")
+REVOKE_SECTIONS = ("open", "disable_signin", "delete_app", "after", "advanced",
+                   "microsoft_owned_note", "microsoft_admin_tool")
+KNOWN_ADMIN_TOOL_IDS = {
+    "14d82eec-204b-4c2f-b7e8-296a70dab67e",  # Graph Command Line Tools
+    "de8bc8b5-d9f9-48b1-a8ad-b748da725064",  # Graph Explorer
+}
 KNOWN_MS_TENANTS = {
     "f8cdef31-a31e-4b4a-93e4-5f571e91255a",  # Microsoft Services
     "72f988bf-86f1-41af-91ab-2d7cd011db47",  # Microsoft
@@ -35,12 +40,20 @@ class Catalogue:
     risk_levels: dict
     microsoft_tenant_ids: frozenset = frozenset()
     microsoft_tenants: list = field(default_factory=list)
+    microsoft_admin_tool_ids: frozenset = frozenset()
+    microsoft_admin_tools: list = field(default_factory=list)
     raw: dict = field(default_factory=dict, repr=False)
 
     def is_microsoft_owned(self, app) -> bool:
         """True if appOwnerOrganizationId is a documented Microsoft first-party tenant."""
         tid = (getattr(app, "app_owner_organization_id", None) or "").lower()
         return tid in self.microsoft_tenant_ids
+
+    def is_microsoft_admin_tool(self, app) -> bool:
+        """True if the app is Microsoft-owned and its appId is on the admin-tools allowlist."""
+        if not self.is_microsoft_owned(app):
+            return False
+        return (getattr(app, "app_id", "") or "").lower() in self.microsoft_admin_tool_ids
 
     def permission(self, name):
         return self.permissions.get(name)
@@ -175,6 +188,33 @@ def validate(raw: dict) -> list:
     missing = KNOWN_MS_TENANTS - ids
     if missing:
         errors.append("microsoft-tenants.json: missing documented tenant id(s): " + ", ".join(sorted(missing)))
+
+    at = raw.get("microsoft_admin_tools", {})
+    if at.get("licence") != "CC-BY-4.0":
+        errors.append("microsoft-admin-tools.json: licence must be CC-BY-4.0")
+    tool_ids = set()
+    for i, tool in enumerate(at.get("apps", [])):
+        where = f"microsoft-admin-tools[{i}]({tool.get('name', '?')})"
+        aid = (tool.get("appId") or "").lower()
+        if not GUID_RE.match(aid):
+            errors.append(f"{where}: appId must be a GUID")
+            continue
+        if aid in tool_ids:
+            errors.append(f"{where}: duplicate appId")
+        tool_ids.add(aid)
+        if not tool.get("name"):
+            errors.append(f"{where}: name missing")
+        sources = tool.get("sources") or []
+        if not sources:
+            errors.append(f"{where}: at least one source is required")
+        for j, src in enumerate(sources):
+            if not str(src.get("url", "")).startswith("https://learn.microsoft.com/"):
+                errors.append(f"{where}.sources[{j}]: url must link to Microsoft Learn")
+            if not (src.get("what") or "").strip():
+                errors.append(f"{where}.sources[{j}]: what is missing")
+    missing_tools = KNOWN_ADMIN_TOOL_IDS - tool_ids
+    if missing_tools:
+        errors.append("microsoft-admin-tools.json: missing documented appId(s): " + ", ".join(sorted(missing_tools)))
     return errors
 
 
@@ -186,6 +226,7 @@ def load_catalogue(directory: Path = CATALOGUE_DIR, strict: bool = True) -> Cata
         "consent": _read(directory / "consent-settings.json"),
         "revoke": _read(directory / "revoke-steps.json"),
         "microsoft_tenants": _read(directory / "microsoft-tenants.json"),
+        "microsoft_admin_tools": _read(directory / "microsoft-admin-tools.json"),
     }
     errors = validate(raw)
     if errors and strict:
@@ -203,5 +244,11 @@ def load_catalogue(directory: Path = CATALOGUE_DIR, strict: bool = True) -> Cata
             if t.get("id")
         ),
         microsoft_tenants=raw.get("microsoft_tenants", {}).get("tenants", []),
+        microsoft_admin_tool_ids=frozenset(
+            (t.get("appId") or "").lower()
+            for t in raw.get("microsoft_admin_tools", {}).get("apps", [])
+            if t.get("appId")
+        ),
+        microsoft_admin_tools=raw.get("microsoft_admin_tools", {}).get("apps", []),
         raw=raw,
     )

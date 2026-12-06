@@ -82,5 +82,10 @@
   "readonly_line": "This kit only reads policy and settings. It changes nothing.",
   "section_consent_question": "Can staff connect apps on their own?",
   "publisher_microsoft": "Made by Microsoft",
-  "label_advanced": "Optional, advanced"
+  "label_advanced": "Optional, advanced",
+  "label_microsoft_leave_alone": "Do not switch this off",
+  "label_ask_it_helper": "Ask your IT helper first",
+  "inv_microsoft_owned_note": "Microsoft's own service — do not turn it off; that can break email or sign-in.",
+  "inv_microsoft_admin_tool_note": "Microsoft admin or developer tool. Ask your IT helper first before changing access.",
+  "section_microsoft_apps": "Microsoft-owned apps in this snapshot"
 }

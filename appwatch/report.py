@@ -102,21 +102,45 @@ def _escape(s: str) -> str:
     return escape(s, quote=True)
 
 
+# Kinds of removal advice. Generic Microsoft-owned apps must not be offered disable/delete.
+THIRD_PARTY = "third_party"
+MS_ADMIN_TOOL = "microsoft_admin_tool"
+MS_OWNED = "microsoft_owned"
+
+
+def revoke_kind(catalogue: Catalogue, app) -> str:
+    if catalogue.is_microsoft_admin_tool(app):
+        return MS_ADMIN_TOOL
+    if catalogue.is_microsoft_owned(app):
+        return MS_OWNED
+    return THIRD_PARTY
+
+
 def revoke_guide(catalogue: Catalogue, t: Translator, app, html: bool = False):
-    """Return (main_steps, advanced_steps) in the report language."""
+    """Return (kind, heading, steps, advanced) in the report language.
+
+    Generic Microsoft-owned apps get a safety note and no disable/delete steps.
+    Allowlisted Microsoft admin/developer tools get cautious, non-disable advice.
+    Third-party apps keep disable, then delete, then the consent-settings warning.
+    """
     steps = catalogue.revoke["steps"]
     name = app.name
-    microsoft_owned = catalogue.is_microsoft_owned(app)
+    kind = revoke_kind(catalogue, app)
+    if kind == MS_OWNED:
+        return kind, t("label_microsoft_leave_alone"), list(steps["microsoft_owned_note"][t.lang]), []
+    if kind == MS_ADMIN_TOOL:
+        body = [s.replace("{app}", name) for s in steps["microsoft_admin_tool"][t.lang]]
+        return kind, t("label_ask_it_helper"), body, []
     out = [s.replace("{app}", name) for s in steps["open"][t.lang]]
     out.extend(steps["disable_signin"][t.lang])
-    if microsoft_owned:
-        out.extend(steps["microsoft_owned"][t.lang])
-    else:
-        out.extend(steps["delete_app"][t.lang])
+    out.extend(steps["delete_app"][t.lang])
     out.extend(steps["after"][t.lang])  # may contain {consent_link}
-    advanced = list(steps["advanced"][t.lang])
-    return out, advanced
+    return kind, t("label_revoke"), out, list(steps["advanced"][t.lang])
 
 
-def revoke_links(catalogue: Catalogue) -> list:
-    return list(catalogue.revoke.get("basis", {}).get("urls", []))
+def revoke_links(catalogue: Catalogue, kind: str = THIRD_PARTY) -> list:
+    basis = catalogue.revoke.get("basis", {})
+    by_kind = basis.get("urlsByKind") or {}
+    if kind in by_kind:
+        return list(by_kind[kind])
+    return list(basis.get("urls", []))

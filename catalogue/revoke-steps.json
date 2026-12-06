@@ -7,8 +7,25 @@
       "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal",
       "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal",
       "https://learn.microsoft.com/en-us/entra/identity-platform/howto-remove-app",
-      "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in"
-    ]
+      "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in",
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+      "https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users",
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties"
+    ],
+    "urlsByKind": {
+      "third_party": [
+        "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal",
+        "https://learn.microsoft.com/en-us/entra/identity-platform/howto-remove-app",
+        "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions"
+      ],
+      "microsoft_admin_tool": [
+        "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+        "https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users",
+        "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties"
+      ],
+      "microsoft_owned": []
+    }
   },
   "steps": {
     "open": {
@@ -39,14 +56,6 @@
         "Pagrindinis taisymas, tame pačiame Properties puslapyje: pasirinkite Delete, tada Yes, kad patvirtintumėte. Taip įmonės programėlė pašalinama iš jūsų organizacijos. Oficialus nurodymas: norint atimti programėlei suteiktą prieigą, administratorius turi pašalinti jos tarnybos objektą (įmonės programėlę). Ištrinta programėlė 30 dienų lieka šiukšliadėžėje, tad persigalvoję galite ją atkurti."
       ]
     },
-    "microsoft_owned": {
-      "en": [
-        "This is a Microsoft first-party app. Microsoft does not let you delete first-party apps from the admin centre. Review whether someone you trust is using it. The reversible sign-in setting above may still be worth trying; we have not tested that setting on a first-party app."
-      ],
-      "lt": [
-        "Tai pirmoji „Microsoft“ programėlė. „Microsoft“ neleidžia tokių programėlių ištrinti administravimo centre. Pasitikrinkite, ar ja naudojasi jums patikimas žmogus. Grįžtamą prisijungimo nustatymą aukščiau vis tiek verta pabandyti; šio nustatymo pirmosios šalies programėlėje nesame išbandę."
-      ]
-    },
     "after": {
       "en": [
         "Staff can approve the app again unless you also fix who is allowed to connect apps. See {consent_link}."
@@ -61,6 +70,30 @@
       ],
       "lt": [
         "IT pagalbininkas gali atskirus leidimus šalinti per „Microsoft Graph“ ar „PowerShell“. Jei įmonės programėlę ištrinate, to daryti nereikia."
+      ]
+    },
+    "microsoft_owned_note": {
+      "en": [
+        "This is one of Microsoft's own services. The permission is explained above. Do not turn off sign-in or delete this app. Switching off the wrong Microsoft service can break email, Teams or sign-in for the whole organisation."
+      ],
+      "lt": [
+        "Tai viena iš pačios „Microsoft“ paslaugų. Leidimas paaiškintas aukščiau. Neišjunkite prisijungimo ir šios programėlės netrinkite. Išjungus netinkamą „Microsoft“ paslaugą galima sugadinti paštą, „Teams“ ar prisijungimą visai organizacijai."
+      ]
+    },
+    "microsoft_admin_tool": {
+      "en": [
+        "Ask your IT helper first. This is a Microsoft admin or developer tool, not Outlook or Teams, but changing it carelessly can still lock your IT helper out.",
+        "Open the app in the Entra admin centre (Entra ID > Enterprise apps > All applications > this app). Select Permissions and review who approved it on the User consent and Admin consent tabs.",
+        "If you need to take away access: on the Admin consent tab you can revoke a grant that applies to the whole organisation. The admin centre cannot remove a single person's own approval on the User consent tab — an IT helper would need to do that.",
+        "To limit who can use the tool, without turning it off for everyone: select Properties, set “Assignment required?” to Yes, select Save, then under Users and groups assign only the people who should use it.",
+        "Do not set “Enabled for users to sign-in?” to No for this app. That would stop the whole organisation, including IT helpers, from using it."
+      ],
+      "lt": [
+        "Pirmiausia pasitarkite su IT pagalbininku. Tai „Microsoft“ administravimo ar programuotojų įrankis, ne „Outlook“ ar „Teams“, bet neatsargiai pakeitus galima užrakinti ir IT pagalbininką.",
+        "Atidarykite programėlę „Entra“ administravimo centre (Entra ID > Enterprise apps > All applications > ši programėlė). Pasirinkite Permissions ir skirtukuose User consent ir Admin consent peržiūrėkite, kas ją patvirtino.",
+        "Jei reikia atimti prieigą: skirtuke Admin consent galite atšaukti visai organizacijai galiojantį leidimą. Administravimo centre vieno žmogaus suteikto patvirtinimo skirtuke User consent pašalinti negalima — tai turėtų padaryti IT pagalbininkas.",
+        "Norėdami apriboti, kas gali įrankiu naudotis, jo neišjungdami visiems: pasirinkite Properties, nustatykite „Assignment required?“ į Yes, spauskite Save, tada skiltyje Users and groups priskirkite tik tuos žmones, kurie turi juo naudotis.",
+        "Nenustatykite šiai programėlei „Enabled for users to sign-in?“ į No. Tai sustabdytų visos organizacijos, įskaitant IT pagalbininkus, naudojimąsi ja."
       ]
     }
   }

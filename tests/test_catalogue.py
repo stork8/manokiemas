@@ -15,7 +15,8 @@ def raw():
     return {k: json.loads((CATALOGUE_DIR / f).read_text(encoding="utf-8")) for k, f in (
         ("permissions", "permissions.json"), ("apps", "apps.json"),
         ("consent", "consent-settings.json"), ("revoke", "revoke-steps.json"),
-        ("microsoft_tenants", "microsoft-tenants.json"))}
+        ("microsoft_tenants", "microsoft-tenants.json"),
+        ("microsoft_admin_tools", "microsoft-admin-tools.json"))}
 
 
 def test_catalogue_is_valid(catalogue):
@@ -72,6 +73,8 @@ def test_every_entry_has_en_and_lt(catalogue):
     (lambda r: r["consent"]["derivedFrom"].update(name="Someone"), "ScubaGear"),
     (lambda r: r["revoke"]["steps"]["open"].update(lt=[]), "revoke.steps.open.lt"),
     (lambda r: r["microsoft_tenants"]["tenants"].pop(0), "missing documented tenant"),
+    (lambda r: r["microsoft_admin_tools"]["apps"].pop(0), "missing documented appId"),
+    (lambda r: r["microsoft_admin_tools"]["apps"][0].update(sources=[]), "at least one source"),
 ])
 def test_schema_validation_catches_problems(mutate, needle):
     r = raw()
@@ -99,3 +102,34 @@ def test_microsoft_tenant_list(catalogue):
     for ten in catalogue.microsoft_tenants:
         assert ten["sources"]
         assert all(src["url"].startswith("https://learn.microsoft.com/") for src in ten["sources"])
+
+
+def _app(app_id, name, owner):
+    from appwatch.snapshot import AppInfo
+    return AppInfo(app_id=app_id, sp_id="sp", name=name, publisher="x",
+                   verified_publisher=None, account_enabled=True,
+                   app_owner_organization_id=owner)
+
+
+def test_microsoft_admin_tool_allowlist(catalogue):
+    cli = _app("14d82eec-204b-4c2f-b7e8-296a70dab67e",
+               "Microsoft Graph Command Line Tools",
+               "72f988bf-86f1-41af-91ab-2d7cd011db47")
+    graph = _app("00000003-0000-0000-c000-000000000000", "Microsoft Graph",
+                 "f8cdef31-a31e-4b4a-93e4-5f571e91255a")
+    explorer = _app("de8bc8b5-d9f9-48b1-a8ad-b748da725064", "Graph Explorer",
+                    "72f988bf-86f1-41af-91ab-2d7cd011db47")
+    # Same appId as the CLI, but not Microsoft-owned: must not match the allowlist.
+    spoof = _app("14d82eec-204b-4c2f-b7e8-296a70dab67e",
+                 "Microsoft Graph Command Line Tools",
+                 "09a1ddd7-3533-40fd-9dc4-031efa15e100")
+    assert catalogue.is_microsoft_admin_tool(cli)
+    assert catalogue.is_microsoft_admin_tool(explorer)
+    assert catalogue.is_microsoft_owned(graph) and not catalogue.is_microsoft_admin_tool(graph)
+    assert not catalogue.is_microsoft_admin_tool(spoof)
+    ids = catalogue.microsoft_admin_tool_ids
+    assert "14d82eec-204b-4c2f-b7e8-296a70dab67e" in ids
+    assert "de8bc8b5-d9f9-48b1-a8ad-b748da725064" in ids
+    for tool in catalogue.microsoft_admin_tools:
+        assert tool["sources"]
+        assert all(src["url"].startswith("https://learn.microsoft.com/") for src in tool["sources"])

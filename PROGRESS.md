@@ -64,6 +64,31 @@ All times Europe/Vilnius.
      consent; they do not use the exact sentence “this deletes all of its grants”.
   Sample reports regenerated. Tests: 113 passed.
 
+
+- **21:25–21:31** Safety fix from Critic: do not tell admins to turn off sign-in for Microsoft-owned
+  apps by default (disabling the wrong first-party service principal can break email, Teams or
+  sign-in). Three paths, in EN and LT:
+  1) Generic Microsoft-owned apps: the report explains the grant only. No disable or delete steps.
+     A short note says these are Microsoft's own services and switching them off can break email or
+     sign-in. Grounded in official docs that tokens are not issued when “Enabled for users to
+     sign-in?” is No; there is no formal Learn article titled as a blanket “do not disable
+     first-party apps” rule, and Outlook/Teams breakage was not reproduced here.
+  2) Microsoft-owned admin or developer tools, from a small sourced allowlist in
+     `catalogue/microsoft-admin-tools.json` (matched by `appId` *and* a Microsoft owner tenant):
+     Microsoft Graph Command Line Tools (`14d82eec-…`) and Graph Explorer (`de8bc8b5-…`), both
+     documented on Microsoft Learn (checked 6 Dec 2026). Advice is “Ask your IT helper first” /
+     “Pirmiausia pasitarkite su IT pagalbininku”: review who uses it, remove the user's or tenant's
+     delegated grant, or set “Assignment required?”. Tenant-wide disable of sign-in is not the
+     default advice (the text says not to set it to No). Microsoft Graph PowerShell is noted as
+     sharing the Command Line Tools application ID; official Graph PowerShell authentication docs
+     do not state that ID, so the alias is unverified there.
+  3) Third-party apps are unchanged: reversible disable, then delete the enterprise app, then the
+     consent-settings warning. PowerShell remains optional advanced.
+  Tests cover all three paths (generic Microsoft-owned, allowlisted admin tool, third-party).
+  Sample reports regenerated (clinic-week inventory shows the cautious note on Graph Command Line
+  Tools; the generic leave-alone path is covered by tests, not by the week fixtures, which have no
+  non-allowlisted Microsoft-owned client). Tests: 120 passed.
+
 ### Not done / open
 
 - No live sign-in or Graph calls (by design for this phase). The three-scope design
@@ -74,5 +99,8 @@ All times Europe/Vilnius.
 - HTML not yet checked by a person in a browser or with a screen reader.
 - No scheduler or notification delivery.
 - Microsoft first-party tenant list may be incomplete; IDs not confirmed on a live tenant.
-- Delete / disable-sign-in steps not clicked through on a live tenant. Effect on existing tokens
-  after deletion not verified here. Disable-sign-in on first-party Microsoft apps not tested.
+- Delete / disable-sign-in steps (third-party path) not clicked through on a live tenant. Effect
+  on existing tokens after deletion not verified here.
+- Admin-tools allowlist is short and may be incomplete. Graph PowerShell sharing the Command
+  Line Tools application ID is not stated on the official Graph PowerShell authentication page.
+  Assignment-required and grant-revocation steps not clicked through on a live tenant.

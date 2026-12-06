@@ -42,14 +42,27 @@ def render_text(rep: "R.Report", lang: str) -> str:
         for v in f.permissions:
             lines.append(f"    - {v.access.permission} [{R.risk_label(t, v.level)}] {R.explain(rep.catalogue, t, v.access)}")
             lines.append(f"      {t('label_who')}: {R.coverage(t, v.access)}")
-        lines.append(f"    {t('label_revoke')}:")
-        main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
-        for i, step in enumerate(main, 1):
-            lines.append(f"      {i}. {R.fill_consent_link(step, t, html=False)}")
-        if advanced and not rep.catalogue.is_microsoft_owned(f.app):
-            lines.append(f"      {t('label_advanced')}: " + " ".join(advanced))
-        for u in R.revoke_links(rep.catalogue):
-            lines.append(f"      {t('label_guide')}: {u}")
+        kind, heading, main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
+        lines.append(f"    {heading}:")
+        if kind == R.MS_OWNED:
+            for step in main:
+                lines.append(f"      {step}")
+        else:
+            for i, step in enumerate(main, 1):
+                lines.append(f"      {i}. {R.fill_consent_link(step, t, html=False)}")
+            if advanced:
+                lines.append(f"      {t('label_advanced')}: " + " ".join(advanced))
+            for u in R.revoke_links(rep.catalogue, kind):
+                lines.append(f"      {t('label_guide')}: {u}")
+    ms_rows = [r for r in a.inventory
+               if rep.catalogue.is_microsoft_owned(r.app)]
+    if ms_rows:
+        lines += ["", f"-- {t('section_microsoft_apps')} --"]
+        for r in ms_rows:
+            note = (t("inv_microsoft_admin_tool_note")
+                    if rep.catalogue.is_microsoft_admin_tool(r.app)
+                    else t("inv_microsoft_owned_note"))
+            lines.append(f"  {r.app.name} - {R.publisher_text(t, r.app, rep.catalogue)}. {note}")
     if a.other_changes:
         lines += ["", f"-- {t('section_other_changes')} --"]
         for c in a.other_changes:

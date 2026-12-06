@@ -94,17 +94,21 @@ def _finding(rep, t, f):
     if f.context_permissions:
         out.append('<p class="note">' + e(t("label_other_permissions")) + ": " + ", ".join(
             f'<code>{e(v.access.permission)}</code>' for v in f.context_permissions) + "</p>")
-    main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
-    out.append(f'<h4>{e(t("label_revoke"))}</h4><ol class="steps">')
-    for step in main:
-        out.append(f"<li>{R.fill_consent_link(e(step), t, html=True)}</li>")
-    out.append("</ol>")
-    if advanced and not rep.catalogue.is_microsoft_owned(f.app):
-        out.append('<p class="note"><b>' + e(t("label_advanced")) + ":</b> "
-                   + e(" ".join(advanced)) + "</p>")
-    out.append('<p class="note">' + " · ".join(
-        f'<a href="{e(u)}" rel="noopener noreferrer">{e(t("label_guide"))} {i}</a>'
-        for i, u in enumerate(R.revoke_links(rep.catalogue), 1)) + "</p>")
+    kind, heading, main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
+    out.append(f"<h4>{e(heading)}</h4>")
+    if kind == R.MS_OWNED:
+        out.extend(f"<p>{e(step)}</p>" for step in main)
+    else:
+        out.append('<ol class="steps">')
+        for step in main:
+            out.append(f"<li>{R.fill_consent_link(e(step), t, html=True)}</li>")
+        out.append("</ol>")
+        if advanced:
+            out.append('<p class="note"><b>' + e(t("label_advanced")) + ":</b> "
+                       + e(" ".join(advanced)) + "</p>")
+        out.append('<p class="note">' + " · ".join(
+            f'<a href="{e(u)}" rel="noopener noreferrer">{e(t("label_guide"))} {i}</a>'
+            for i, u in enumerate(R.revoke_links(rep.catalogue, kind), 1)) + "</p>")
     out.append("</article>")
     return "\n".join(out)
 
@@ -204,7 +208,12 @@ def render_html(rep: "R.Report", lang: str, alt_lang_href: str | None = None) ->
             f'<code>{e(v.access.permission)}</code> {_badge(t, v.level)} <span class="note">{e(R.coverage(t, v.access))}</span>'
             + (f'<span class="new">{e(t("label_new_marker"))}</span>' if v.is_new and not row.is_new else "")
             for v in row.permissions)
-        parts.append(f"<tr><td>{e(row.app.name)}{new}</td><td>{e(R.publisher_text(t, row.app, rep.catalogue))}</td>"
+        publisher = e(R.publisher_text(t, row.app, rep.catalogue))
+        if rep.catalogue.is_microsoft_admin_tool(row.app):
+            publisher += '<br><span class="note">' + e(t("inv_microsoft_admin_tool_note")) + "</span>"
+        elif rep.catalogue.is_microsoft_owned(row.app):
+            publisher += '<br><span class="note">' + e(t("inv_microsoft_owned_note")) + "</span>"
+        parts.append(f"<tr><td>{e(row.app.name)}{new}</td><td>{publisher}</td>"
                      f"<td>{perms}</td><td>{_badge(t, row.highest_level)}</td></tr>")
     parts.append("</tbody></table>")
 

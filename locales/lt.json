@@ -83,5 +83,10 @@
   "readonly_line": "Ši priemonė tik skaito politiką ir nustatymus. Ji nieko nekeičia.",
   "section_consent_question": "Ar darbuotojai gali patys prijungti programėles?",
   "publisher_microsoft": "Sukurta „Microsoft“",
-  "label_advanced": "Pasirinktinai, pažengusiems"
+  "label_advanced": "Pasirinktinai, pažengusiems",
+  "label_microsoft_leave_alone": "Šios programėlės neišjunkite",
+  "label_ask_it_helper": "Pirmiausia pasitarkite su IT pagalbininku",
+  "inv_microsoft_owned_note": "Pačios „Microsoft“ paslauga — neišjunkite; galima sugadinti paštą ar prisijungimą.",
+  "inv_microsoft_admin_tool_note": "„Microsoft“ administravimo ar programuotojų įrankis. Prieš keisdami prieigą pirmiausia pasitarkite su IT pagalbininku.",
+  "section_microsoft_apps": "Šiame momentiniame vaizde esančios „Microsoft“ programėlės"
 }

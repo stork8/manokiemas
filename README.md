@@ -13,7 +13,7 @@ It answers three questions in plain English and Lithuanian:
    permissions with the previous one (whenever that was taken) and says how many days the gap covers.
 2. **What does it mean?** Each new or widened permission is explained from an open catalogue: what the
    app can now do, whose data it covers, a risk level, and a "do this first" order.
-3. **What do I do?** Click-by-click steps in the Microsoft Entra admin centre to remove the access.
+3. **What do I do?** For third-party apps, click-by-click steps in the Microsoft Entra admin centre to turn off sign-in and remove the access. Microsoft-owned apps are explained, not switched off; a short allowlist of Microsoft admin or developer tools gets cautious advice instead.
 
 It also answers **"Can staff connect apps on their own?"** by checking three tenant settings
 (derived from CISA ScubaGear) and lists every app that currently has access. The kit only reads
@@ -138,12 +138,33 @@ The two IDs in that list are documented on Microsoft Learn (checked 6 Dec 2026):
   ([Azure CLI Graph migration](https://learn.microsoft.com/en-us/cli/azure/microsoft-graph-migration)).
 
 Matching apps are labelled **Made by Microsoft** / **Sukurta „Microsoft“**. Their grants are still
-listed and explained. This list is not claimed to be complete, and the IDs have not been confirmed
-against a live tenant in this prototype (see limits below).
+listed and explained, at a lower priority score. This list is not claimed to be complete, and the IDs
+have not been confirmed against a live tenant in this prototype (see limits below).
+
+The kit does **not** tell an admin to turn off sign-in or delete a Microsoft-owned app by default.
+Official documentation says that setting “Enabled for users to sign-in?” to No means tokens are not
+issued for that application
+([disable user sign-in](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal);
+[application properties](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties)).
+Doing that to the wrong first-party service principal can break email, Teams or sign-in for the whole
+organisation. Microsoft first-party apps also cannot be deleted from the admin centre
+([verify first-party apps](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in);
+[unable to delete an application](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/app-integration/unable-delete-app)).
+
+A short, data-driven allowlist of Microsoft **admin or developer tools** is in
+[`catalogue/microsoft-admin-tools.json`](catalogue/microsoft-admin-tools.json), matched by `appId`
+*and* a Microsoft owner tenant, never by display name. The list currently includes Microsoft Graph
+Command Line Tools (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) and Graph Explorer
+(`de8bc8b5-d9f9-48b1-a8ad-b748da725064`), both documented on the verify-first-party-apps page. The
+same application ID is widely used as the default public client for Microsoft Graph PowerShell; that
+alias is noted in the catalogue, but official Graph PowerShell authentication docs do not state the
+ID (see limits).
 
 ## Removing access
 
-The steps in the report, in this order, are:
+Advice depends on who owns the app:
+
+**Third-party apps** keep this order:
 
 1. A reversible first step: in the Entra admin centre, open the app, go to Properties, set
    “Enabled for users to sign-in?” to No, and Save
@@ -156,11 +177,20 @@ The steps in the report, in this order, are:
 3. A warning that staff can approve the app again unless the consent settings are also fixed, with a
    link to that section of the report.
 
-PowerShell or Microsoft Graph appears only as an optional “advanced” note. Microsoft first-party apps
-cannot be deleted from the admin centre
-([verify first-party apps](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in);
-[unable to delete an application](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/app-integration/unable-delete-app));
-the report says so instead of offering Delete.
+PowerShell or Microsoft Graph appears only as an optional “advanced” note on third-party apps.
+
+**Microsoft-owned apps (default):** the report explains the grant and adds a short note that these are
+Microsoft's own services and that switching them off can break email or sign-in. It shows no disable
+or delete steps.
+
+**Microsoft-owned admin or developer tools (allowlist only):** the report says “Ask your IT helper
+first”, then suggests reviewing who uses the tool and removing the user's or tenant's delegated grant,
+or setting “Assignment required?” to Yes
+([restrict an app to a set of users](https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users);
+[application properties](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties);
+[manage application permissions](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions)).
+It does not recommend turning off sign-in tenant-wide. The admin centre can revoke a tenant-wide
+(admin) grant; official docs say a person's own approval cannot be removed from the User consent tab.
 
 ## Sign-in (not built)
 
@@ -203,11 +233,22 @@ admin-consent click. The kit only reads policy and settings; it changes nothing.
   not been clicked through on a live tenant. Official docs say that removing the enterprise app
   (the service principal) is how you take away an app's access after consent; they do not use the
   exact sentence "this deletes all of its grants". Token lifetime after deletion has not been verified
-  here. Microsoft first-party apps cannot be deleted from the admin centre (documented); whether the
-  reversible sign-in setting works on those apps has not been tested here.
+  here. Microsoft first-party apps cannot be deleted from the admin centre (documented). This kit
+  therefore does not offer disable or delete steps for Microsoft-owned apps. The warning that
+  switching one off can break email, Teams or sign-in is based on the official statement that tokens
+  are not issued when sign-in is disabled; there is no formal Microsoft Learn article titled as a
+  blanket “do not disable first-party apps” rule, and Outlook/Teams breakage has not been reproduced
+  here.
 - **Microsoft first-party tenant IDs.** The two IDs above are documented on Microsoft Learn, but the
   list may not be complete (Microsoft's own table is "some, but not all"). We have not read
   `appOwnerOrganizationId` from a live tenant, so the fixture values follow the documentation rather
   than a captured response. An app from another Microsoft-owned tenant would be labelled unverified.
+- **Microsoft admin-tools allowlist.** Graph Command Line Tools and Graph Explorer application IDs
+  are documented on Microsoft Learn (checked 6 Dec 2026). The list is short and not claimed to be
+  complete. Treating Microsoft Graph PowerShell as the same application ID as Graph Command Line
+  Tools follows common documentation and an Agent 365 CLI Learn page; the official Graph PowerShell
+  authentication commands page does not state that ID, so that alias is unverified there. Assignment
+  required / grant-revocation steps have not been clicked through on a live tenant. Official docs
+  say user consent cannot be revoked from the User consent tab in the portal.
 - The HTML report was checked by automated tests (structure, escaping, content), not yet by a person in
   a browser or with a screen reader.
