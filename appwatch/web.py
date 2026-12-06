@@ -58,8 +58,8 @@ class Ctx:
         qs = "&".join(f"{k}={quote(str(v))}" for k, v in q.items() if v is not None)
         return f"{path}?{qs}"
 
-    def form(self, action, label, cls="", hidden=None, confirm_box=None):
-        fields = f'<input type="hidden" name="csrf" value="{e(self.csrf)}">'
+    def form(self, action, label, cls="", hidden=None, confirm_box=None, method="post"):
+        fields = f'<input type="hidden" name="csrf" value="{e(self.csrf)}">' if method == "post" else ""
         fields += f'<input type="hidden" name="lang" value="{e(self.lang)}">'
         for k, v in (hidden or {}).items():
             fields += f'<input type="hidden" name="{e(k)}" value="{e(str(v))}">'
@@ -67,7 +67,7 @@ class Ctx:
         if confirm_box:
             box = (f'<label class="confirm"><input type="checkbox" name="understood" value="yes" '
                    f'required> <span>{e(confirm_box)}</span></label>')
-        return (f'<form class="inline" method="post" action="{e(action)}">{fields}{box}'
+        return (f'<form class="inline" method="{method}" action="{e(action)}">{fields}{box}'
                 f'<button type="submit" class="{e(cls)}">{e(label)}</button></form>')
 
 
@@ -105,11 +105,32 @@ def action_label(c: Ctx, f, action) -> str:
     if lvl == 3:
         return c.t("wd_btn_guide")
     title = c.tx(c.wd["fixes"][action]["title"])
-    return c.t("wd_btn_fix1", title=title) if lvl == 1 else c.t("wd_btn_fix2", title=title)
+    if lvl == 1:
+        return c.t("wd_btn_fix1", title=title)
+    if not fix_undoable(action):
+        return c.t("wd_btn_fix2_noundo", title=title)
+    return c.t("wd_btn_fix2", title=title)
+
+
+def fix_undoable(action) -> bool:
+    h = HANDLERS.get(action)
+    return True if h is None else h.undoable
+
+
+def vendor_of(c: Ctx) -> str:
+    return "Google" if c.ev and c.ev.latest.provider == "google" else "Microsoft"
+
+
+def plain_permissions(c: Ctx, scope: str) -> list:
+    """Plain-language text for each permission a request names (scopes are joined with ' + ')."""
+    known = c.wd.get("consentScopes", {})
+    return [c.tx(known[x]) if x in known else x for x in (scope or "").split(" + ") if x]
 
 
 def action_control(c: Ctx, f, action, primary=True) -> str:
     cls = "" if primary else "secondary"
+    if level_of(action) == 2 and not fix_undoable(action):
+        cls = (cls + " irreversible").strip()
     if action == "simulate_manual_step":
         return ""  # offered on the guide page only
     if action == "acknowledge":
@@ -119,7 +140,7 @@ def action_control(c: Ctx, f, action, primary=True) -> str:
         gid = action.split(":", 1)[1]
         return f'<a class="btn {cls}" href="{e(c.url(f"/guide/{f.id}/{gid}"))}">{e(action_label(c, f, action))}</a>'
     if lvl == 1:
-        return c.form(c.url(f"/fix/{f.id}/{action}"), action_label(c, f, action), cls)
+        return f'<a class="btn {cls}" href="{e(c.url(f"/consent/{f.id}/{action}"))}">{e(action_label(c, f, action))}</a>'
     return f'<a class="btn {cls}" href="{e(c.url(f"/confirm/{f.id}/{action}"))}">{e(action_label(c, f, action))}</a>'
 
 
@@ -378,6 +399,9 @@ def finding_page(c: Ctx, f) -> str:
         parts.append("</div>")
         lvls = sorted({level_of(a) for a in f.actions if level_of(a)})
         parts.append("<ul class='note'>" + "".join(f"<li>{e(t(f'wd_level_{l}_explain'))}</li>" for l in lvls) + "</ul>")
+        if any(level_of(a) == 2 and not fix_undoable(a) for a in f.actions):
+            parts.append(f'<div class="warnbox irreversible-note"><strong>{e(t("wd_noundo_title"))}.</strong> '
+                         f'{e(t("wd_noundo_text"))}</div>')
     return layout(c, finding_line(c, f), "\n".join(parts))
 
 
@@ -395,11 +419,16 @@ def confirm_page(c: Ctx, plan: dict, flash=None) -> str:
     parts.append("</ul>")
     if meta.get("warning"):
         parts.append(f'<div class="warnbox">{e(c.tx(meta["warning"]))}</div>')
-    parts.append(f"<p>{e(t('wd_can_undo') if plan.get('undoable', True) else t('wd_cannot_undo'))}</p>")
+    if plan.get("undoable", True):
+        parts.append(f"<p>{e(t('wd_can_undo'))}</p>")
+    else:
+        parts.append(f'<div class="warnbox irreversible-note"><strong>{e(t("wd_noundo_title"))}.</strong> '
+                     f'{e(t("wd_noundo_text"))}</div>')
     req = plan.get("request")
     if req:
         parts.append(f'<details><summary>{e(t("wd_tech_details"))}</summary>'
-                     f'<p class="note">{e(t("wd_tech_note"))}</p>'
+                     + (f'<p><strong>{e(t("wd_roles_title"))}:</strong> {e(c.tx(meta["roles"]))}</p>' if meta.get("roles") else "")
+                     + f'<p class="note">{e(t("wd_tech_note"))}</p>'
                      f'<pre>{e(req["method"])} {e(req["path"])}\n{e(json.dumps(req.get("body"), indent=2, ensure_ascii=False))}\n'
                      f'scope: {e(req.get("scope", ""))}</pre></details>')
     parts.append(sources_html(c, meta.get("sources", [])))
@@ -407,10 +436,41 @@ def confirm_page(c: Ctx, plan: dict, flash=None) -> str:
         parts.append(f'<div class="flash err" role="alert">{e(t(plan["blocked"]))}</div>')
         parts.append(f'<p><a class="btn" href="{e(c.url(f"/guide/{f.id}/secdef_with_ca"))}">{e(t("wd_btn_guide"))}</a></p>')
     else:
-        parts.append(c.form(c.url(f"/fix/{f.id}/{fix}"), t("wd_btn_confirm"), "danger",
-                            hidden={"token": plan["token"]}, confirm_box=t("wd_confirm_box"))
+        parts.append(c.form(c.url(f"/consent/{f.id}/{fix}"), c.tx(meta.get("button")) or t("wd_btn_confirm"), "danger",
+                            hidden={"token": plan["token"]}, confirm_box=t("wd_confirm_box"), method="get")
                      + f'<p><a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></p>')
     return layout(c, t("wd_confirm_title", title=c.tx(meta["title"])), "\n".join(parts))
+
+
+def consent_page(c: Ctx, plan: dict) -> str:
+    """A pretend 'Microsoft/Google will now ask you to sign in and approve' step. Clearly
+    labelled as simulated; nothing here contacts any vendor."""
+    t, f, fix = c.t, plan["finding"], plan["fix"]
+    meta, vendor = c.wd["fixes"][fix], vendor_of(c)
+    req = plan.get("request") or {}
+    perms = plain_permissions(c, req.get("scope", ""))
+    back = c.url(f"/confirm/{f.id}/{fix}") if plan["level"] == 2 else c.url(f"/f/{f.id}")
+    hidden = {"consent": "yes"}
+    if plan["level"] == 2:
+        hidden.update(token=plan["token"], understood="yes")
+    parts = [f'<p><a href="{e(back)}">← {e(t("wd_back"))}</a></p>',
+             f'<h1>{e(t("wd_consent_title", vendor=vendor))}</h1>',
+             f'<div class="simulated-banner" role="note"><strong>{e(t("wd_consent_simulated", vendor=vendor))}</strong></div>',
+             f"<p><strong>{e(c.tx(meta['title']))}:</strong> {e(finding_line(c, f))}</p>",
+             f'<div class="fake-dialog" role="group" aria-label="{e(t("wd_consent_dialog", vendor=vendor))}">'
+             f'<p class="fake-title">{e(t("wd_consent_dialog", vendor=vendor))}</p>'
+             f'<p class="note">{e(t("wd_consent_signed_in"))}</p>'
+             f'<p>{e(t("wd_consent_wants"))}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in perms) + "</ul></div>",
+             f'<p class="note">{e(t("wd_consent_once"))}</p>']
+    if not plan.get("undoable", True):
+        parts.append(f'<div class="warnbox irreversible-note"><strong>{e(t("wd_noundo_title"))}.</strong> '
+                     f'{e(t("wd_noundo_text"))}</div>')
+    parts.append(f'<details><summary>{e(t("wd_tech_details"))}</summary>'
+                 f'<p class="note">{e(req.get("scope", ""))}</p></details>')
+    parts.append(c.form(c.url(f"/fix/{f.id}/{fix}"), t("wd_consent_approve"),
+                        "danger" if plan["level"] == 2 else "", hidden=hidden)
+                 + f'<p><a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></p>')
+    return layout(c, t("wd_consent_title", vendor=vendor), "\n".join(parts))
 
 
 def guide_page(c: Ctx, f, gid) -> str:

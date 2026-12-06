@@ -59,7 +59,7 @@ EN_NEG = re.compile(r"\b(not|no|never|cannot|nothing|nobody|without|none|neither
 # Lithuanian words that negate. Every word starting with "ne" or "nė" in the text must be
 # classified below, so a new one cannot slip through unreviewed.
 NEG_LT = {
-    "ne", "nei", "nėra", "negali", "negalima", "neprivalo", "neprivalomas", "nebeprivalo",
+    "ne", "nei", "neišbandėme", "nenurodoma", "nesaugomas", "nesikreipia", "netikrinome", "netyrėme", "nėra", "negali", "negalima", "neprivalo", "neprivalomas", "nebeprivalo",
     "nebegalės", "nebe", "nebeveikia", "nebeveiks", "nebepasieks", "nebepersiunčiama",
     "nebesiunčiami", "nebemažina", "nemažina", "nebeliko", "nebeaktualus", "nebuvo", "nedarė",
     "neatšaukiami", "neišbandyta", "neišjunkite", "neišspręsta", "neištrinama", "neištrindamas",

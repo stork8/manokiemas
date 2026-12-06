@@ -295,5 +295,16 @@
   "wd_f_audit_off": "Audit logging is off: Microsoft is not recording who changes what",
   "wd_reason_audit_logging": "Audit logging is off, so nobody could find out who made a change",
   "wd_note_audit_partial": "This setting is read through Exchange Online PowerShell, not Microsoft Graph. A real version still has to find a way to read it with one sign-in [not tested].",
-  "wd_note_google_audit": "Not checked yet for Google Workspace."
+  "wd_note_google_audit": "Not checked yet for Google Workspace.",
+  "wd_consent_title": "{vendor} will now ask you to sign in and approve",
+  "wd_consent_simulated": "SIMULATED. This demo never contacts {vendor}. A real version would open {vendor}'s own sign-in page in your browser, and the window below would be theirs, not ours.",
+  "wd_consent_dialog": "{vendor} sign-in window (simulated)",
+  "wd_consent_signed_in": "Signed in as an admin of this organisation (simulated).",
+  "wd_consent_wants": "This tool is asking for permission to:",
+  "wd_consent_once": "In the planned real version, this permission is asked for at the moment you click, for this one change only, and is not kept afterwards.",
+  "wd_consent_approve": "Approve (simulated)",
+  "wd_btn_fix2_noundo": "{title}… (cannot be undone)",
+  "wd_roles_title": "Admin role needed (for IT helpers)",
+  "wd_noundo_title": "This cannot be undone",
+  "wd_noundo_text": "Unlike the other fixes, this one has no undo button. The person has to connect the app again themselves."
 }

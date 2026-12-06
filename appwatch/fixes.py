@@ -412,6 +412,7 @@ class RevokeGoogleToken(Handler):
 
 
 class DisableGmailForwarding(Handler):
+    level = 2   # decision.md section 5: only app sign-in and inbox rules are level 1
     files = ("gmailForwarding.json",)
 
     def read(self, d, data):
@@ -532,7 +533,9 @@ def plan(workdir, evaluation, finding_id, fix=None) -> dict:
 
 
 def apply_fix(workdir, evaluation, finding_id, fix=None, confirm=None,
-              clock=changelog.now_local) -> dict:
+              clock=changelog.now_local, consent_step="not_shown") -> dict:
+    """consent_step records how the pretend vendor sign-in was handled: "simulated" when the
+    web page showed it, "not_shown" for the command line (which has no sign-in step)."""
     p = plan(workdir, evaluation, finding_id, fix)
     f, fix, level = p["finding"], p["fix"], p["level"]
     if level == 3:
@@ -547,7 +550,7 @@ def apply_fix(workdir, evaluation, finding_id, fix=None, confirm=None,
     entry = changelog.append(workdir, {
         "action": "fix", "fix": fix, "level": level, "finding": f.id, "kind": f.kind,
         "data": f.data, "before": p["before"], "after": p["after"], "request": p["request"],
-        "undoable": p["undoable"], "simulated": True}, clock)
+        "undoable": p["undoable"], "consentStep": consent_step, "simulated": True}, clock)
     h = HANDLERS[fix]
     h.write(_latest(workdir), f.data, p["after"])
     if h.read(_latest(workdir), f.data) != p["after"]:

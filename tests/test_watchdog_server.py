@@ -85,10 +85,10 @@ def test_wrong_host_is_rejected(site):
 def test_post_needs_csrf_token(site):
     app, get, post = site
     _, html, _ = get("/")
-    fix = link(html, r"/fix/new-app-[a-z0-9]+/disable_app_signin")
-    assert post(fix, lang="en")[0] == 403
-    assert post(fix, lang="en", csrf="wrong")[0] == 403
-    code, loc = post(fix, lang="en", csrf=app.csrf)
+    fix = link(html, r"/consent/new-app-[a-z0-9]+/disable_app_signin").replace("/consent/", "/fix/")
+    assert post(fix, lang="en", consent="yes")[0] == 403
+    assert post(fix, lang="en", csrf="wrong", consent="yes")[0] == 403
+    code, loc = post(fix, lang="en", csrf=app.csrf, consent="yes")
     assert code == 303 and "done=c0001" in loc
 
 
@@ -100,9 +100,10 @@ def test_level2_flow_needs_box_and_token(site):
     assert code == 200 and "What changes for your staff" in page and "14 days" in page
     token = re.search(r'name="token" value="([0-9a-f]+)"', page).group(1)
     fix = confirm.replace("/confirm/", "/fix/")
-    assert "error=wd_err_tick_box" in post(fix, lang="en", csrf=app.csrf, token=token)[1]
-    assert "error=wd_err_stale" in post(fix, lang="en", csrf=app.csrf, token="bad", understood="yes")[1]
-    code, loc = post(fix, lang="en", csrf=app.csrf, token=token, understood="yes")
+    assert "error=wd_err_tick_box" in post(fix, lang="en", csrf=app.csrf, token=token, consent="yes")[1]
+    assert "error=wd_err_stale" in post(fix, lang="en", csrf=app.csrf, token="bad", understood="yes",
+                                        consent="yes")[1]
+    code, loc = post(fix, lang="en", csrf=app.csrf, token=token, understood="yes", consent="yes")
     assert "done=" in loc
     _, html2, _ = get("/")
     assert 'class="num">25<' in html2
@@ -148,8 +149,8 @@ def test_unknown_guide_for_finding_is_404(site):
 def test_undo_from_log(site):
     app, get, post = site
     _, html, _ = get("/")
-    fix = link(html, r"/fix/new-app-[a-z0-9]+/disable_app_signin")
-    post(fix, lang="en", csrf=app.csrf)
+    fix = link(html, r"/consent/new-app-[a-z0-9]+/disable_app_signin").replace("/consent/", "/fix/")
+    post(fix, lang="en", csrf=app.csrf, consent="yes")
     _, log, _ = get("/log")
     assert "/undo/c0001" in log
     code, loc = post("/undo/c0001", lang="en", csrf=app.csrf)

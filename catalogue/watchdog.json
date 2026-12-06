@@ -57,12 +57,16 @@
   "fixes": {
     "disable_app_signin": {
       "title": {"en": "Switch this app off", "lt": "Išjungti šią programėlę"},
+      "button": {"en": "Yes, switch this app off", "lt": "Taip, išjungti šią programėlę"},
+      "roles": {"en": "Application Administrator or Cloud Application Administrator (named on Microsoft's service-principal update page, for multitenant apps).", "lt": "Application Administrator arba Cloud Application Administrator (nurodyta „Microsoft“ service principal atnaujinimo puslapyje, kelių nuomininkų programėlėms)."},
       "does": {"en": "Stops the app from signing in again, so no new sign-ins can happen. Nothing is deleted. We have not confirmed whether access the app already holds keeps working for a while. Undo switches it back on.", "lt": "Neleidžia programėlei prisijungti iš naujo, todėl nauji prisijungimai nebevyks. Niekas neištrinama. Nepatvirtinome, ar jau išduota prieiga dar kurį laiką veikia. Atšaukus ji vėl įjungiama."},
       "staff": {"en": ["People who use this app will see a sign-in error in it.", "Their email and files are not touched."], "lt": ["Šią programėlę naudojantys žmonės joje matys prisijungimo klaidą.", "Jų laiškai ir failai nepaliečiami."]},
       "sources": ["https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal"]
     },
     "delete_app": {
       "title": {"en": "Delete this app", "lt": "Ištrinti šią programėlę"},
+      "button": {"en": "Yes, delete this app", "lt": "Taip, ištrinti šią programėlę"},
+      "roles": {"en": "Security Administrator, Cloud Application Administrator or Application Administrator (named on Microsoft's service-principal delete page). The role needed to restore a deleted app was not checked.", "lt": "Security Administrator, Cloud Application Administrator arba Application Administrator (nurodyta „Microsoft“ service principal ištrynimo puslapyje). Nepatikrinome, kokio vaidmens reikia ištrintai programėlei atkurti."},
       "does": {"en": "Removes the app and its access from your organisation. Microsoft keeps deleted apps for 30 days, so undo can restore it within that time.", "lt": "Pašalina programėlę ir jos prieigą iš jūsų organizacijos. „Microsoft“ ištrintas programėles saugo 30 dienų, todėl per tą laiką atšaukus ją galima atkurti."},
       "staff": {"en": ["Anyone using this app loses it, and has to approve it again if you bring it back.", "After 30 days the deletion is permanent.", "If staff can still connect apps on their own, someone may simply add it again."], "lt": ["Visi, naudojantys šią programėlę, jos netenka, ir jei ją grąžinsite, turės patvirtinti iš naujo.", "Po 30 dienų ištrynimas tampa galutinis.", "Jei darbuotojai vis dar gali patys jungti programėles, kas nors gali ją tiesiog pridėti vėl."]},
       "warning": {"en": "Try 'Switch this app off' first. It is easier to reverse.", "lt": "Pirmiausia pabandykite „Išjungti šią programėlę“. Tai lengviau atšaukti."},
@@ -70,18 +74,24 @@
     },
     "disable_inbox_rule": {
       "title": {"en": "Switch this rule off", "lt": "Išjungti šią taisyklę"},
+      "button": {"en": "Yes, switch this rule off", "lt": "Taip, išjungti šią taisyklę"},
+      "roles": {"en": "Microsoft's message-rule page names no Entra role. Changing another person's rules needs access to their mailbox; we have not tested how that works with one admin sign-in.", "lt": "„Microsoft“ pašto taisyklių puslapyje jokio Entra vaidmens nenurodoma. Kito žmogaus taisyklėms keisti reikia prieigos prie jo pašto dėžutės; neišbandėme, kaip tai veikia su vieno administratoriaus prisijungimu."},
       "does": {"en": "Turns the inbox rule off without deleting it, so nothing more is forwarded. Undo turns the same rule back on.", "lt": "Išjungia pašto taisyklę jos neištrindamas, todėl daugiau niekas nebepersiunčiama. Atšaukus ta pati taisyklė vėl įjungiama."},
       "staff": {"en": ["Mail stops going to the outside address.", "The rule stays in the person's Outlook, switched off."], "lt": ["Laiškai nebesiunčiami išorės adresu.", "Taisyklė lieka žmogaus „Outlook“, tik išjungta."]},
       "sources": ["https://learn.microsoft.com/en-us/graph/api/messagerule-update?view=graph-rest-1.0"]
     },
     "disable_gmail_forwarding": {
       "title": {"en": "Switch forwarding off", "lt": "Išjungti persiuntimą"},
+      "button": {"en": "Yes, switch forwarding off", "lt": "Taip, išjungti persiuntimą"},
+      "roles": {"en": "Google admin roles have not been researched yet. Changing another person's Gmail settings normally needs a service account with domain-wide delegation; we have not tested it.", "lt": "„Google“ administratorių vaidmenų dar netyrėme. Kito žmogaus „Gmail“ nustatymams keisti paprastai reikia paslaugos paskyros su viso domeno įgaliojimu; neišbandėme."},
       "does": {"en": "Turns automatic forwarding off for this mailbox. The forwarding address stays saved, so undo turns it back on.", "lt": "Išjungia automatinį šios pašto dėžutės persiuntimą. Persiuntimo adresas lieka išsaugotas, todėl atšaukus jis vėl įjungiamas."},
       "staff": {"en": ["New mail stops going to the outside address.", "Mail already forwarded is not recalled."], "lt": ["Nauji laiškai nebesiunčiami išorės adresu.", "Jau persiųsti laiškai neatšaukiami."]},
       "sources": ["https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings/updateAutoForwarding"]
     },
     "remove_public_share": {
       "title": {"en": "Remove the public link", "lt": "Pašalinti viešą nuorodą"},
+      "button": {"en": "Yes, remove the public link", "lt": "Taip, pašalinti viešą nuorodą"},
+      "roles": {"en": "Microsoft's permission-delete page names no Entra role; you need write access to the file. We have not tested this for other people's files.", "lt": "„Microsoft“ leidimo ištrynimo puslapyje jokio Entra vaidmens nenurodoma; reikia rašymo prieigos prie failo. Kitų žmonių failams to neišbandėme."},
       "does": {"en": "Deletes the 'anyone with the link' permission on this file. People inside your organisation who already have access keep it.", "lt": "Ištrina šio failo leidimą „bet kam, turinčiam nuorodą“. Organizacijos žmonės, kurie jau turi prieigą, ją išlaiko."},
       "staff": {"en": ["Anyone outside who has the old link can no longer open the file.", "If staff sent this link to partners, those partners will need a new one."], "lt": ["Niekas iš išorės su sena nuoroda nebegalės atidaryti failo.", "Jei darbuotojai šią nuorodą siuntė partneriams, partneriams reikės naujos."]},
       "warning": {"en": "Undo creates a NEW link with a different address. We assume the old link will not work again, but we have not confirmed this on a real account.", "lt": "Atšaukus sukuriama NAUJA nuoroda kitu adresu. Manome, kad sena nuoroda vėl neveiks, bet tikroje paskyroje to nepatikrinome."},
@@ -89,6 +99,8 @@
     },
     "remove_drive_anyone": {
       "title": {"en": "Remove 'anyone with the link'", "lt": "Pašalinti „bet kas, turintis nuorodą“"},
+      "button": {"en": "Yes, remove 'anyone with the link'", "lt": "Taip, pašalinti „bet kas, turintis nuorodą“"},
+      "roles": {"en": "Google admin roles have not been researched yet. Changing other people's Drive files normally needs domain-wide delegation or access to the file; we have not tested it.", "lt": "„Google“ administratorių vaidmenų dar netyrėme. Kitų žmonių „Drive“ failams keisti paprastai reikia viso domeno įgaliojimo arba prieigos prie failo; neišbandėme."},
       "does": {"en": "Removes the 'anyone with the link' permission on this file. People who were shared on by name keep access.", "lt": "Pašalina šio failo leidimą „bet kas, turintis nuorodą“. Žmonės, kuriems failas bendrintas vardu, prieigą išlaiko."},
       "staff": {"en": ["Anyone who only has the link can no longer open the file.", "If staff sent this link to partners, share it with them by name instead."], "lt": ["Niekas, turintis tik nuorodą, nebegalės atidaryti failo.", "Jei darbuotojai šią nuorodą siuntė partneriams, bendrinkite su jais vardu."]},
       "warning": {"en": "Undo turns 'anyone with the link' back on. For Google Drive the file address does not change, so the old link should work again [not tested on a live account].", "lt": "Atšaukus vėl įjungiama „bet kas, turintis nuorodą“. „Google Drive“ failo adresas nesikeičia, todėl sena nuoroda turėtų vėl veikti [neišbandyta tikroje paskyroje]."},
@@ -96,6 +108,8 @@
     },
     "enable_security_defaults": {
       "title": {"en": "Turn on security defaults", "lt": "Įjungti numatytuosius saugos nustatymus"},
+      "button": {"en": "Yes, turn on security defaults", "lt": "Taip, įjungti numatytuosius saugos nustatymus"},
+      "roles": {"en": "At least Conditional Access Administrator (Microsoft's security-defaults page).", "lt": "Bent „Conditional Access Administrator“ (pagal „Microsoft“ numatytųjų saugos nustatymų puslapį)."},
       "does": {"en": "Switches on Microsoft's free baseline protection for the whole organisation.", "lt": "Įjungia nemokamą bazinę „Microsoft“ apsaugą visai organizacijai."},
       "staff": {"en": ["Everyone will be asked to set up a second sign-in step (usually the Microsoft Authenticator app) and has 14 days to do it.", "Old email apps that use basic sign-in (some older Outlook versions, some phone mail apps, printers that send email) stop working.", "Admins will be asked for the second step more often.", "Cannot be used together with Conditional Access policies."], "lt": ["Visų bus paprašyta nusistatyti antrąjį prisijungimo žingsnį (dažniausiai „Microsoft Authenticator“ programėlę); tam skiriama 14 dienų.", "Seni pašto įrankiai, naudojantys paprastą prisijungimą (kai kurios senesnės „Outlook“ versijos, kai kurios telefonų pašto programėlės, laiškus siunčiantys spausdintuvai), nustos veikti.", "Administratorių antrojo žingsnio bus prašoma dažniau.", "Negalima naudoti kartu su sąlyginės prieigos politikomis."]},
       "warning": {"en": "Tell staff before you do this. Undo switches security defaults off again.", "lt": "Prieš tai darydami, praneškite darbuotojams. Atšaukus numatytieji saugos nustatymai vėl išjungiami."},
@@ -103,6 +117,8 @@
     },
     "block_user_consent": {
       "title": {"en": "Stop staff connecting apps on their own", "lt": "Neleisti darbuotojams patiems jungti programėlių"},
+      "button": {"en": "Yes, stop staff connecting apps", "lt": "Taip, neleisti darbuotojams jungti programėlių"},
+      "roles": {"en": "Privileged Role Administrator, the least privileged role that Microsoft's authorization-policy page supports for this change.", "lt": "Privileged Role Administrator – mažiausių teisių vaidmuo, kurį šiam pakeitimui palaiko „Microsoft“ autorizavimo politikos puslapis."},
       "does": {"en": "From now on, only an admin can give a new app access to mail or files. Apps that already have access keep it.", "lt": "Nuo šiol tik administratorius galės suteikti naujai programėlei prieigą prie laiškų ar failų. Jau prieigą turinčios programėlės ją išlaiko."},
       "staff": {"en": ["When staff try to connect a new app, they will see a message that they need admin approval.", "Apps they already use keep working."], "lt": ["Bandydami prijungti naują programėlę, darbuotojai matys pranešimą, kad reikia administratoriaus patvirtinimo.", "Jau naudojamos programėlės veikia toliau."]},
       "warning": {"en": "Consider turning on the admin consent request workflow so staff can ask for approval. Undo restores the previous setting.", "lt": "Apsvarstykite galimybę įjungti administratoriaus sutikimo prašymų eigą, kad darbuotojai galėtų prašyti patvirtinimo. Atšaukus atkuriamas ankstesnis nustatymas."},
@@ -110,6 +126,8 @@
     },
     "remove_admin_role": {
       "title": {"en": "Remove this admin role", "lt": "Pašalinti šį administratoriaus vaidmenį"},
+      "button": {"en": "Yes, remove this admin role", "lt": "Taip, pašalinti šį administratoriaus vaidmenį"},
+      "roles": {"en": "Privileged Role Administrator, the least privileged role that Microsoft's remove-member page supports for this change.", "lt": "Privileged Role Administrator – mažiausių teisių vaidmuo, kurį šiam pakeitimui palaiko „Microsoft“ nario pašalinimo puslapis."},
       "does": {"en": "Takes the admin role away from this person. Their account, mail and files stay as they are. Undo gives the role back.", "lt": "Atima iš šio žmogaus administratoriaus vaidmenį. Jo paskyra, laiškai ir failai lieka nepakitę. Atšaukus vaidmuo grąžinamas."},
       "staff": {"en": ["This person can no longer change organisation settings.", "If they were taken over, also reset their password and check their sign-ins."], "lt": ["Šis žmogus nebegalės keisti organizacijos nustatymų.", "Jei jo paskyra buvo perimta, taip pat pakeiskite jo slaptažodį ir patikrinkite prisijungimus."]},
       "warning": {"en": "Make sure at least one other admin remains.", "lt": "Įsitikinkite, kad lieka bent vienas kitas administratorius."},
@@ -117,6 +135,8 @@
     },
     "remove_google_admin": {
       "title": {"en": "Remove super admin", "lt": "Pašalinti pagrindinio administratoriaus teises"},
+      "button": {"en": "Yes, remove super admin", "lt": "Taip, pašalinti pagrindinio administratoriaus teises"},
+      "roles": {"en": "Super admin. We have not checked whether lesser Google admin roles can do this.", "lt": "Pagrindinis administratorius. Netikrinome, ar tai gali padaryti mažesnių teisių „Google“ administratoriai."},
       "does": {"en": "Takes super admin rights away from this person. Their account stays. Undo gives the rights back.", "lt": "Atima iš šio žmogaus pagrindinio administratoriaus teises. Paskyra lieka. Atšaukus teisės grąžinamos."},
       "staff": {"en": ["This person can no longer change organisation settings.", "If they were taken over, also reset their password."], "lt": ["Šis žmogus nebegalės keisti organizacijos nustatymų.", "Jei jo paskyra buvo perimta, taip pat pakeiskite jo slaptažodį."]},
       "warning": {"en": "Make sure at least one other super admin remains.", "lt": "Įsitikinkite, kad lieka bent vienas kitas pagrindinis administratorius."},
@@ -124,6 +144,8 @@
     },
     "revoke_google_token": {
       "title": {"en": "Disconnect this app", "lt": "Atjungti šią programėlę"},
+      "button": {"en": "Yes, disconnect this app (cannot be undone)", "lt": "Taip, atjungti šią programėlę (atšaukti negalima)"},
+      "roles": {"en": "Google admin roles have not been researched yet.", "lt": "„Google“ administratorių vaidmenų dar netyrėme."},
       "does": {"en": "Removes this app's access to this person's account.", "lt": "Pašalina šios programėlės prieigą prie šio žmogaus paskyros."},
       "staff": {"en": ["The app stops working for this person until they connect it again.", "To stop people connecting it again, block it in the Admin console (API controls)."], "lt": ["Programėlė šiam žmogui neveiks, kol jis jos neprijungs iš naujo.", "Kad žmonės jos neprijungtų vėl, užblokuokite ją administravimo konsolėje (API controls)."]},
       "warning": {"en": "This cannot be undone by this tool. Only the person can connect the app again.", "lt": "Šio veiksmo šiuo įrankiu atšaukti negalima. Programėlę iš naujo prijungti gali tik pats žmogus."},
@@ -183,5 +205,18 @@
       "link": "https://purview.microsoft.com/",
       "sources": ["https://learn.microsoft.com/en-us/purview/audit-log-enable-disable?view=o365-worldwide", "https://learn.microsoft.com/en-us/purview/audit-solutions-overview"]
     }
+  },
+  "consentScopes": {
+    "Application.ReadWrite.All": {"en": "Change or delete the apps connected to your organisation. This tool would use it only for the one app you picked.", "lt": "Keisti ar ištrinti prie jūsų organizacijos prijungtas programėles. Šis įrankis tai naudotų tik jūsų pasirinktai programėlei."},
+    "MailboxSettings.ReadWrite": {"en": "Read and change mailbox settings, such as inbox rules. This tool would use it only for the one rule you picked.", "lt": "Skaityti ir keisti pašto dėžutės nustatymus, pvz., pašto taisykles. Šis įrankis tai naudotų tik jūsų pasirinktai taisyklei."},
+    "Files.ReadWrite.All": {"en": "Read, change and delete files in OneDrive and SharePoint. This tool would use it only to remove the one sharing link you picked.", "lt": "Skaityti, keisti ir trinti failus „OneDrive“ ir „SharePoint“. Šis įrankis tai naudotų tik jūsų pasirinktai bendrinimo nuorodai pašalinti."},
+    "Policy.Read.All": {"en": "Read your organisation's security policies.", "lt": "Skaityti jūsų organizacijos saugos politikas."},
+    "Policy.ReadWrite.ConditionalAccess": {"en": "Change sign-in security policies, including security defaults.", "lt": "Keisti prisijungimo saugos politikas, įskaitant numatytuosius saugos nustatymus."},
+    "Policy.ReadWrite.Authorization": {"en": "Change your organisation's rules for what staff may do on their own, such as connecting apps.", "lt": "Keisti jūsų organizacijos taisykles, ką darbuotojai gali daryti patys, pvz., jungti programėles."},
+    "RoleManagement.ReadWrite.Directory": {"en": "Change who holds admin roles. This tool would use it only to take one role from one person.", "lt": "Keisti, kas turi administratoriaus vaidmenis. Šis įrankis tai naudotų tik vienam vaidmeniui iš vieno žmogaus atimti."},
+    "https://www.googleapis.com/auth/gmail.settings.sharing": {"en": "Change mail forwarding and delegation settings for this person.", "lt": "Keisti šio žmogaus laiškų persiuntimo ir įgaliojimų nustatymus."},
+    "https://www.googleapis.com/auth/drive": {"en": "Read, change, share and delete Drive files. This tool would use it only to remove the one public link you picked.", "lt": "Skaityti, keisti, bendrinti ir trinti „Drive“ failus. Šis įrankis tai naudotų tik jūsų pasirinktai viešai nuorodai pašalinti."},
+    "https://www.googleapis.com/auth/admin.directory.user.security": {"en": "Change people's security settings, including which apps are connected to their account.", "lt": "Keisti žmonių saugos nustatymus, įskaitant tai, kurios programėlės prijungtos prie jų paskyros."},
+    "https://www.googleapis.com/auth/admin.directory.user": {"en": "Change user accounts, including admin rights. This tool would use it only to take super admin rights from one person.", "lt": "Keisti naudotojų paskyras, įskaitant administratoriaus teises. Šis įrankis tai naudotų tik vieno žmogaus pagrindinio administratoriaus teisėms atimti."}
   }
 }

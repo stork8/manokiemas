@@ -305,5 +305,16 @@
   "wd_f_audit_off": "Audito žurnalas išjungtas: „Microsoft“ neregistruoja, kas ką keičia",
   "wd_reason_audit_logging": "Audito žurnalas išjungtas, todėl niekas negalėtų išsiaiškinti, kas atliko pakeitimą",
   "wd_note_audit_partial": "Šis nustatymas nuskaitomas per „Exchange Online PowerShell“, ne per „Microsoft Graph“. Tikra versija dar turi rasti būdą jį nuskaityti su vienu prisijungimu [neišbandyta].",
-  "wd_note_google_audit": "Kol kas netikrinama „Google Workspace“ aplinkoje."
+  "wd_note_google_audit": "Kol kas netikrinama „Google Workspace“ aplinkoje.",
+  "wd_consent_title": "„{vendor}“ dabar paprašys jūsų prisijungti ir pritarti",
+  "wd_consent_simulated": "IMITACIJA. Ši demonstracija niekada nesikreipia į „{vendor}“. Tikroje versijoje naršyklėje atsivertų paties „{vendor}“ prisijungimo puslapis, o žemiau rodomas langas būtų jų, ne mūsų.",
+  "wd_consent_dialog": "„{vendor}“ prisijungimo langas (imitacija)",
+  "wd_consent_signed_in": "Prisijungta kaip šios organizacijos administratorius (imitacija).",
+  "wd_consent_wants": "Šis įrankis prašo leidimo:",
+  "wd_consent_once": "Planuojamoje tikroje versijoje šio leidimo prašoma paspaudus mygtuką, tik šiam vienam pakeitimui, ir vėliau jis nesaugomas.",
+  "wd_consent_approve": "Pritarti (imitacija)",
+  "wd_btn_fix2_noundo": "{title}… (atšaukti negalima)",
+  "wd_roles_title": "Reikalingas administratoriaus vaidmuo (IT pagalbininkams)",
+  "wd_noundo_title": "Atšaukti negalima",
+  "wd_noundo_text": "Skirtingai nei kiti taisymai, šiam atšaukimo mygtuko nėra. Žmogus turi pats iš naujo prijungti programėlę."
 }

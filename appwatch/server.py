@@ -137,6 +137,16 @@ def make_handler(app: App):
                     if plan["level"] != 2:
                         return self._404(c)
                     return self._send(200, web.confirm_page(c, plan, flash))
+                if len(parts) == 3 and parts[0] == "consent":
+                    plan = fixes.plan(app.workdir, c.ev, parts[1], parts[2])
+                    if plan["level"] not in (1, 2) or plan.get("blocked"):
+                        return self._404(c)
+                    if plan["level"] == 2:
+                        if (q.get("understood") or [None])[0] != "yes":
+                            return self._redirect(f"/confirm/{parts[1]}/{parts[2]}?lang={lang}&error=wd_err_tick_box")
+                        if not secrets.compare_digest((q.get("token") or [""])[0], plan["token"]):
+                            return self._redirect(f"/confirm/{parts[1]}/{parts[2]}?lang={lang}&error=wd_err_stale")
+                    return self._send(200, web.consent_page(c, plan))
                 if len(parts) == 3 and parts[0] == "guide":
                     f = self._finding(c, parts[1])
                     gid = parts[2]
@@ -176,7 +186,12 @@ def make_handler(app: App):
                         fid, fix = parts[1], parts[2]
                         if fixes.level_of(fix) == 2 and get("understood") != "yes":
                             return self._redirect(f"/confirm/{fid}/{fix}?lang={lang}&error=wd_err_tick_box")
-                        entry = fixes.apply_fix(app.workdir, ev, fid, fix, confirm=get("token"))
+                        if get("consent") != "yes":
+                            # the pretend sign-in step is part of every fix; go through it
+                            nxt = "confirm" if fixes.level_of(fix) == 2 else "consent"
+                            return self._redirect(f"/{nxt}/{fid}/{fix}?lang={lang}")
+                        entry = fixes.apply_fix(app.workdir, ev, fid, fix, confirm=get("token"),
+                                                consent_step="simulated")
                         return self._redirect(f"/?lang={lang}&done={entry['id']}")
                     if len(parts) == 2 and parts[0] == "ack":
                         entry = fixes.acknowledge(app.workdir, ev, parts[1])

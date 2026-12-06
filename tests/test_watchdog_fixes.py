@@ -38,7 +38,7 @@ ALL_MS = [("secdef_turned_off", "enable_security_defaults", 2),
           ("public_share", "remove_public_share", 2),
           ("user_consent", "block_user_consent", 2)]
 ALL_GOOGLE = [("new_admin", "remove_google_admin", 2),
-              ("gmail_forwarding", "disable_gmail_forwarding", 1),
+              ("gmail_forwarding", "disable_gmail_forwarding", 2),
               ("public_share_google", "remove_drive_anyone", 2)]
 
 
