@@ -17,7 +17,8 @@ WD = json.loads((ROOT / "catalogue" / "watchdog.json").read_text(encoding="utf-8
 AI = json.loads((ROOT / "catalogue" / "ai-settings.json").read_text(encoding="utf-8"))
 SCOPES = json.loads((ROOT / "catalogue" / "google-scopes.json").read_text(encoding="utf-8"))
 SCENARIOS = sorted(p.name for p in (ROOT / "fixtures" / "watchdog").iterdir() if p.is_dir())
-CHECKS = ["mfa", "new_admin", "forwarding", "new_app", "public_share", "app_consent", "ai_settings"]
+CHECKS = ["mfa", "new_admin", "forwarding", "new_app", "public_share", "app_consent", "ai_settings",
+          "audit_logging"]
 ERROR_CODES = sorted({cls.code for cls in vars(fixes).values()
                       if isinstance(cls, type) and issubclass(cls, fixes.FixError)})
 

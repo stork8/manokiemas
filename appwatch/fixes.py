@@ -476,6 +476,8 @@ MANUAL_STEPS = {
                         {"ForwardingSmtpAddress": None, "DeliverToMailboxAndForward": False}),
     "twosv_off": ("users.json", "users", "primaryEmail", "user", {"isEnforcedIn2Sv": True}),
     "twosv_turned_off": ("users.json", "users", "primaryEmail", "user", {"isEnforcedIn2Sv": True}),
+    # a flat document: no list_key
+    "audit_off": ("auditConfig.json", None, None, None, {"UnifiedAuditLogIngestionEnabled": True}),
 }
 
 
@@ -574,7 +576,7 @@ def simulate_manual_step(workdir, evaluation, finding_id, clock=changelog.now_lo
     name, list_key, match_key, data_key, changes = MANUAL_STEPS[f.kind]
     path = _latest(workdir) / name
     doc = read_json(path)
-    row = _match(doc[list_key], **{match_key: f.data[data_key]})
+    row = doc if list_key is None else _match(doc[list_key], **{match_key: f.data[data_key]})
     before = {k: row.get(k) for k in changes}
     entry = changelog.append(workdir, {
         "action": "manual_step_simulated", "finding": f.id, "kind": f.kind, "data": f.data,

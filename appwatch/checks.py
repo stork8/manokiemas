@@ -19,8 +19,9 @@ NEW_APP = "new_app"
 PUBLIC_SHARE = "public_share"
 APP_CONSENT = "app_consent"
 AI_SETTINGS = "ai_settings"
+AUDIT_LOGGING = "audit_logging"
 CHECKS = (SECURITY_DEFAULTS, NEW_ADMIN, FORWARDING, NEW_APP, PUBLIC_SHARE, APP_CONSENT,
-          AI_SETTINGS)
+          AI_SETTINGS, AUDIT_LOGGING)
 
 OK, FOUND, NOT_CHECKED = "ok", "found", "not_checked"
 
@@ -269,6 +270,24 @@ def check_ai_settings(prev: TenantState, cur: TenantState, ai_catalogue: dict) -
     return CheckResult(AI_SETTINGS, FOUND if findings else OK, findings, "wd_note_ai_partial")
 
 
+# --- 8. Is audit logging on? ------------------------------------------------------------
+
+def check_audit_logging(prev: TenantState, cur: TenantState) -> CheckResult:
+    """Microsoft does not switch auditing on by default for Business Basic, Standard or
+    Premium (https://learn.microsoft.com/en-us/purview/audit-log-enable-disable).
+    The setting is UnifiedAuditLogIngestionEnabled from Exchange Online PowerShell
+    (Get-AdminAuditLogConfig); whether a single delegated sign-in can read it from
+    Graph is [unverified]. Turning it on is a guided step: level 3."""
+    doc = cur.get("auditConfig.json")
+    if doc is None or "UnifiedAuditLogIngestionEnabled" not in doc:
+        return CheckResult(AUDIT_LOGGING, NOT_CHECKED, note="wd_note_missing_data")
+    if doc["UnifiedAuditLogIngestionEnabled"] is True:
+        return CheckResult(AUDIT_LOGGING, OK, note="wd_note_audit_partial")
+    return CheckResult(AUDIT_LOGGING, FOUND, [Finding(
+        fid("audit_off", cur.meta.get("tenantId")), AUDIT_LOGGING, "audit_off",
+        ["guide:turn_on_audit", "simulate_manual_step"], {})], "wd_note_audit_partial")
+
+
 def run_checks(prev: TenantState, cur: TenantState, catalogue: Catalogue, ai_catalogue: dict,
                google_scopes: dict | None = None):
     if cur.provider == "google":
@@ -281,6 +300,7 @@ def run_checks(prev: TenantState, cur: TenantState, catalogue: Catalogue, ai_cat
             g.check_public_files(prev, cur),
             CheckResult(APP_CONSENT, NOT_CHECKED, note="wd_note_google_consent"),
             check_ai_settings(prev, cur, ai_catalogue),
+            CheckResult(AUDIT_LOGGING, NOT_CHECKED, note="wd_note_google_audit"),
         ]
     return [
         check_security_defaults(prev, cur),
@@ -290,4 +310,5 @@ def run_checks(prev: TenantState, cur: TenantState, catalogue: Catalogue, ai_cat
         check_public_shares(prev, cur),
         check_app_consent(prev, cur),
         check_ai_settings(prev, cur, ai_catalogue),
+        check_audit_logging(prev, cur),
     ]

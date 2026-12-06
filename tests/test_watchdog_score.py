@@ -68,7 +68,7 @@ def test_info_findings_weigh_nothing():
 
 def test_clinic_demo_day_score(make_demo):
     s = evaluate_workdir(make_demo()).score
-    assert s.score == 15 and s.band == "act"
+    assert s.score == 5 and s.band == "act"
     assert 3 <= len(s.reasons) <= 5
 
 

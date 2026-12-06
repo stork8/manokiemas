@@ -72,6 +72,11 @@ def security_defaults(enabled):
     }
 
 
+def audit_config(enabled):
+    # Shaped like Get-AdminAuditLogConfig in Exchange Online PowerShell (not a Graph response).
+    return {"UnifiedAuditLogIngestionEnabled": enabled}
+
+
 def rule(rid, name, enabled, forward_to=(), redirect_to=(), seq=1):
     # Shaped like a Graph v1.0 messageRule
     def addrs(xs):
@@ -237,6 +242,7 @@ def clinic_start():
         "authorizationPolicy.json": mf.authorization_policy(legacy_user_consent=True),
         "directoryRoles.json": directory_roles([mf.U_ADMIN], [mf.U_ADMIN]),
         "securityDefaults.json": security_defaults(True),
+        "auditConfig.json": audit_config(False),   # not on by default for Business Basic
         "messageRules.json": message_rules(safe_rules),
         "mailboxForwarding.json": mailbox_forwarding([
             (mf.U_ADMIN, None, False), (mf.U_COORD, None, False), (mf.U_RECEPTION, None, False)]),
@@ -321,6 +327,7 @@ def main():
     calm = clinic_start()
     calm["authorizationPolicy.json"] = mf.authorization_policy(legacy_user_consent=False,
                                                                users_can_register=False)
+    calm["auditConfig.json"] = audit_config(True)
     write_start("ms-calm", base, calm)
     write_days("ms-calm", [
         day("2026-12-05", en="First check.", lt="Pirmas patikrinimas."),

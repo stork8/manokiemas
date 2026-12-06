@@ -91,6 +91,8 @@ def reason_line(c: Ctx, r) -> str:
         return c.t.plural("wd_reason_twosv", n)
     if r.check == "app_consent":
         return c.t("wd_reason_app_consent")
+    if r.check == "audit_logging":
+        return c.t("wd_reason_audit_logging")
     return c.t.plural(f"wd_reason_{r.check}", n)
 
 

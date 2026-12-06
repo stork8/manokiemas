@@ -71,13 +71,14 @@ NEG_LT = {
     "netikrinamas", "netikrinta", "neturi", "neturėjo", "neveiks", "neįsigaliojo", "nežino",
     "neaišku", "nesiunčiami", "nebesiunčiami", "nepatvirtinome", "nepatikrinome",
     "nepaaiškinta", "nenaudoti", "neapima", "nepatvirtintas", "nebegalima", "nebevyks",
-    "neturėtų",
+    "neturėtų", "nebus", "negalėtų", "nematote", "neregistruoja", "nesaugo", "netikrinama",
+    "neįjungia", "neįjungtas",
 }
 # "ne…" words that are not a negation of the sentence (free, unwanted, unexpected, ...).
 NOT_NEG_LT = {
     "nes", "neseniai", "net", "new", "nemokamame", "nemokamoje", "nemokamą", "nemokamas",
     "nepageidaujamų", "netikėtas", "nebrangiai", "neatsirado", "nebelėti", "negrįžtamą",
-    "nenustatyta", "nepatvirtintų", "nepakitę", "nepavojingi", "nebent", "nemokamai",
+    "nenustatyta", "nepatvirtintų", "nepakitę", "nepavojingi", "nebent", "nemokamai", "nemokama",
 }
 # English negation with no Lithuanian one, or the reverse, that is correct. Say why.
 EXCEPTIONS = {}

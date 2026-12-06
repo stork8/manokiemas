@@ -69,7 +69,7 @@ def test_pages_render(site, path):
 def test_home_shows_score_reasons_and_example_weight_note(site):
     _, get, _ = site
     _, html, _ = get("/")
-    assert 'class="num">15<' in html
+    assert 'class="num">5<' in html
     assert html.count('class="ded"') == 5
     assert "example weights" in html
     _, lt, _ = get("/?lang=lt")
@@ -105,7 +105,7 @@ def test_level2_flow_needs_box_and_token(site):
     code, loc = post(fix, lang="en", csrf=app.csrf, token=token, understood="yes")
     assert "done=" in loc
     _, html2, _ = get("/")
-    assert 'class="num">35<' in html2
+    assert 'class="num">25<' in html2
 
 
 def test_confirm_page_lt_has_staff_section(site):
@@ -165,7 +165,7 @@ def test_ack_from_home(site):
     ack = link(html, r"/ack/new-admin-[a-z0-9]+")
     assert "done=" in post(ack, lang="en", csrf=app.csrf)[1]
     _, html2, _ = get("/")
-    assert 'class="num">30<' in html2
+    assert 'class="num">20<' in html2
 
 
 def test_run_next_and_history(site):

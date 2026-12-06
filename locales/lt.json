@@ -301,5 +301,9 @@
   "wd_cli_guided": "Automatinio taisymo nėra. Sekite vadovą: {title}",
   "wd_skip": "Pereiti prie pagrindinio turinio",
   "wd_static_copy": "Tai statinė kopija: mygtukai veikia tik gyvame puslapyje (python3 -m appwatch serve).",
-  "wd_err_confirmation_required": "Šiam pakeitimui reikia antro patvirtinimo. Perskaitykite, kas pasikeis darbuotojams, ir pažymėkite langelį."
+  "wd_err_confirmation_required": "Šiam pakeitimui reikia antro patvirtinimo. Perskaitykite, kas pasikeis darbuotojams, ir pažymėkite langelį.",
+  "wd_f_audit_off": "Audito žurnalas išjungtas: „Microsoft“ neregistruoja, kas ką keičia",
+  "wd_reason_audit_logging": "Audito žurnalas išjungtas, todėl niekas negalėtų išsiaiškinti, kas atliko pakeitimą",
+  "wd_note_audit_partial": "Šis nustatymas nuskaitomas per „Exchange Online PowerShell“, ne per „Microsoft Graph“. Tikra versija dar turi rasti būdą jį nuskaityti su vienu prisijungimu [neišbandyta].",
+  "wd_note_google_audit": "Kol kas netikrinama „Google Workspace“ aplinkoje."
 }

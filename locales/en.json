@@ -291,5 +291,9 @@
   "wd_cli_guided": "No automatic fix. Follow the guide: {title}",
   "wd_skip": "Skip to main content",
   "wd_static_copy": "This is a static copy: buttons only work in the live page (python3 -m appwatch serve).",
-  "wd_err_confirmation_required": "This change needs a second confirmation. Please read what changes for your staff and tick the box."
+  "wd_err_confirmation_required": "This change needs a second confirmation. Please read what changes for your staff and tick the box.",
+  "wd_f_audit_off": "Audit logging is off: Microsoft is not recording who changes what",
+  "wd_reason_audit_logging": "Audit logging is off, so nobody could find out who made a change",
+  "wd_note_audit_partial": "This setting is read through Exchange Online PowerShell, not Microsoft Graph. A real version still has to find a way to read it with one sign-in [not tested].",
+  "wd_note_google_audit": "Not checked yet for Google Workspace."
 }

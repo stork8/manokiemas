@@ -26,14 +26,14 @@ def wd(tmp_path, capsys):
 
 def test_init_and_score(wd, capsys):
     data = score_json(wd, capsys)
-    assert data["score"] == 15 and data["exampleWeights"] is True
+    assert data["score"] == 5 and data["exampleWeights"] is True
     assert {r["check"] for r in data["reasons"]} >= {"mfa", "forwarding", "new_app"}
 
 
 def test_score_text_in_lithuanian(wd, capsys):
     assert main(["--lang", "lt", "score", "--workdir", str(wd)]) == 0
     out = capsys.readouterr().out
-    assert "Saugumo balas: 15/100" in out and "Pavyzdiniai svoriai" in out
+    assert "Saugumo balas: 5/100" in out and "Pavyzdiniai svoriai" in out
 
 
 def test_level_1_fix_and_undo(wd, capsys):
@@ -44,7 +44,7 @@ def test_level_1_fix_and_undo(wd, capsys):
     entry = [json.loads(l) for l in (wd / "changes.jsonl").read_text().splitlines()][-1]
     assert entry["action"] == "fix" and entry["fix"] == "disable_app_signin"
     assert main(["undo", entry["id"], "--workdir", str(wd)]) == 0
-    assert score_json(wd, capsys)["score"] == 15
+    assert score_json(wd, capsys)["score"] == 5
     capsys.readouterr()
     assert main(["undo", entry["id"], "--workdir", str(wd)]) == 1   # only once
     assert "already" in capsys.readouterr().err

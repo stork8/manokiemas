@@ -218,6 +218,14 @@ S = {
     "wd_cli_run": ("Check for {date}: score {score}, {new} new.", "Patikrinimas {date}: balas {score}, naujų: {new}."),
     "wd_cli_confirm_needed": ("This is a level-2 fix. Read what changes for your staff, then run again with --confirm {token}", "Tai 2 lygio taisymas. Perskaitykite, kas pasikeis darbuotojams, ir paleiskite dar kartą su --confirm {token}"),
     "wd_cli_guided": ("No automatic fix. Follow the guide: {title}", "Automatinio taisymo nėra. Sekite vadovą: {title}"),
+    "wd_f_audit_off": ("Audit logging is off: Microsoft is not recording who changes what",
+                      "Audito žurnalas išjungtas: „Microsoft“ neregistruoja, kas ką keičia"),
+    "wd_reason_audit_logging": ("Audit logging is off, so nobody could find out who made a change",
+                               "Audito žurnalas išjungtas, todėl niekas negalėtų išsiaiškinti, kas atliko pakeitimą"),
+    "wd_note_audit_partial": ("This setting is read through Exchange Online PowerShell, not Microsoft Graph. A real version still has to find a way to read it with one sign-in [not tested].",
+                             "Šis nustatymas nuskaitomas per „Exchange Online PowerShell“, ne per „Microsoft Graph“. Tikra versija dar turi rasti būdą jį nuskaityti su vienu prisijungimu [neišbandyta]."),
+    "wd_note_google_audit": ("Not checked yet for Google Workspace.",
+                            "Kol kas netikrinama „Google Workspace“ aplinkoje."),
 }
 
 

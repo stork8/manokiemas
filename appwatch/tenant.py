@@ -10,6 +10,7 @@ Microsoft 365 state folders hold the app snapshot files read by snapshot.py plus
   sharedItems.json                    our wrapper: driveItem permissions per item
   serviceAnnouncementMessages.json    GET /admin/serviceAnnouncement/messages
   deletedItems.json                   GET /directory/deletedItems/microsoft.graph.servicePrincipal
+  auditConfig.json                    Get-AdminAuditLogConfig (Exchange Online PowerShell, not Graph)
 
 Google Workspace state folders hold users.json, tokens.json, gmailForwarding.json,
 driveFiles.json and announcements.json (see fixtures/make_google_fixtures.py).
@@ -29,7 +30,7 @@ from .snapshot import Snapshot, load_snapshot
 EXTRA_FILES = (
     "authorizationPolicy.json", "directoryRoles.json", "securityDefaults.json",
     "conditionalAccessPolicies.json", "messageRules.json", "mailboxForwarding.json",
-    "sharedItems.json", "serviceAnnouncementMessages.json", "deletedItems.json",
+    "sharedItems.json", "serviceAnnouncementMessages.json", "deletedItems.json", "auditConfig.json",
     # Google Workspace
     "users.json", "tokens.json", "gmailForwarding.json", "driveFiles.json", "announcements.json",
 )

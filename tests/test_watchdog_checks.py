@@ -211,3 +211,56 @@ def test_google_person_never_enforced_is_twosv_off(make_demo):
     f = next(f for f in r.findings if f.data["user"] == "newsinger@choir.example.org")
     assert f.kind == "twosv_off"
     assert f.actions == ["guide:enforce_2sv_google", "simulate_manual_step"]
+
+
+# --- Is audit logging on? --------------------------------------------------------------
+
+def test_audit_off_in_clinic_is_a_level_3_guided_finding(make_demo):
+    ev = evaluate_workdir(make_demo("ms-clinic"))
+    r = by_check(ev, "audit_logging")
+    assert kinds(r) == ["audit_off"]
+    f = r.findings[0]
+    assert f.actions == ["guide:turn_on_audit", "simulate_manual_step"]
+    from appwatch.fixes import level_of
+    assert level_of(f.actions[0]) == 3
+
+
+def test_audit_on_in_calm_is_ok(make_demo):
+    assert by_check(evaluate_workdir(make_demo("ms-calm")), "audit_logging").status == checks.OK
+
+
+def test_audit_missing_file_is_not_checked_never_ok(make_demo):
+    wd = make_demo("ms-clinic")
+    (wd / "tenant" / "latest" / "auditConfig.json").unlink()
+    r = by_check(evaluate_workdir(wd), "audit_logging")
+    assert r.status == checks.NOT_CHECKED and not r.findings
+
+
+def test_audit_not_checked_on_google(make_demo):
+    r = by_check(evaluate_workdir(make_demo("google-choir")), "audit_logging")
+    assert r.status == checks.NOT_CHECKED and r.note == "wd_note_google_audit"
+
+
+def test_audit_off_costs_example_weight_10_and_pretend_steps_clear_it(make_demo):
+    from appwatch import fixes
+    wd = make_demo("ms-clinic")
+    ev = evaluate_workdir(wd)
+    before = ev.score.score
+    f = by_check(ev, "audit_logging").findings[0]
+    assert any(r.check == "audit_logging" and r.deduction == 10
+               for r in ev.score.reasons + ev.score.more_reasons)
+    fixes.simulate_manual_step(wd, ev, f.id)
+    ev2 = evaluate_workdir(wd)
+    assert by_check(ev2, "audit_logging").status == checks.OK
+    assert ev2.score.score == before + 10
+
+
+def test_audit_guide_names_the_real_steps():
+    import json
+    from appwatch.paths import ROOT
+    g = json.loads((ROOT / "catalogue" / "watchdog.json").read_text(encoding="utf-8"))["guides"]["turn_on_audit"]
+    text = " ".join(g["steps"]["en"]) + g["advanced"]["en"]
+    assert "Start recording user and admin activity" in text
+    assert "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true" in text
+    assert "Audit Logs" in text
+    assert "180 days" in g["why"]["en"]

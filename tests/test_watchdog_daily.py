@@ -111,4 +111,13 @@ def test_reset_starts_over(make_demo):
     fixes.apply_fix(wd, ev, next(f.id for f in ev.open_findings if f.kind == "inbox_rule"))
     prepare_demo(wd, "ms-clinic", reset=True)
     assert not (wd / "changes.jsonl").exists()
-    assert evaluate_workdir(wd).score.score == 15
+    assert evaluate_workdir(wd).score.score == 5
+
+
+def test_gap_message_says_the_change_is_still_seen_only_who_can_be_lost():
+    from appwatch.i18n import load_locale
+    en, lt = load_locale("en")["wd_gap_beyond_7"], load_locale("lt")["wd_gap_beyond_7"]
+    assert "still catch every change" in en and "Only the detail of who did it can be lost" in en
+    assert "audit logging" in en
+    assert "pastebime kiekvieną pakeitimą" in lt and "kas tai padarė" in lt
+    assert "not always who" not in en

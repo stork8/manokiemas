@@ -21,6 +21,7 @@ EXAMPLE_WEIGHTS = {
     "new_app_risky": 15,
     "new_app": 10,
     "microsoft_app": 0,      # explained, not alarming
+    "audit_off": 10,         # Microsoft: auditing not switched on
     "public_share": 10,
     "public_share_google": 10,
     "user_consent_legacy": 5,
