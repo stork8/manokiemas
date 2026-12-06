@@ -98,7 +98,7 @@
   "wd_switch_lang": "Lietuviškai",
   "wd_footer_simulated": "Prototype. Every change on this page is simulated on recorded, made-up data.",
   "wd_home_title": "How safe is your organisation's account?",
-  "wd_score_aria": "Safety score {score} out of 100",
+  "wd_score_aria": "Safety score {score} out of 100. {band}.",
   "wd_band_good": "Looking good",
   "wd_band_attention": "Needs attention",
   "wd_band_act": "Act now",
@@ -321,5 +321,9 @@
   "wd_log_consent_simulated": "Sign-in step: simulated in this demo.",
   "wd_log_consent_not_shown": "Made from the command line, which has no sign-in step.",
   "wd_log_undo_text": "The earlier setting was put back.",
-  "wd_log_ack_text": "Only hidden in this tool. Nothing was changed in Microsoft or Google."
+  "wd_log_ack_text": "Only hidden in this tool. Nothing was changed in Microsoft or Google.",
+  "wd_sev_high": "High risk",
+  "wd_sev_medium": "Medium risk",
+  "wd_sev_low": "Low risk",
+  "wd_sev_info": "For information"
 }

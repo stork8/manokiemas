@@ -13,6 +13,7 @@ from urllib.parse import quote
 from . import changelog
 from .checks import CHECKS, FOUND, NOT_CHECKED, OK
 from .daily import has_next_check, read_runs
+from .icons import svg
 from .fixes import HANDLERS, MANUAL_STEPS, level_of, undoable_entries
 from .i18n import SUPPORTED, Translator
 from .paths import ROOT
@@ -72,6 +73,20 @@ class Ctx:
 
 
 # ---- text helpers ---------------------------------------------------------------------
+
+def severity_of(f) -> str:
+    """high / medium / low / info, from the example weight (so it moves with the score table)."""
+    w = weight_of(f)
+    return "high" if w >= 15 else "medium" if w >= 10 else "low" if w > 0 else "info"
+
+
+def sev_chip(c: Ctx, sev: str) -> str:
+    return f'<span class="sev sev-{sev}">{svg("sev-" + sev)}{e(c.t("wd_sev_" + sev))}</span>'
+
+
+def check_badge(check: str) -> str:
+    return f'<span class="badge">{svg("check-" + check)}</span>'
+
 
 def not_applicable(f) -> bool:
     """A vendor notice the vendor itself says does not apply here (e.g. EEA-only exclusion)."""
@@ -271,12 +286,13 @@ def home(c: Ctx, flash=None) -> str:
     runs = read_runs(c.workdir) if c.workdir else []
     last = runs[-1] if runs else None
     parts = [flash_html(c, flash), f"<h1>{e(t('wd_home_title'))}</h1>"]
-    parts.append(f"""<div class="score" aria-label="{e(t('wd_score_aria', score=s.score))}">
-  <span class="num">{s.score}<small> / 100</small></span>
-  <span class="band band-{s.band}">{e(t('wd_band_' + s.band))}</span></div>
-<p class="note">{e(t('wd_example_weights'))}</p>""")
-    if s.band_capped:
-        parts.append(f'<p class="note capped">{e(t("wd_band_capped"))}</p>')
+    band_txt = t("wd_band_" + s.band)
+    parts.append(f'''<section class="hero" aria-label="{e(t('wd_home_title'))}">
+  <div class="ring ring-{s.score} ring-{s.band}" role="img" aria-label="{e(t('wd_score_aria', score=s.score, band=band_txt))}">
+    <span aria-hidden="true" class="num">{s.score}<small> / 100</small></span></div>
+  <div class="hero-text"><p class="band band-{s.band}">{svg("band-" + s.band)}{e(band_txt)}</p>
+  <p class="note">{e(t('wd_example_weights'))}</p>''' + (
+        f'<p class="note capped">{e(t("wd_band_capped"))}</p>' if s.band_capped else "") + "</div></section>")
     if last:
         line = t("wd_last_check", when=local_time(last["checkedAt"], c.lang))
         parts.append(f"<p>{e(line)}</p>")
@@ -296,7 +312,9 @@ def home(c: Ctx, flash=None) -> str:
             else:
                 ctl = f'<a class="btn" href="{e(c.url("/", _anchor=None))}#check-{r.check}">{e(t("wd_btn_see_all", n=len(r.findings)))}</a>'
                 more = ""
-            parts.append(f'<li><span><span class="ded">−{r.deduction}</span> {e(reason_line(c, r))}</span>'
+            parts.append(f'<li><span class="row">{check_badge(r.check)}<span>'
+                         f'<span class="meta"><span class="ded">−{r.deduction}</span> {sev_chip(c, severity_of(f))}</span>'
+                         f'{e(reason_line(c, r))}</span></span>'
                          f'<span class="actions">{ctl} {more}</span></li>')
         parts.append("</ul>")
         if s.more_reasons:
@@ -328,7 +346,7 @@ def checks_section(c: Ctx) -> str:
         status = {OK: t("wd_status_ok"), FOUND: t("wd_status_found", n=len(r.findings)),
                   NOT_CHECKED: t("wd_status_not_checked")}[r.status]
         out.append(f'<section class="card" id="check-{r.check}" aria-labelledby="h-{r.check}">'
-                   f'<h3 id="h-{r.check}">{e(c.tx(meta["title"]))} '
+                   f'<h3 id="h-{r.check}">{svg("check-" + r.check)}{e(c.tx(meta["title"]))} '
                    f'<span class="status-{r.status}">· {e(status)}</span></h3>'
                    f'<p class="note">{e(c.tx(meta["explain"]))}</p>')
         if r.findings:
@@ -337,7 +355,8 @@ def checks_section(c: Ctx) -> str:
                 w = weight_of(f)
                 badge = (f'<span class="tag">{e(t("wd_tag_acknowledged"))}</span>' if f.id in ack_ids
                          else (f'<span class="tag">−{w}</span>' if w else f'<span class="tag">{e(t("wd_tag_info"))}</span>'))
-                out.append(f'<li>{badge} <a href="{e(c.url(f"/f/{f.id}"))}">{e(finding_line(c, f))}</a></li>')
+                chip = sev_chip(c, severity_of(f)) if f.id not in ack_ids else ""
+                out.append(f'<li>{badge} {chip} <a href="{e(c.url(f"/f/{f.id}"))}">{e(finding_line(c, f))}</a></li>')
             out.append("</ul>")
         if r.note:
             out.append(f'<p class="note">{e(t(r.note))}</p>')
@@ -428,7 +447,8 @@ def finding_page(c: Ctx, f) -> str:
     acked = f in c.ev.acknowledged
     w = weight_of(f)
     parts = [f'<p><a href="{e(c.url("/"))}">← {e(t("wd_back_home"))}</a></p>',
-             f"<h1>{e(finding_line(c, f))}</h1>",
+             f'<h1>{svg("check-" + f.check)}{e(finding_line(c, f))}</h1>',
+             f'<p class="meta">{sev_chip(c, severity_of(f))}</p>',
              f'<p class="note">{e(c.tx(c.wd["checks"][f.check]["title"]))}'
              + (f' · {e(t("wd_deduction", n=w))}' if w else "") + "</p>",
              f"<h2>{e(t('wd_why_title'))}</h2><p>{e(c.tx(c.wd['kinds'][f.kind]))}</p>",

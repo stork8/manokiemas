@@ -21,7 +21,8 @@ S = {
     "wd_footer_simulated": ("Prototype. Every change on this page is simulated on recorded, made-up data.",
                             "Prototipas. Kiekvienas pakeitimas šiame puslapyje imituojamas su įrašytais, išgalvotais duomenimis."),
     "wd_home_title": ("How safe is your organisation's account?", "Kiek saugi jūsų organizacijos paskyra?"),
-    "wd_score_aria": ("Safety score {score} out of 100", "Saugumo balas: {score} iš 100"),
+    "wd_score_aria": ("Safety score {score} out of 100. {band}.",
+                     "Saugumo balas: {score} iš 100. {band}."),
     "wd_band_good": ("Looking good", "Atrodo gerai"),
     "wd_band_attention": ("Needs attention", "Reikia dėmesio"),
     "wd_band_act": ("Act now", "Veikite dabar"),
@@ -281,6 +282,14 @@ S = {
                         "Grąžintas ankstesnis nustatymas."),
     "wd_log_ack_text": ("Only hidden in this tool. Nothing was changed in Microsoft or Google.",
                        "Paslėpta tik šiame įrankyje. „Microsoft“ ar „Google“ nieko nepakeista."),
+    "wd_sev_high": ("High risk",
+                   "Didelė rizika"),
+    "wd_sev_medium": ("Medium risk",
+                     "Vidutinė rizika"),
+    "wd_sev_low": ("Low risk",
+                  "Maža rizika"),
+    "wd_sev_info": ("For information",
+                   "Informacijai"),
 }
 
 

@@ -99,7 +99,7 @@
   "wd_switch_lang": "English",
   "wd_footer_simulated": "Prototipas. Kiekvienas pakeitimas šiame puslapyje imituojamas su įrašytais, išgalvotais duomenimis.",
   "wd_home_title": "Kiek saugi jūsų organizacijos paskyra?",
-  "wd_score_aria": "Saugumo balas: {score} iš 100",
+  "wd_score_aria": "Saugumo balas: {score} iš 100. {band}.",
   "wd_band_good": "Atrodo gerai",
   "wd_band_attention": "Reikia dėmesio",
   "wd_band_act": "Veikite dabar",
@@ -331,5 +331,9 @@
   "wd_log_consent_simulated": "Prisijungimo žingsnis: imituotas šioje demonstracijoje.",
   "wd_log_consent_not_shown": "Atlikta iš komandinės eilutės, kurioje prisijungimo žingsnio nėra.",
   "wd_log_undo_text": "Grąžintas ankstesnis nustatymas.",
-  "wd_log_ack_text": "Paslėpta tik šiame įrankyje. „Microsoft“ ar „Google“ nieko nepakeista."
+  "wd_log_ack_text": "Paslėpta tik šiame įrankyje. „Microsoft“ ar „Google“ nieko nepakeista.",
+  "wd_sev_high": "Didelė rizika",
+  "wd_sev_medium": "Vidutinė rizika",
+  "wd_sev_low": "Maža rizika",
+  "wd_sev_info": "Informacijai"
 }
