@@ -39,6 +39,8 @@ def test_all_keys_used_in_code_exist():
     used = set(re.findall(r"""\bt\(\s*["']([a-z_]+)["']""", code))
     used |= set(re.findall(r"""\.plural\(\s*["']([a-z_]+)["']""", code))
     en = load_locale("en")
+    # Keys built at run time (e.g. t("wd_band_" + band)) are checked in test_watchdog_i18n.py
+    used = {k for k in used if not k.endswith("_")}
     assert used, "found no translation calls"
     assert used <= set(en), used - set(en)
 

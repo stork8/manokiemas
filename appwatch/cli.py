@@ -9,6 +9,9 @@ import argparse
 import sys
 from pathlib import Path
 
+from .cli_watchdog import add_commands as add_watchdog_commands
+from .fixes import FixError
+from .tenant import StateError
 from .catalogue import CATALOGUE_DIR, CatalogueError, load_catalogue, validate
 from .diff import compare
 from .i18n import SUPPORTED, Translator
@@ -96,7 +99,8 @@ def cmd_check_catalogue(args) -> int:
 
 def build_parser():
     p = argparse.ArgumentParser(prog="appwatch", description=(
-        "Read-only Microsoft 365 app-access check (prototype; works on saved snapshots only)."))
+        "Safety score and watchdog for small organisations on Microsoft 365 or Google "
+        "Workspace (prototype; works on recorded, made-up data only)."))
     p.add_argument("--lang", choices=SUPPORTED, default="en", help="language for output (en or lt)")
     p.add_argument("--catalogue", default=str(CATALOGUE_DIR), help="catalogue folder")
     sub = p.add_subparsers(dest="command", required=True)
@@ -119,6 +123,8 @@ def build_parser():
 
     cc = sub.add_parser("check-catalogue", help="validate the catalogue files")
     cc.set_defaults(func=cmd_check_catalogue)
+
+    add_watchdog_commands(sub)
     return p
 
 
@@ -126,6 +132,6 @@ def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except (SnapshotError, CatalogueError, ValueError) as err:
+    except (SnapshotError, CatalogueError, StateError, FixError, ValueError) as err:
         print(f"error: {err}", file=sys.stderr)
         return EXIT_ERROR
