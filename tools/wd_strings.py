@@ -201,6 +201,7 @@ S = {
     "wd_err_already_undone": ("That was already undone.", "Tai jau atšaukta."),
     "wd_err_no_such_finding": ("That item is no longer open (it may already be fixed).", "Šis dalykas nebeaktualus (galbūt jau sutvarkytas)."),
     "wd_err_not_fixable": ("That action is not offered for this item.", "Šiam dalykui toks veiksmas nesiūlomas."),
+    "wd_err_confirmation_required": ("This change needs a second confirmation. Please read what changes for your staff and tick the box.", "Šiam pakeitimui reikia antro patvirtinimo. Perskaitykite, kas pasikeis darbuotojams, ir pažymėkite langelį."),
     "wd_err_guided_only": ("This one has no safe automatic fix. Use the guide.", "Tam nėra saugaus automatinio sprendimo. Naudokite vadovą."),
     "wd_err_no_such_entry": ("That log entry does not exist.", "Tokio žurnalo įrašo nėra."),
     "wd_err_not_undoable": ("That cannot be undone here.", "To čia atšaukti negalima."),

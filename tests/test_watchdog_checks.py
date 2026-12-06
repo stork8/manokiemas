@@ -200,3 +200,14 @@ def test_apply_event_rejects_unknown_ops(tmp_path):
 def test_load_state_google_has_no_snapshot(make_demo):
     st = load_state(make_demo("google-choir") / "tenant" / "latest")
     assert st.provider == "google" and st.snapshot is None
+
+
+def test_google_person_never_enforced_is_twosv_off(make_demo):
+    wd = make_demo("google-choir")
+    edit(wd, "users.json", lambda d: d["users"].append(
+        {"primaryEmail": "newsinger@choir.example.org", "isEnforcedIn2Sv": False,
+         "isEnrolledIn2Sv": False, "suspended": False, "isAdmin": False}))
+    r = by_check(evaluate_workdir(wd), "mfa")
+    f = next(f for f in r.findings if f.data["user"] == "newsinger@choir.example.org")
+    assert f.kind == "twosv_off"
+    assert f.actions == ["guide:enforce_2sv_google", "simulate_manual_step"]

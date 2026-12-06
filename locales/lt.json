@@ -300,5 +300,6 @@
   "wd_cli_confirm_needed": "Tai 2 lygio taisymas. Perskaitykite, kas pasikeis darbuotojams, ir paleiskite dar kartą su --confirm {token}",
   "wd_cli_guided": "Automatinio taisymo nėra. Sekite vadovą: {title}",
   "wd_skip": "Pereiti prie pagrindinio turinio",
-  "wd_static_copy": "Tai statinė kopija: mygtukai veikia tik gyvame puslapyje (python3 -m appwatch serve)."
+  "wd_static_copy": "Tai statinė kopija: mygtukai veikia tik gyvame puslapyje (python3 -m appwatch serve).",
+  "wd_err_confirmation_required": "Šiam pakeitimui reikia antro patvirtinimo. Perskaitykite, kas pasikeis darbuotojams, ir pažymėkite langelį."
 }
