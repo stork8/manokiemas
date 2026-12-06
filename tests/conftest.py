@@ -18,13 +18,51 @@ QUIET = FIX / "clinic-quiet" / "snapshots"
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
-    """Fail any test that tries to open a network connection."""
+    """Fail any test that tries to open a network connection (loopback is allowed,
+    for the local web UI tests)."""
     import socket
+    real_connect = socket.socket.connect
+    real_create = socket.create_connection
 
-    def guard(*a, **k):
+    def _local(addr):
+        return isinstance(addr, tuple) and addr[0] in ("127.0.0.1", "localhost")
+
+    def guard_connect(self, addr, *a, **k):
+        if _local(addr):
+            return real_connect(self, addr, *a, **k)
         raise RuntimeError("Network access is not allowed in tests")
-    monkeypatch.setattr(socket.socket, "connect", guard)
-    monkeypatch.setattr(socket, "create_connection", guard)
+
+    def guard_create(addr, *a, **k):
+        if _local(addr):
+            return real_create(addr, *a, **k)
+        raise RuntimeError("Network access is not allowed in tests")
+    monkeypatch.setattr(socket.socket, "connect", guard_connect)
+    monkeypatch.setattr(socket, "create_connection", guard_create)
+
+
+WATCHDOG = FIX / "watchdog"
+
+
+@pytest.fixture
+def make_demo(tmp_path):
+    """make_demo("ms-clinic") -> work folder played up to the scenario's demo day."""
+    from appwatch.server import prepare_demo
+
+    def _make(scenario="ms-clinic", name=None):
+        wd = tmp_path / (name or scenario)
+        prepare_demo(wd, scenario)
+        return wd
+    return _make
+
+
+@pytest.fixture
+def fresh_workdir(tmp_path):
+    """fresh_workdir("ms-clinic") -> initialised work folder, no check run yet."""
+    from appwatch.tenant import init_workdir
+
+    def _make(scenario="ms-clinic"):
+        return init_workdir(WATCHDOG / scenario, tmp_path / ("fresh-" + scenario))
+    return _make
 
 
 @pytest.fixture(scope="session")

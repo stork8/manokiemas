@@ -80,7 +80,7 @@ def compute(results, acknowledged_ids=frozenset()) -> ScoreResult:
         mine.sort(key=weight_of, reverse=True)
         if mine and weight_of(mine[0]) > 0:
             reasons.append(Reason(r.check, weight_of(mine[0]), mine))
-    reasons.sort(key=lambda x: (-x.deduction, order[x.check]))
+    reasons.sort(key=lambda x: (-x.deduction, order.get(x.check, len(order))))
     score = max(0, 100 - sum(x.deduction for x in reasons))
     band = next(name for floor, name in BANDS if score >= floor)
     return ScoreResult(score, band, reasons[:MAX_REASONS], reasons[MAX_REASONS:], results,
