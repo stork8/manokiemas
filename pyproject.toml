@@ -1,7 +1,7 @@
 [project]
 name = "appwatch"
-version = "0.1.0"
-description = "Read-only Microsoft 365 app-access check for small organisations (prototype, recorded fixtures only)"
+version = "0.2.0"
+description = "Plain-language safety score and watchdog for small organisations on Microsoft 365 and Google Workspace (prototype, synthetic fixtures only)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0 (code); CC-BY-4.0 (catalogue/ and content)" }
@@ -15,3 +15,6 @@ appwatch = "appwatch.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+appwatch = ["static/*.css"]

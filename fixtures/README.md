@@ -43,3 +43,20 @@ both; these fixtures stay on the v1.0 name.
 - `clinic-quiet/`: two snapshots one day apart with no changes; tenant consent settings tightened.
 
 Regenerate with `python3 fixtures/make_fixtures.py`.
+
+## Watchdog timelines (`watchdog/`)
+
+Made-up organisations for the watchdog demo. Every file is synthetic and marked `"synthetic": true`; the code refuses timelines without that marker. Domains use `example.org`, `example.net` and `example.com`.
+
+| Scenario | Plan | What happens |
+|---|---|---|
+| `ms-clinic` | Microsoft 365 Business Basic, EEA | 30 Nov first check. Then: an inbox rule redirecting mail outside (2 Dec), an unverified AI mail app (3 Dec, computer off), a volunteer made Global Administrator (4 Dec, off), security defaults switched off, mailbox forwarding to a personal address, two "anyone" links and Copilot app announcement MC1152323 (6 Dec), a verified meeting-notes app (7 Dec), then the computer is off until 17 Dec (10-day gap). Demo opens on 6 Dec. |
+| `ms-calm` | Microsoft 365 Business Basic | A tidy tenant (staff cannot connect apps); one public link appears on 7 Dec. |
+| `google-choir` | Google Workspace Business Starter | An AI note app gets Gmail and Drive access (2 Dec); the treasurer auto-forwards mail outside and a member becomes super admin (3 Dec); 2-Step Verification no longer enforced for one person, a members list shared with anyone with the link, and the Gemini in Chrome announcement (4 Dec). Demo opens on 4 Dec. |
+
+Each scenario has `start/` (the tenant on its first day, shaped like Microsoft Graph v1.0 or Google Admin SDK / Gmail / Drive responses, written by hand) and `days.json` (which days the computer is on, the changes made each day, and a "demo only" note of what happened). Regenerate with:
+
+```bash
+python3 fixtures/make_watchdog_fixtures.py
+python3 fixtures/make_google_fixtures.py
+```
