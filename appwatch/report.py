@@ -1,0 +1,100 @@
+"""Language-aware helpers shared by the text and HTML renderers."""
+from dataclasses import dataclass
+from datetime import datetime
+
+from . import diff as D
+from .catalogue import Catalogue
+from .consent import FAIL, evaluate
+from .diff import LOCAL_TZ, DiffResult
+from .i18n import Translator
+from .risk import Assessment, assess
+
+
+@dataclass
+class Report:
+    diff: DiffResult
+    assessment: Assessment
+    consent: list
+    catalogue: Catalogue
+    generated_at: datetime
+
+    @property
+    def consent_failures(self):
+        return [c for c in self.consent if c.status == FAIL]
+
+
+def build_report(diff: DiffResult, catalogue: Catalogue, generated_at: datetime | None = None) -> Report:
+    return Report(diff=diff, assessment=assess(diff, catalogue),
+                  consent=evaluate(catalogue.consent_checks, diff.latest),
+                  catalogue=catalogue,
+                  generated_at=generated_at or datetime.now(LOCAL_TZ))
+
+
+def fmt_time(dt: datetime) -> str:
+    return dt.astimezone(LOCAL_TZ).strftime("%Y-%m-%d %H:%M")
+
+
+def gap_heading(t: Translator, gap: D.Gap) -> str:
+    if gap.days == 0:
+        return t("gap_same_day")
+    return t.plural("gap_days", gap.days)
+
+
+def gap_window(t: Translator, gap: D.Gap) -> str:
+    return t("gap_window", previous=fmt_time(gap.previous), latest=fmt_time(gap.latest))
+
+
+def coverage(t: Translator, access) -> str:
+    if access.kind == "application":
+        return t("coverage_app_only")
+    if access.all_users:
+        return t("coverage_all_users")
+    return t("coverage_some_users", count=access.user_count)
+
+
+def change_text(t: Translator, change: D.Change) -> str:
+    if change.type in (D.MORE_USERS, D.FEWER_USERS):
+        before = t("coverage_all_users") if change.before.all_users else str(change.before.user_count)
+        after = t("coverage_all_users") if change.after.all_users else str(change.after.user_count)
+        return t(f"change_{change.type}", before=before, after=after)
+    return t(f"change_{change.type}")
+
+
+def publisher_text(t: Translator, app) -> str:
+    if app.verified_publisher:
+        return t("publisher_verified", name=app.verified_publisher)
+    return t("publisher_unverified")
+
+
+def explain(catalogue: Catalogue, t: Translator, access) -> str:
+    entry = catalogue.permission(access.permission)
+    if not entry or access.kind not in entry["explain"][t.lang]:
+        return t("perm_unknown")
+    return entry["explain"][t.lang][access.kind]
+
+
+def why(catalogue: Catalogue, t: Translator, permission: str) -> str | None:
+    entry = catalogue.permission(permission)
+    return entry["whyItMatters"][t.lang] if entry else None
+
+
+def reference(catalogue: Catalogue, permission: str) -> str | None:
+    entry = catalogue.permission(permission)
+    return entry["reference"] if entry else None
+
+
+def risk_label(t: Translator, level) -> str:
+    return t(f"risk_{level or 'unknown'}")
+
+
+def revoke_steps(catalogue: Catalogue, t: Translator, routes, app_name: str) -> list:
+    steps = catalogue.revoke["steps"]
+    out = [s.replace("{app}", app_name) for s in steps["open"][t.lang]]
+    for route in routes:
+        out.extend(steps[route][t.lang])
+    out.extend(steps["after"][t.lang])
+    return out
+
+
+def revoke_links(catalogue: Catalogue) -> list:
+    return list(catalogue.revoke.get("basis", {}).get("urls", []))
