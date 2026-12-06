@@ -1,0 +1,223 @@
+{
+  "tenant": "Example Community Clinic (synthetic)",
+  "synthetic": true,
+  "previous": "2026-11-28T09:00:00+02:00",
+  "latest": "2026-12-03T09:05:00+02:00",
+  "gapDays": 5,
+  "gapExceedsFreeLogWindow": false,
+  "findings": [
+    {
+      "rank": 1,
+      "score": 55,
+      "appId": "ea73a628-4a88-4290-9bb0-e09e1f31dd9f",
+      "app": "InboxPilot AI Assistant (fictional)",
+      "verifiedPublisher": null,
+      "highestRisk": "high",
+      "revokeRoutes": [
+        "user_consent"
+      ],
+      "changes": [
+        {
+          "type": "new_app",
+          "permission": "Files.ReadWrite.All",
+          "kind": "delegated"
+        },
+        {
+          "type": "new_app",
+          "permission": "Mail.ReadWrite",
+          "kind": "delegated"
+        },
+        {
+          "type": "new_app",
+          "permission": "Mail.Send",
+          "kind": "delegated"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 45,
+      "appId": "32d960b9-56da-4660-82db-9b0b4b16f87f",
+      "app": "NewsletterSync (fictional)",
+      "verifiedPublisher": null,
+      "highestRisk": "high",
+      "revokeRoutes": [
+        "user_consent"
+      ],
+      "changes": [
+        {
+          "type": "added_permission",
+          "permission": "Mail.Send",
+          "kind": "delegated"
+        }
+      ]
+    }
+  ],
+  "otherChanges": [
+    {
+      "type": "removed_app",
+      "appId": "29eeecd8-1e40-439a-a15b-1952e7171b32",
+      "permission": null,
+      "kind": null
+    }
+  ],
+  "consentSettings": [
+    {
+      "id": "consent.users-cannot-register-apps",
+      "scubaPolicy": "MS.AAD.5.1v1",
+      "status": "fail"
+    },
+    {
+      "id": "consent.user-consent-restricted",
+      "scubaPolicy": "MS.AAD.5.2v1",
+      "status": "fail"
+    },
+    {
+      "id": "consent.admin-consent-workflow",
+      "scubaPolicy": "MS.AAD.5.3v1",
+      "status": "fail"
+    }
+  ],
+  "inventory": [
+    {
+      "appId": "b5c93eac-565b-4ebc-ac86-8652ea2e5bee",
+      "app": "Donor CRM Connector (fictional)",
+      "highestRisk": "high",
+      "permissions": [
+        {
+          "name": "Sites.Read.All",
+          "kind": "application",
+          "risk": "high",
+          "allUsers": false,
+          "users": 0
+        }
+      ]
+    },
+    {
+      "appId": "ea73a628-4a88-4290-9bb0-e09e1f31dd9f",
+      "app": "InboxPilot AI Assistant (fictional)",
+      "highestRisk": "high",
+      "permissions": [
+        {
+          "name": "Files.ReadWrite.All",
+          "kind": "delegated",
+          "risk": "high",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "Mail.ReadWrite",
+          "kind": "delegated",
+          "risk": "high",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "Mail.Send",
+          "kind": "delegated",
+          "risk": "high",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "User.Read",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "offline_access",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": false,
+          "users": 1
+        }
+      ]
+    },
+    {
+      "appId": "32d960b9-56da-4660-82db-9b0b4b16f87f",
+      "app": "NewsletterSync (fictional)",
+      "highestRisk": "high",
+      "permissions": [
+        {
+          "name": "Mail.Send",
+          "kind": "delegated",
+          "risk": "high",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "Contacts.Read",
+          "kind": "delegated",
+          "risk": "medium",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "User.Read",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "offline_access",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": false,
+          "users": 1
+        }
+      ]
+    },
+    {
+      "appId": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
+      "app": "Microsoft Graph Command Line Tools",
+      "highestRisk": "medium",
+      "permissions": [
+        {
+          "name": "Directory.Read.All",
+          "kind": "delegated",
+          "risk": "medium",
+          "allUsers": false,
+          "users": 1
+        },
+        {
+          "name": "User.Read",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": false,
+          "users": 1
+        }
+      ]
+    },
+    {
+      "appId": "c75c9288-a5fa-4445-8083-4ff2bc88e136",
+      "app": "RotaPlanner (fictional)",
+      "highestRisk": "medium",
+      "permissions": [
+        {
+          "name": "Calendars.ReadWrite",
+          "kind": "delegated",
+          "risk": "medium",
+          "allUsers": true,
+          "users": 0
+        },
+        {
+          "name": "User.Read",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": true,
+          "users": 0
+        },
+        {
+          "name": "offline_access",
+          "kind": "delegated",
+          "risk": "low",
+          "allUsers": true,
+          "users": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App access check: Example Community Clinic (synthetic)</title>
+<style>
+:root{--fg:#1b1b1b;--muted:#4a4a4a;--bg:#fff;--line:#d0d0d0;--card:#f7f7f5;
+--crit:#8a1414;--high:#a33d00;--med:#6b5800;--low:#2f5d2f;--unk:#4b3f72;--link:#0b4f9c}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fg);
+background:var(--bg);margin:0 auto;max-width:60rem;padding:1rem 1.25rem 3rem}
+a{color:var(--link)} a:focus,summary:focus{outline:3px solid #f0b400;outline-offset:2px}
+.skip{position:absolute;left:-999px} .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+header{border-bottom:2px solid var(--fg);margin-bottom:1rem}
+h1{margin:.2rem 0;font-size:1.8rem} h2{margin-top:2rem;border-bottom:1px solid var(--line)}
+h3{margin:.2rem 0 .4rem;font-size:1.2rem}
+.tag{color:var(--muted);margin:.2rem 0 .8rem}
+.banner{background:#fff4ce;border:2px solid #8a6d00;padding:.6rem .8rem;margin:.8rem 0;font-weight:600}
+.note{color:var(--muted);font-size:.92rem}
+.warn{background:#fde8e8;border-left:6px solid var(--crit);padding:.6rem .8rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;padding:0;list-style:none}
+.summary li{background:var(--card);border:1px solid var(--line);padding:.6rem .8rem}
+.summary b{display:block;font-size:1.6rem}
+.card{border:1px solid var(--line);border-left:8px solid var(--line);background:var(--card);
+padding:.8rem 1rem;margin:1rem 0}
+.card.critical{border-left-color:var(--crit)} .card.high{border-left-color:var(--high)}
+.card.medium{border-left-color:var(--med)} .card.low{border-left-color:var(--low)}
+.card.unknown{border-left-color:var(--unk)}
+.rank{display:inline-block;background:var(--fg);color:#fff;padding:.05rem .5rem;font-weight:700;margin-right:.4rem}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:3px;color:#fff;font-size:.85rem;font-weight:700}
+.badge.critical{background:var(--crit)} .badge.high{background:var(--high)}
+.badge.medium{background:var(--med)} .badge.low{background:var(--low)} .badge.unknown{background:var(--unk)}
+.new{display:inline-block;border:1px solid var(--fg);font-size:.8rem;padding:0 .3rem;margin-left:.3rem}
+.perm{border-top:1px dashed var(--line);padding:.5rem 0}
+code{background:#ececec;padding:0 .25rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:#ececec}
+ol.steps li{margin:.25rem 0}
+.status-pass{color:var(--low);font-weight:700} .status-fail{color:var(--crit);font-weight:700}
+.status-missing{color:var(--muted);font-weight:700}
+footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.6rem;color:var(--muted);font-size:.9rem}
+@media print{.skip{display:none} a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#do-first">Skip to “Do this first”</a>
+<header>
+<h1>App access check</h1>
+<p class="tag">Which apps can reach your organisation&#x27;s email and files, and what changed since the last check.</p>
+<p><a href="report.lt.html" hreflang="lt" lang="lt">Lietuviškai</a></p>
+</header><main>
+<p class="banner" role="note">Synthetic test data. This report uses a made-up organisation. No real Microsoft 365 tenant was contacted.</p>
+<p class="note">The Lithuanian texts are drafts that still need review by a native speaker.</p>
+<p><b>Organisation:</b> Example Community Clinic (synthetic)<br><b>Report made:</b> 2026-12-06 21:14</p>
+<h2 id="gap">Changes since the previous check, 5 days ago</h2>
+<p>Previous snapshot: 2026-11-28 09:00. Latest snapshot: 2026-12-03 09:05. Times are Europe/Vilnius.</p>
+<h2>Summary</h2><ul class="summary"><li><b>2</b>New or widened risky access</li><li><b>1</b>Other changes</li><li><b>5</b>Apps with access now</li><li><b>3</b>Consent settings to fix</li></ul>
+<h2 id="do-first">Do this first</h2>
+<p>Start with number 1. Each item says what changed, what it means and how to remove it. You decide what to remove. This tool only reads; it never changes anything.</p>
+<article class="card high" aria-labelledby="f1">
+<h3 id="f1"><span class="rank">1</span>InboxPilot AI Assistant (fictional) <span class="badge high">High</span></h3>
+<p class="note">Publisher not verified by Microsoft · appId <code>ea73a628-4a88-4290-9bb0-e09e1f31dd9f</code></p>
+<p><b>What changed:</b></p><ul><li>New app: it was not there in the previous snapshot.</li></ul>
+<div class="perm"><p><code>Files.ReadWrite.All</code> <span class="badge high">High</span> <span class="note">(Acts as the person who approved it)</span></p>
+<p>Can read, change, upload and delete every file the approving person can reach in OneDrive, SharePoint and Teams.</p>
+<p class="note"><b>Whose data:</b> People who approved it: 1</p>
+<p class="note"><b>Why it matters:</b> Besides reading documents, this access can overwrite or delete them, which is how data is destroyed or held to ransom.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadwriteall" rel="noopener noreferrer">Microsoft&#x27;s technical reference: Files.ReadWrite.All</a></p>
+</div>
+<div class="perm"><p><code>Mail.ReadWrite</code> <span class="badge high">High</span> <span class="note">(Acts as the person who approved it)</span></p>
+<p>Can read, write, change, move and delete email in the mailbox of each person who approved it. This permission alone does not send mail, but it can create drafts and quietly hide or delete messages.</p>
+<p class="note"><b>Whose data:</b> People who approved it: 1</p>
+<p class="note"><b>Why it matters:</b> An attacker with this access can read everything and delete the warning emails you would otherwise see, such as security alerts or replies to fraud.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite" rel="noopener noreferrer">Microsoft&#x27;s technical reference: Mail.ReadWrite</a></p>
+</div>
+<div class="perm"><p><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">(Acts as the person who approved it)</span></p>
+<p>Can send email that comes from the real address of the person who approved it.</p>
+<p class="note"><b>Whose data:</b> People who approved it: 1</p>
+<p class="note"><b>Why it matters:</b> Mail sent this way comes from your genuine address, so people trust it. It is a common route for phishing and fake-invoice fraud against your contacts.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend" rel="noopener noreferrer">Microsoft&#x27;s technical reference: Mail.Send</a></p>
+</div>
+<p class="note">Other permissions this app already holds: <code>User.Read</code>, <code>offline_access</code></p>
+<h4>How to remove this access (Microsoft Entra admin centre)</h4><ol class="steps">
+<li>Sign in to the Microsoft Entra admin centre (https://entra.microsoft.com) with an admin account (at least the Cloud Application Administrator role).</li>
+<li>Go to Entra ID &gt; Enterprise apps &gt; All applications.</li>
+<li>Search for “InboxPilot AI Assistant (fictional)” and open it.</li>
+<li>Select Permissions, then the User consent tab, to see who approved the app.</li>
+<li>The admin centre can&#x27;t remove a person&#x27;s own approval directly. The quickest step you can take there: select Properties, set “Enabled for users to sign-in?” to No, and select Save. Microsoft then stops issuing new tokens to this app in your organisation.</li>
+<li>To remove the approvals completely, an IT helper can delete them with Microsoft Graph or PowerShell, following Microsoft&#x27;s guide linked below.</li>
+<li>Removing access does not stop people approving the app again. See the consent settings section of this report.</li>
+</ol><p class="note"><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">Microsoft&#x27;s guide 1</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal" rel="noopener noreferrer">Microsoft&#x27;s guide 2</a></p>
+</article>
+<article class="card high" aria-labelledby="f2">
+<h3 id="f2"><span class="rank">2</span>NewsletterSync (fictional) <span class="badge high">High</span></h3>
+<p class="note">Publisher not verified by Microsoft · appId <code>32d960b9-56da-4660-82db-9b0b4b16f87f</code></p>
+<p><b>What changed:</b></p><ul><li>Widened: the app gained a permission it did not have before.</li></ul>
+<div class="perm"><p><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">(Acts as the person who approved it)</span></p>
+<p>Can send email that comes from the real address of the person who approved it.</p>
+<p class="note"><b>Whose data:</b> People who approved it: 1</p>
+<p class="note"><b>Why it matters:</b> Mail sent this way comes from your genuine address, so people trust it. It is a common route for phishing and fake-invoice fraud against your contacts.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend" rel="noopener noreferrer">Microsoft&#x27;s technical reference: Mail.Send</a></p>
+</div>
+<p class="note">Other permissions this app already holds: <code>Contacts.Read</code>, <code>User.Read</code>, <code>offline_access</code></p>
+<h4>How to remove this access (Microsoft Entra admin centre)</h4><ol class="steps">
+<li>Sign in to the Microsoft Entra admin centre (https://entra.microsoft.com) with an admin account (at least the Cloud Application Administrator role).</li>
+<li>Go to Entra ID &gt; Enterprise apps &gt; All applications.</li>
+<li>Search for “NewsletterSync (fictional)” and open it.</li>
+<li>Select Permissions, then the User consent tab, to see who approved the app.</li>
+<li>The admin centre can&#x27;t remove a person&#x27;s own approval directly. The quickest step you can take there: select Properties, set “Enabled for users to sign-in?” to No, and select Save. Microsoft then stops issuing new tokens to this app in your organisation.</li>
+<li>To remove the approvals completely, an IT helper can delete them with Microsoft Graph or PowerShell, following Microsoft&#x27;s guide linked below.</li>
+<li>Removing access does not stop people approving the app again. See the consent settings section of this report.</li>
+</ol><p class="note"><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">Microsoft&#x27;s guide 1</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal" rel="noopener noreferrer">Microsoft&#x27;s guide 2</a></p>
+</article>
+<h2>Other changes</h2><table><thead><tr><th scope="col">App</th><th scope="col">Permission</th><th scope="col">What changed</th></tr></thead><tbody>
+<tr><td>Old Survey Tool (fictional)</td><td>—</td><td>Removed: this app is no longer connected.</td></tr>
+</tbody></table>
+<h2 id="consent">Consent settings</h2><p>These settings decide who can let apps in. The checks are derived from CISA ScubaGear (public domain).</p>
+<table><thead><tr><th scope="col">Status</th><th scope="col">Consent settings</th></tr></thead><tbody>
+<tr><td class="status-fail">Fix</td><td><b>Only admins can register new apps</b><p>Any staff member can register a new app in your organisation. A small organisation rarely needs this, and it makes it easier to slip in a harmful app.</p><p><b>How to fix:</b> Entra admin centre &gt; Entra ID &gt; Users &gt; User settings: set “Users can register applications” to No, then Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad51v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.1v1.</a></p></td></tr>
+<tr><td class="status-fail">Fix</td><td><b>Staff cannot approve any app on their own</b><p>Any staff member can let any app read their mail and files with one click on an approval screen. This is how most unwanted apps get in, including the phishing “approve this app” trick.</p><p><b>How to fix:</b> Entra admin centre &gt; Entra ID &gt; Enterprise apps &gt; Consent and permissions &gt; User consent settings: choose “Do not allow user consent”, or “Allow user consent for apps from verified publishers, for selected permissions”. Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad52v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.2v1.</a></p></td></tr>
+<tr><td class="status-fail">Fix</td><td><b>Staff can ask an admin to approve an app</b><p>There is no way for staff to request an app. Once you stop staff approving apps themselves, turn this on so they can still ask, and someone you trust reviews each request.</p><p><b>How to fix:</b> Entra admin centre &gt; Entra ID &gt; Enterprise apps &gt; Consent and permissions &gt; Admin consent settings: set “Users can request admin consent to apps they are unable to consent to” to Yes, add reviewers, then Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad53v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.3v1.</a></p></td></tr>
+</tbody></table>
+<h2 id="inventory">All apps with access now</h2><table><thead><tr><th scope="col">App</th><th scope="col">Publisher</th><th scope="col">Permissions</th><th scope="col">Highest risk</th></tr></thead><tbody>
+<tr><td>Donor CRM Connector (fictional)</td><td>Publisher verified by Microsoft: Donor CRM Co (fictional)</td><td><code>Sites.Read.All</code> <span class="badge high">High</span> <span class="note">The app itself, with nobody signed in</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>InboxPilot AI Assistant (fictional)<span class="new">new</span></td><td>Publisher not verified by Microsoft</td><td><code>Files.ReadWrite.All</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>Mail.ReadWrite</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>NewsletterSync (fictional)</td><td>Publisher not verified by Microsoft</td><td><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><span class="new">new</span><br><code>Contacts.Read</code> <span class="badge medium">Medium</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>Microsoft Graph Command Line Tools</td><td>Publisher not verified by Microsoft</td><td><code>Directory.Read.All</code> <span class="badge medium">Medium</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge medium">Medium</span></td></tr>
+<tr><td>RotaPlanner (fictional)</td><td>Publisher verified by Microsoft: RotaPlanner Ltd (fictional)</td><td><code>Calendars.ReadWrite</code> <span class="badge medium">Medium</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span></td><td><span class="badge medium">Medium</span></td></tr>
+</tbody></table>
+</main><footer><p>Read-only. This report was made on your own computer from saved snapshots. Nothing was sent anywhere.</p><p>This is a prototype. It explains app access; it is not a full security audit.</p><p>Code: Apache-2.0. Permission catalogue and texts: CC BY 4.0. <a href="https://learn.microsoft.com/en-us/graph/permissions-reference" rel="noopener noreferrer">Microsoft Graph permissions reference</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md" rel="noopener noreferrer">CISA ScubaGear</a></p></footer>
+</body>
+</html>

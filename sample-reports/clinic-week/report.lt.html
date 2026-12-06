@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Programėlių prieigos patikra: Example Community Clinic (synthetic)</title>
+<style>
+:root{--fg:#1b1b1b;--muted:#4a4a4a;--bg:#fff;--line:#d0d0d0;--card:#f7f7f5;
+--crit:#8a1414;--high:#a33d00;--med:#6b5800;--low:#2f5d2f;--unk:#4b3f72;--link:#0b4f9c}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fg);
+background:var(--bg);margin:0 auto;max-width:60rem;padding:1rem 1.25rem 3rem}
+a{color:var(--link)} a:focus,summary:focus{outline:3px solid #f0b400;outline-offset:2px}
+.skip{position:absolute;left:-999px} .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+header{border-bottom:2px solid var(--fg);margin-bottom:1rem}
+h1{margin:.2rem 0;font-size:1.8rem} h2{margin-top:2rem;border-bottom:1px solid var(--line)}
+h3{margin:.2rem 0 .4rem;font-size:1.2rem}
+.tag{color:var(--muted);margin:.2rem 0 .8rem}
+.banner{background:#fff4ce;border:2px solid #8a6d00;padding:.6rem .8rem;margin:.8rem 0;font-weight:600}
+.note{color:var(--muted);font-size:.92rem}
+.warn{background:#fde8e8;border-left:6px solid var(--crit);padding:.6rem .8rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;padding:0;list-style:none}
+.summary li{background:var(--card);border:1px solid var(--line);padding:.6rem .8rem}
+.summary b{display:block;font-size:1.6rem}
+.card{border:1px solid var(--line);border-left:8px solid var(--line);background:var(--card);
+padding:.8rem 1rem;margin:1rem 0}
+.card.critical{border-left-color:var(--crit)} .card.high{border-left-color:var(--high)}
+.card.medium{border-left-color:var(--med)} .card.low{border-left-color:var(--low)}
+.card.unknown{border-left-color:var(--unk)}
+.rank{display:inline-block;background:var(--fg);color:#fff;padding:.05rem .5rem;font-weight:700;margin-right:.4rem}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:3px;color:#fff;font-size:.85rem;font-weight:700}
+.badge.critical{background:var(--crit)} .badge.high{background:var(--high)}
+.badge.medium{background:var(--med)} .badge.low{background:var(--low)} .badge.unknown{background:var(--unk)}
+.new{display:inline-block;border:1px solid var(--fg);font-size:.8rem;padding:0 .3rem;margin-left:.3rem}
+.perm{border-top:1px dashed var(--line);padding:.5rem 0}
+code{background:#ececec;padding:0 .25rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:#ececec}
+ol.steps li{margin:.25rem 0}
+.status-pass{color:var(--low);font-weight:700} .status-fail{color:var(--crit);font-weight:700}
+.status-missing{color:var(--muted);font-weight:700}
+footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.6rem;color:var(--muted);font-size:.9rem}
+@media print{.skip{display:none} a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#do-first">Pereiti prie „Pirmiausia padarykite tai“</a>
+<header>
+<h1>Programėlių prieigos patikra</h1>
+<p class="tag">Kurios programėlės gali pasiekti jūsų organizacijos paštą ir failus, ir kas pasikeitė nuo paskutinės patikros.</p>
+<p><a href="report.en.html" hreflang="en" lang="en">In English</a></p>
+</header><main>
+<p class="banner" role="note">Bandomieji duomenys. Šioje ataskaitoje naudojama išgalvota organizacija. Į jokį tikrą „Microsoft 365“ nuomininką nebuvo kreiptasi.</p>
+<p class="note">Lietuviški tekstai yra juodraščiai, kuriuos dar turi peržiūrėti gimtakalbis.</p>
+<p><b>Organizacija:</b> Example Community Clinic (synthetic)<br><b>Ataskaita sudaryta:</b> 2026-12-06 21:14</p>
+<h2 id="gap">Pokyčiai nuo ankstesnės patikros prieš 5 dienas</h2>
+<p>Ankstesnė momentinė kopija: 2026-11-28 09:00. Naujausia momentinė kopija: 2026-12-03 09:05. Laikas nurodytas Vilniaus laiku (Europe/Vilnius).</p>
+<h2>Santrauka</h2><ul class="summary"><li><b>2</b>Nauja ar išplėsta rizikinga prieiga</li><li><b>1</b>Kiti pokyčiai</li><li><b>5</b>Programėlės, kurios dabar turi prieigą</li><li><b>3</b>Taisytini patvirtinimo nustatymai</li></ul>
+<h2 id="do-first">Pirmiausia padarykite tai</h2>
+<p>Pradėkite nuo 1 numerio. Prie kiekvieno punkto parašyta, kas pasikeitė, ką tai reiškia ir kaip prieigą pašalinti. Ką šalinti, sprendžiate jūs. Ši priemonė tik skaito ir niekada nieko nekeičia.</p>
+<article class="card high" aria-labelledby="f1">
+<h3 id="f1"><span class="rank">1</span>InboxPilot AI Assistant (fictional) <span class="badge high">Didelė</span></h3>
+<p class="note">Leidėjas nepatvirtintas „Microsoft“ · appId <code>ea73a628-4a88-4290-9bb0-e09e1f31dd9f</code></p>
+<p><b>Kas pasikeitė:</b></p><ul><li>Nauja programėlė: ankstesnėje kopijoje jos nebuvo.</li></ul>
+<div class="perm"><p><code>Files.ReadWrite.All</code> <span class="badge high">Didelė</span> <span class="note">(Veikia ją patvirtinusio žmogaus vardu)</span></p>
+<p>Gali skaityti, keisti, įkelti ir trinti visus failus, kuriuos patvirtinęs žmogus pasiekia „OneDrive“, „SharePoint“ ir „Teams“.</p>
+<p class="note"><b>Kieno duomenys:</b> Ją patvirtinę žmonės: 1</p>
+<p class="note"><b>Kodėl tai svarbu:</b> Be dokumentų skaitymo, ši prieiga leidžia juos perrašyti ar ištrinti. Taip duomenys sunaikinami arba užšifruojami išpirkai.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadwriteall" rel="noopener noreferrer">„Microsoft“ techninis aprašas: Files.ReadWrite.All</a></p>
+</div>
+<div class="perm"><p><code>Mail.ReadWrite</code> <span class="badge high">Didelė</span> <span class="note">(Veikia ją patvirtinusio žmogaus vardu)</span></p>
+<p>Gali skaityti, rašyti, keisti, perkelti ir trinti laiškus kiekvieno ją patvirtinusio žmogaus pašto dėžutėje. Vien šis leidimas laiškų nesiunčia, bet gali kurti juodraščius ir tyliai slėpti ar trinti laiškus.</p>
+<p class="note"><b>Kieno duomenys:</b> Ją patvirtinę žmonės: 1</p>
+<p class="note"><b>Kodėl tai svarbu:</b> Užpuolikas su tokia prieiga gali viską perskaityti ir ištrinti įspėjamuosius laiškus, kuriuos kitaip pamatytumėte, pvz., saugumo pranešimus ar atsakymus į sukčiavimą.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite" rel="noopener noreferrer">„Microsoft“ techninis aprašas: Mail.ReadWrite</a></p>
+</div>
+<div class="perm"><p><code>Mail.Send</code> <span class="badge high">Didelė</span> <span class="note">(Veikia ją patvirtinusio žmogaus vardu)</span></p>
+<p>Gali siųsti laiškus iš tikrojo ją patvirtinusio žmogaus adreso.</p>
+<p class="note"><b>Kieno duomenys:</b> Ją patvirtinę žmonės: 1</p>
+<p class="note"><b>Kodėl tai svarbu:</b> Taip išsiųsti laiškai ateina iš jūsų tikro adreso, todėl žmonės jais pasitiki. Tai dažnas būdas siuntinėti apgaulingus laiškus ir netikras sąskaitas jūsų kontaktams.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend" rel="noopener noreferrer">„Microsoft“ techninis aprašas: Mail.Send</a></p>
+</div>
+<p class="note">Kiti šios programėlės jau turimi leidimai: <code>User.Read</code>, <code>offline_access</code></p>
+<h4>Kaip pašalinti šią prieigą („Microsoft Entra“ administravimo centras)</h4><ol class="steps">
+<li>Prisijunkite prie „Microsoft Entra“ administravimo centro (https://entra.microsoft.com) administratoriaus paskyra (bent „Cloud Application Administrator“ vaidmuo).</li>
+<li>Eikite į Entra ID &gt; Enterprise apps &gt; All applications.</li>
+<li>Suraskite „InboxPilot AI Assistant (fictional)“ ir atidarykite.</li>
+<li>Pasirinkite Permissions, tada skirtuką User consent, kad pamatytumėte, kas patvirtino programėlę.</li>
+<li>Administravimo centre žmogaus suteikto patvirtinimo tiesiogiai pašalinti negalima. Greičiausias žingsnis, kurį ten galite atlikti: pasirinkite Properties, nustatykite „Enabled for users to sign-in?“ į No ir spauskite Save. Tada „Microsoft“ nebeišduoda šiai programėlei naujų prieigos raktų jūsų organizacijoje.</li>
+<li>Norint patvirtinimus pašalinti visiškai, IT pagalbininkas gali juos ištrinti per „Microsoft Graph“ arba „PowerShell“ pagal toliau nurodytą „Microsoft“ vadovą.</li>
+<li>Pašalinus prieigą, žmonės vis tiek gali programėlę patvirtinti iš naujo. Žr. šios ataskaitos skyrių apie patvirtinimo nustatymus.</li>
+</ol><p class="note"><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">„Microsoft“ vadovas 1</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal" rel="noopener noreferrer">„Microsoft“ vadovas 2</a></p>
+</article>
+<article class="card high" aria-labelledby="f2">
+<h3 id="f2"><span class="rank">2</span>NewsletterSync (fictional) <span class="badge high">Didelė</span></h3>
+<p class="note">Leidėjas nepatvirtintas „Microsoft“ · appId <code>32d960b9-56da-4660-82db-9b0b4b16f87f</code></p>
+<p><b>Kas pasikeitė:</b></p><ul><li>Išplėsta: programėlė gavo leidimą, kurio anksčiau neturėjo.</li></ul>
+<div class="perm"><p><code>Mail.Send</code> <span class="badge high">Didelė</span> <span class="note">(Veikia ją patvirtinusio žmogaus vardu)</span></p>
+<p>Gali siųsti laiškus iš tikrojo ją patvirtinusio žmogaus adreso.</p>
+<p class="note"><b>Kieno duomenys:</b> Ją patvirtinę žmonės: 1</p>
+<p class="note"><b>Kodėl tai svarbu:</b> Taip išsiųsti laiškai ateina iš jūsų tikro adreso, todėl žmonės jais pasitiki. Tai dažnas būdas siuntinėti apgaulingus laiškus ir netikras sąskaitas jūsų kontaktams.</p>
+<p class="note"><a href="https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend" rel="noopener noreferrer">„Microsoft“ techninis aprašas: Mail.Send</a></p>
+</div>
+<p class="note">Kiti šios programėlės jau turimi leidimai: <code>Contacts.Read</code>, <code>User.Read</code>, <code>offline_access</code></p>
+<h4>Kaip pašalinti šią prieigą („Microsoft Entra“ administravimo centras)</h4><ol class="steps">
+<li>Prisijunkite prie „Microsoft Entra“ administravimo centro (https://entra.microsoft.com) administratoriaus paskyra (bent „Cloud Application Administrator“ vaidmuo).</li>
+<li>Eikite į Entra ID &gt; Enterprise apps &gt; All applications.</li>
+<li>Suraskite „NewsletterSync (fictional)“ ir atidarykite.</li>
+<li>Pasirinkite Permissions, tada skirtuką User consent, kad pamatytumėte, kas patvirtino programėlę.</li>
+<li>Administravimo centre žmogaus suteikto patvirtinimo tiesiogiai pašalinti negalima. Greičiausias žingsnis, kurį ten galite atlikti: pasirinkite Properties, nustatykite „Enabled for users to sign-in?“ į No ir spauskite Save. Tada „Microsoft“ nebeišduoda šiai programėlei naujų prieigos raktų jūsų organizacijoje.</li>
+<li>Norint patvirtinimus pašalinti visiškai, IT pagalbininkas gali juos ištrinti per „Microsoft Graph“ arba „PowerShell“ pagal toliau nurodytą „Microsoft“ vadovą.</li>
+<li>Pašalinus prieigą, žmonės vis tiek gali programėlę patvirtinti iš naujo. Žr. šios ataskaitos skyrių apie patvirtinimo nustatymus.</li>
+</ol><p class="note"><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">„Microsoft“ vadovas 1</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal" rel="noopener noreferrer">„Microsoft“ vadovas 2</a></p>
+</article>
+<h2>Kiti pokyčiai</h2><table><thead><tr><th scope="col">Programėlė</th><th scope="col">Leidimas</th><th scope="col">Kas pasikeitė</th></tr></thead><tbody>
+<tr><td>Old Survey Tool (fictional)</td><td>—</td><td>Pašalinta: ši programėlė nebeprijungta.</td></tr>
+</tbody></table>
+<h2 id="consent">Patvirtinimo nustatymai</h2><p>Šie nustatymai lemia, kas gali įsileisti programėles. Patikros paremtos CISA „ScubaGear“ (viešasis domenas).</p>
+<table><thead><tr><th scope="col">Būsena</th><th scope="col">Patvirtinimo nustatymai</th></tr></thead><tbody>
+<tr><td class="status-fail">Taisyti</td><td><b>Naujas programėles registruoti gali tik administratoriai</b><p>Bet kuris darbuotojas gali užregistruoti naują programėlę jūsų organizacijoje. Mažai organizacijai to retai reikia, o kenksmingą programėlę įsiūlyti tampa lengviau.</p><p><b>Kaip pataisyti:</b> „Entra“ administravimo centras &gt; Entra ID &gt; Users &gt; User settings: nustatykite „Users can register applications“ į No ir spauskite Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad51v1" rel="noopener noreferrer">Paremta CISA „ScubaGear“ taisykle MS.AAD.5.1v1.</a></p></td></tr>
+<tr><td class="status-fail">Taisyti</td><td><b>Darbuotojai negali patys patvirtinti bet kokios programėlės</b><p>Bet kuris darbuotojas vienu paspaudimu patvirtinimo lange gali leisti bet kuriai programėlei skaityti jo laiškus ir failus. Taip patenka dauguma nepageidaujamų programėlių, įskaitant apgaulingą „patvirtinkite šią programėlę“ triuką.</p><p><b>Kaip pataisyti:</b> „Entra“ administravimo centras &gt; Entra ID &gt; Enterprise apps &gt; Consent and permissions &gt; User consent settings: pasirinkite „Do not allow user consent“ arba „Allow user consent for apps from verified publishers, for selected permissions“. Spauskite Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad52v1" rel="noopener noreferrer">Paremta CISA „ScubaGear“ taisykle MS.AAD.5.2v1.</a></p></td></tr>
+<tr><td class="status-fail">Taisyti</td><td><b>Darbuotojai gali paprašyti administratoriaus patvirtinti programėlę</b><p>Darbuotojai neturi būdo paprašyti programėlės. Uždraudę darbuotojams patiems tvirtinti programėles, įjunkite šią funkciją: jie vis tiek galės paprašyti, o kiekvieną prašymą peržiūrės patikimas žmogus.</p><p><b>Kaip pataisyti:</b> „Entra“ administravimo centras &gt; Entra ID &gt; Enterprise apps &gt; Consent and permissions &gt; Admin consent settings: nustatykite „Users can request admin consent to apps they are unable to consent to“ į Yes, pridėkite peržiūrėtojus ir spauskite Save.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad53v1" rel="noopener noreferrer">Paremta CISA „ScubaGear“ taisykle MS.AAD.5.3v1.</a></p></td></tr>
+</tbody></table>
+<h2 id="inventory">Visos programėlės, kurios dabar turi prieigą</h2><table><thead><tr><th scope="col">Programėlė</th><th scope="col">Leidėjas</th><th scope="col">Leidimai</th><th scope="col">Didžiausia rizika</th></tr></thead><tbody>
+<tr><td>Donor CRM Connector (fictional)</td><td>Leidėją patvirtino „Microsoft“: Donor CRM Co (fictional)</td><td><code>Sites.Read.All</code> <span class="badge high">Didelė</span> <span class="note">Pati programėlė, kai niekas neprisijungęs</span></td><td><span class="badge high">Didelė</span></td></tr>
+<tr><td>InboxPilot AI Assistant (fictional)<span class="new">nauja</span></td><td>Leidėjas nepatvirtintas „Microsoft“</td><td><code>Files.ReadWrite.All</code> <span class="badge high">Didelė</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>Mail.ReadWrite</code> <span class="badge high">Didelė</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>Mail.Send</code> <span class="badge high">Didelė</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>User.Read</code> <span class="badge low">Maža</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>offline_access</code> <span class="badge low">Maža</span> <span class="note">Ją patvirtinę žmonės: 1</span></td><td><span class="badge high">Didelė</span></td></tr>
+<tr><td>NewsletterSync (fictional)</td><td>Leidėjas nepatvirtintas „Microsoft“</td><td><code>Mail.Send</code> <span class="badge high">Didelė</span> <span class="note">Ją patvirtinę žmonės: 1</span><span class="new">nauja</span><br><code>Contacts.Read</code> <span class="badge medium">Vidutinė</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>User.Read</code> <span class="badge low">Maža</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>offline_access</code> <span class="badge low">Maža</span> <span class="note">Ją patvirtinę žmonės: 1</span></td><td><span class="badge high">Didelė</span></td></tr>
+<tr><td>Microsoft Graph Command Line Tools</td><td>Leidėjas nepatvirtintas „Microsoft“</td><td><code>Directory.Read.All</code> <span class="badge medium">Vidutinė</span> <span class="note">Ją patvirtinę žmonės: 1</span><br><code>User.Read</code> <span class="badge low">Maža</span> <span class="note">Ją patvirtinę žmonės: 1</span></td><td><span class="badge medium">Vidutinė</span></td></tr>
+<tr><td>RotaPlanner (fictional)</td><td>Leidėją patvirtino „Microsoft“: RotaPlanner Ltd (fictional)</td><td><code>Calendars.ReadWrite</code> <span class="badge medium">Vidutinė</span> <span class="note">Visi organizacijos žmonės (administratorius patvirtino visiems)</span><br><code>User.Read</code> <span class="badge low">Maža</span> <span class="note">Visi organizacijos žmonės (administratorius patvirtino visiems)</span><br><code>offline_access</code> <span class="badge low">Maža</span> <span class="note">Visi organizacijos žmonės (administratorius patvirtino visiems)</span></td><td><span class="badge medium">Vidutinė</span></td></tr>
+</tbody></table>
+</main><footer><p>Tik skaitymas. Ši ataskaita sudaryta jūsų kompiuteryje iš išsaugotų kopijų. Niekas niekur nebuvo išsiųsta.</p><p>Tai prototipas. Jis paaiškina programėlių prieigą, bet nėra išsamus saugumo auditas.</p><p>Kodas: Apache-2.0. Leidimų katalogas ir tekstai: CC BY 4.0. <a href="https://learn.microsoft.com/en-us/graph/permissions-reference" rel="noopener noreferrer">Microsoft Graph permissions reference</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md" rel="noopener noreferrer">CISA ScubaGear</a></p></footer>
+</body>
+</html>
