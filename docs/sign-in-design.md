@@ -19,24 +19,27 @@ records the agreed design for when live reading is built, after Pijus agrees to 
 
 ## Scopes: delegated, read-only
 
-| Scope | Why | Admin consent required (per Microsoft reference) |
+Agreed (6 Dec 2026, after Critic's follow-up): three delegated, read-only scopes. All three need admin
+consent, and they are still granted with **one admin-consent click**. The kit only reads policy and
+settings; it never asks for a write scope.
+
+| Scope | Why | Admin consent required (per Microsoft reference, checked 6 Dec 2026) |
 |---|---|---|
 | `Directory.Read.All` | `GET /oauth2PermissionGrants` (least-privileged permission per the API page) | Yes |
 | `Application.Read.All` | `GET /servicePrincipals`, `GET /servicePrincipals/{id}/appRoleAssignedTo` | Yes |
-| `Policy.Read.All` (**gap found while building**) | `GET /policies/authorizationPolicy`, for consent-settings checks MS.AAD.5.1 and 5.2 | Yes |
+| `Policy.Read.All` | `GET /policies/authorizationPolicy` and `GET /policies/adminConsentRequestPolicy`, for the three consent-settings checks (MS.AAD.5.1, 5.2 and 5.3) | Yes |
 
-`decision.md` lists only `Directory.Read.All` and `Application.Read.All`. Microsoft's API pages (checked
-6 Dec 2026) say:
+Microsoft's API pages (checked 6 Dec 2026):
 
-- `GET /policies/authorizationPolicy`: least-privileged `Policy.Read.All`; the only higher option listed
-  is `Policy.ReadWrite.Authorization`. `Directory.Read.All` is **not** listed, so the two agreed scopes
-  are not enough for checks MS.AAD.5.1 and 5.2.
-- `GET /policies/adminConsentRequestPolicy`: least-privileged `Policy.Read.All`, with `Directory.Read.All`
-  listed as a higher-privileged option, so check MS.AAD.5.3 works with the agreed scopes.
+- `GET /policies/authorizationPolicy` (checks 5.1 and 5.2): least-privileged `Policy.Read.All`. The only
+  higher option listed is `Policy.ReadWrite.Authorization`. `Directory.Read.All` is **not** listed, so
+  this third scope is required to evaluate those two checks.
+- `GET /policies/adminConsentRequestPolicy` (check 5.3): least-privileged `Policy.Read.All`, with
+  `Directory.Read.All` listed as a higher-privileged option.
 
-So either the live version asks for a third read-only scope (`Policy.Read.All`, admin consent required),
-or checks 5.1 and 5.2 stay out of the live version and show "Not checked". **Decision needed.** None of
-this has been tested against a real tenant.
+`Policy.Read.All` IDs, from the [permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference#policyreadall):
+delegated `572fea84-0151-49b2-9301-11cb16974376`, application `246dd0d5-5bd0-4def-940b-0421030a5b68`.
+None of this has been tested against a real tenant.
 
 ## Open questions (unverified)
 

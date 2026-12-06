@@ -50,6 +50,7 @@ APP_ROLES = {
     "Calendars.ReadWrite": "ef54d2bf-783f-4e0f-bca1-3210c0444d99",
     "Directory.Read.All": "7ab1d382-f21e-4acd-a863-ba3e13f7da61",
     "Application.Read.All": "9a5d68dd-52b0-4cc2-bd40-abcf44ac3a30",
+    "Policy.Read.All": "246dd0d5-5bd0-4def-940b-0421030a5b68",
 }
 SCOPES = {
     "Mail.Read": "570282fd-fa5c-430d-a7fd-fc8dc98a9dca",
@@ -64,6 +65,7 @@ SCOPES = {
     "Calendars.ReadWrite": "1ec239c2-d7c9-4623-a91a-a9775856bb36",
     "Directory.Read.All": "06da0dbc-49e2-44d2-8312-53f166ab848a",
     "Application.Read.All": "c79f8feb-a9db-4090-85f9-90d820caa0eb",
+    "Policy.Read.All": "572fea84-0151-49b2-9301-11cb16974376",
 }
 
 
@@ -121,17 +123,24 @@ def collection(kind, items):
 
 
 def authorization_policy(legacy_user_consent=True, users_can_register=True):
+    # Shaped like a real GET /v1.0/policies/authorizationPolicy response
+    # (Microsoft Learn example, checked 6 Dec 2026). User-consent policy IDs live
+    # on defaultUserRolePermissions.permissionGrantPoliciesAssigned in v1.0.
+    # The beta API uses the sibling name permissionGrantPolicyIdsAssignedToDefaultUserRole;
+    # the loader accepts both, but these fixtures stay on the v1.0 name.
     perms = (["ManagePermissionGrantsForSelf.microsoft-user-default-legacy"]
              if legacy_user_consent else [])
     return {
         "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#policies/authorizationPolicy/$entity",
         "id": "authorizationPolicy",
-        "displayName": "Authorization Policy",
         "allowInvitesFrom": "everyone",
         "allowedToSignUpEmailBasedSubscriptions": True,
         "allowedToUseSSPR": True,
         "allowEmailVerifiedUsersToJoinOrganization": False,
+        "allowUserConsentForRiskyApps": False,
         "blockMsolPowerShell": False,
+        "displayName": "Authorization Policy",
+        "description": "Used to manage authorization related settings across the company.",
         "guestUserRoleId": "10dae51f-b6af-4016-8d66-8c2a99b929b3",
         "defaultUserRolePermissions": {
             "allowedToCreateApps": users_can_register,
@@ -145,10 +154,16 @@ def authorization_policy(legacy_user_consent=True, users_can_register=True):
 
 
 def admin_consent_policy(enabled=False):
+    # Shaped like a real GET /v1.0/policies/adminConsentRequestPolicy response
+    # (Microsoft Learn example, checked 6 Dec 2026). The quiet-scenario reviewers
+    # are fictional users of the same made-up tenant.
+    reviewers = ([
+        {"query": f"/users/{U_ADMIN}", "queryType": "MicrosoftGraph", "queryRoot": None},
+    ] if enabled else [])
     return {
         "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#policies/adminConsentRequestPolicy/$entity",
-        "isEnabled": enabled, "notifyReviewers": False, "remindersEnabled": False,
-        "requestDurationInDays": 0, "version": 0, "reviewers": [],
+        "isEnabled": enabled, "notifyReviewers": enabled, "remindersEnabled": False,
+        "requestDurationInDays": 30 if enabled else 0, "version": 0, "reviewers": reviewers,
     }
 
 

@@ -129,6 +129,17 @@
           "origin": "Application",
           "value": "Application.Read.All",
           "description": "(text omitted in fixture)"
+        },
+        {
+          "allowedMemberTypes": [
+            "Application"
+          ],
+          "displayName": "Policy.Read.All",
+          "id": "246dd0d5-5bd0-4def-940b-0421030a5b68",
+          "isEnabled": true,
+          "origin": "Application",
+          "value": "Policy.Read.All",
+          "description": "(text omitted in fixture)"
         }
       ],
       "oauth2PermissionScopes": [
@@ -226,6 +237,14 @@
           "isEnabled": true,
           "type": "User",
           "value": "Application.Read.All",
+          "adminConsentDescription": "(text omitted in fixture)"
+        },
+        {
+          "adminConsentDisplayName": "Policy.Read.All",
+          "id": "572fea84-0151-49b2-9301-11cb16974376",
+          "isEnabled": true,
+          "type": "User",
+          "value": "Policy.Read.All",
           "adminConsentDescription": "(text omitted in fixture)"
         }
       ]

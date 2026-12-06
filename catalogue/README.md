@@ -7,7 +7,7 @@ This folder is plain data, kept separate from the code, so other tools can reuse
 
 | File | What it holds |
 |---|---|
-| `permissions.json` | Microsoft Graph permissions: what each one lets an app do, in plain English and Lithuanian, a risk level for delegated and application use, why it matters, and a link to Microsoft's reference. |
+| `permissions.json` | Microsoft Graph permissions: what each one lets an app do, in plain English and Lithuanian, a risk level for delegated and application use, why it matters, and a link to Microsoft's reference. Includes the three read-only scopes this kit itself would request: Directory.Read.All, Application.Read.All and Policy.Read.All. |
 | `apps.json` | Well-known apps, matched by **appId only** (display names can be faked). |
 | `consent-settings.json` | Tenant "who can let apps in" checks. Policy choices **derived from CISA ScubaGear** (CC0, public domain): MS.AAD.5.1v1, 5.2v1, 5.3v1. Wording is ours. |
 | `revoke-steps.json` | Click-by-click steps for the Microsoft Entra admin centre. |

@@ -55,7 +55,7 @@
   "label_new_marker": "new",
   "section_other_changes": "Other changes",
   "section_consent": "Consent settings",
-  "consent_intro": "These settings decide who can let apps in. The checks are derived from CISA ScubaGear (public domain).",
+  "consent_intro": "These settings decide who can let apps in. The checks are derived from CISA ScubaGear (public domain). This kit only reads them; it does not change them.",
   "consent_pass": "OK",
   "consent_fail": "Fix",
   "consent_missing": "Not checked",
@@ -78,5 +78,7 @@
   "cli_catalogue_ok": "Catalogue OK: {perms} permissions, {apps} apps, {checks} consent-settings checks.",
   "cli_catalogue_errors": "Catalogue has {count} problem(s):",
   "label_status": "Status",
-  "label_other_permissions": "Other permissions this app already holds"
+  "label_other_permissions": "Other permissions this app already holds",
+  "readonly_line": "This kit only reads policy and settings. It changes nothing.",
+  "section_consent_question": "Can staff connect apps on their own?"
 }

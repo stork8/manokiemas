@@ -103,6 +103,31 @@ def _finding(rep, t, f):
     return "\n".join(out)
 
 
+
+def _consent_section(rep, t, lang):
+    parts = [f'<h2 id="consent">{e(t("section_consent_question"))}</h2>',
+             f"<p>{e(t('consent_intro'))}</p>",
+             f'<table><thead><tr><th scope="col">{e(t("label_status"))}</th>'
+             f'<th scope="col">{e(t("section_consent"))}</th></tr></thead><tbody>']
+    status_label = {PASS: t("consent_pass"), FAIL: t("consent_fail"), MISSING: t("consent_missing")}
+    for r in rep.consent:
+        c = r.check
+        if r.status == FAIL:
+            detail = (f'<p>{e(c["explainFail"][lang])}</p>'
+                      f'<p><b>{e(t("label_how_to_fix"))}:</b> {e(c["fix"][lang])}</p>')
+        elif r.status == PASS:
+            detail = f'<p>{e(c["explainPass"][lang])}</p>'
+        else:
+            detail = f'<p>{e(t("consent_missing_detail"))}</p>'
+        parts.append(
+            f'<tr><td class="status-{r.status}">{e(status_label[r.status])}</td>'
+            f'<td><b>{e(c["title"][lang])}</b>{detail}'
+            f'<p class="note"><a href="{e(c["scubaUrl"])}" rel="noopener noreferrer">'
+            f'{e(t("consent_derived_from", policy=c["scubaPolicy"]))}</a></p></td></tr>')
+    parts.append("</tbody></table>")
+    return parts
+
+
 def render_html(rep: "R.Report", lang: str, alt_lang_href: str | None = None) -> str:
     t = Translator(lang)
     d, a = rep.diff, rep.assessment
@@ -125,12 +150,16 @@ def render_html(rep: "R.Report", lang: str, alt_lang_href: str | None = None) ->
     parts.append(f'<p class="note">{e(t("translation_note"))}</p>')
     parts.append(f'<p><b>{e(t("label_organisation"))}:</b> {e(latest.tenant_name)}<br>'
                  f'<b>{e(t("label_generated"))}:</b> {e(R.fmt_time(rep.generated_at))}</p>')
+    parts.append(f'<p class="banner" role="note">{e(t("readonly_line"))}</p>')
 
     # Gap
     parts.append(f'<h2 id="gap">{e(R.gap_heading(t, d.gap))}</h2>')
     parts.append(f"<p>{e(R.gap_window(t, d.gap))}</p>")
     if d.gap.exceeds_free_log_window:
         parts.append(f'<p class="warn" role="alert">{e(t("gap_over_log_window"))}</p>')
+
+    # Consent settings — near the top ("Can staff connect apps on their own?")
+    parts.extend(_consent_section(rep, t, lang))
 
     # Summary
     parts.append(f'<h2>{e(t("summary_heading"))}</h2><ul class="summary">'
@@ -158,22 +187,6 @@ def render_html(rep: "R.Report", lang: str, alt_lang_href: str | None = None) ->
             parts.append(f"<tr><td>{e(name)}</td><td>{'<code>' + e(c.permission) + '</code>' if c.permission else '—'}</td>"
                          f"<td>{e(R.change_text(t, c))}</td></tr>")
         parts.append("</tbody></table>")
-
-    # Consent settings
-    parts.append(f'<h2 id="consent">{e(t("section_consent"))}</h2><p>{e(t("consent_intro"))}</p>')
-    parts.append(f'<table><thead><tr><th scope="col">{e(t("label_status"))}</th><th scope="col">{e(t("section_consent"))}</th></tr></thead><tbody>')
-    status_label = {PASS: t("consent_pass"), FAIL: t("consent_fail"), MISSING: t("consent_missing")}
-    for r in rep.consent:
-        c = r.check
-        if r.status == FAIL:
-            detail = f'<p>{e(c["explainFail"][lang])}</p><p><b>{e(t("label_how_to_fix"))}:</b> {e(c["fix"][lang])}</p>'
-        elif r.status == PASS:
-            detail = f'<p>{e(c["explainPass"][lang])}</p>'
-        else:
-            detail = f'<p>{e(t("consent_missing_detail"))}</p>'
-        parts.append(f'<tr><td class="status-{r.status}">{e(status_label[r.status])}</td><td><b>{e(c["title"][lang])}</b>{detail}'
-                     f'<p class="note"><a href="{e(c["scubaUrl"])}" rel="noopener noreferrer">{e(t("consent_derived_from", policy=c["scubaPolicy"]))}</a></p></td></tr>')
-    parts.append("</tbody></table>")
 
     # Inventory
     parts.append(f'<h2 id="inventory">{e(t("section_inventory"))}</h2><table><thead><tr>'

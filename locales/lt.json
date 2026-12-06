@@ -56,7 +56,7 @@
   "label_new_marker": "nauja",
   "section_other_changes": "Kiti pokyčiai",
   "section_consent": "Patvirtinimo nustatymai",
-  "consent_intro": "Šie nustatymai lemia, kas gali įsileisti programėles. Patikros paremtos CISA „ScubaGear“ (viešasis domenas).",
+  "consent_intro": "Šie nustatymai lemia, kas gali įsileisti programėles. Patikros paremtos CISA „ScubaGear“ (viešasis domenas). Ši priemonė juos tik skaito ir jų nekeičia.",
   "consent_pass": "Gerai",
   "consent_fail": "Taisyti",
   "consent_missing": "Netikrinta",
@@ -79,5 +79,7 @@
   "cli_catalogue_ok": "Katalogas tvarkingas: leidimų {perms}, programėlių {apps}, patvirtinimo nustatymų patikrų {checks}.",
   "cli_catalogue_errors": "Kataloge rasta problemų: {count}",
   "label_status": "Būsena",
-  "label_other_permissions": "Kiti šios programėlės jau turimi leidimai"
+  "label_other_permissions": "Kiti šios programėlės jau turimi leidimai",
+  "readonly_line": "Ši priemonė tik skaito politiką ir nustatymus. Ji nieko nekeičia.",
+  "section_consent_question": "Ar darbuotojai gali patys prijungti programėles?"
 }

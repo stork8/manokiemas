@@ -29,9 +29,27 @@ All times Europe/Vilnius.
   sign-in design note (MSAL interactive + PKCE + localhost, never device code). Sample reports
   generated into `sample-reports/`.
 
+
+- **21:16–21:20** Follow-up agreed with Critic: add `Policy.Read.All` as a third delegated read-only
+  scope (still one admin-consent click). Updated `docs/sign-in-design.md` and the README so the
+  earlier "scope gap / decision needed" wording is gone. Added a `Policy.Read.All` catalogue entry
+  (own words, link to the reference). Regenerated fixtures so both clinic-week and clinic-quiet
+  snapshots include Graph v1.0-shaped `authorizationPolicy` (with
+  `defaultUserRolePermissions.permissionGrantPoliciesAssigned`) and `adminConsentRequestPolicy`
+  (with a reviewer on the tightened quiet-scenario policy). The loader also accepts the beta field
+  name `permissionGrantPolicyIdsAssignedToDefaultUserRole` if a later snapshot uses it; fixtures
+  stay on the v1.0 name. All three consent checks now evaluate when policy data is present (week:
+  three FIX; quiet: three OK) and show "Not checked" only when the policy file or field is missing
+  — both paths are tested. The question "Can staff connect apps on their own?" / "Ar darbuotojai
+  gali patys prijungti programėles?" sits near the top of the EN and LT reports, with a clear line
+  that the kit only reads policy and settings and changes nothing. Sample reports regenerated.
+  Tests: 101 passed.
+
 ### Not done / open
 
-- No live sign-in or Graph calls (by design for this phase).
+- No live sign-in or Graph calls (by design for this phase). The three-scope design
+  (`Directory.Read.All`, `Application.Read.All`, `Policy.Read.All`) is agreed but untested on a
+  real tenant.
 - Admin consent to an unverified multi-tenant app: still unconfirmed, needs a test tenant.
 - Lithuanian text not reviewed by a native speaker.
 - HTML not yet checked by a person in a browser or with a screen reader.

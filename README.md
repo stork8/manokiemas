@@ -15,8 +15,9 @@ It answers three questions in plain English and Lithuanian:
    app can now do, whose data it covers, a risk level, and a "do this first" order.
 3. **What do I do?** Click-by-click steps in the Microsoft Entra admin centre to remove the access.
 
-It also checks three tenant settings that decide who can let apps in (derived from CISA ScubaGear) and
-lists every app that currently has access.
+It also answers **"Can staff connect apps on their own?"** by checking three tenant settings
+(derived from CISA ScubaGear) and lists every app that currently has access. The kit only reads
+policy and settings; it changes nothing.
 
 ## Why not just use the admin console?
 
@@ -103,8 +104,8 @@ publisher is unverified and the app isn't a known Microsoft app, 10 if the app i
 
 [`catalogue/`](catalogue/) is plain JSON under **CC BY 4.0**, so any tool can reuse or translate it.
 Seeded with: Mail.Read, Mail.ReadWrite, Mail.Send, Files.Read.All, Files.ReadWrite.All, Sites.Read.All,
-offline_access, User.Read, Contacts.Read, Calendars.ReadWrite (plus Directory.Read.All and
-Application.Read.All); three well-known Microsoft apps; three consent-settings checks; revoke steps.
+offline_access, User.Read, Contacts.Read, Calendars.ReadWrite (plus Directory.Read.All,
+Application.Read.All and Policy.Read.All); three well-known Microsoft apps; three consent-settings checks; revoke steps.
 
 - Explanations are **our own words**, based on the
   [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
@@ -116,7 +117,9 @@ Application.Read.All); three well-known Microsoft apps; three consent-settings c
 
 There is no live sign-in. The agreed design is in [`docs/sign-in-design.md`](docs/sign-in-design.md):
 MSAL interactive browser sign-in with PKCE and a `http://localhost` redirect, **never device code**
-(device-code phishing is the Storm-2372 attack on NGOs), with delegated read-only scopes.
+(device-code phishing is the Storm-2372 attack on NGOs), with three delegated read-only scopes
+(`Directory.Read.All`, `Application.Read.All`, `Policy.Read.All`). All three still need only one
+admin-consent click. The kit only reads policy and settings; it changes nothing.
 
 ## Licences
 
@@ -132,9 +135,10 @@ MSAL interactive browser sign-in with PKCE and a `http://localhost` redirect, **
   responses may differ in details.
 - **Never run against a real tenant.** Whether an admin can consent to an unverified multi-tenant app is
   unconfirmed (needs a test tenant).
-- **Scope gap found:** reading `/policies/authorizationPolicy` (consent checks 5.1 and 5.2) needs
-  `Policy.Read.All` per Microsoft's API page; the agreed scopes are only `Directory.Read.All` and
-  `Application.Read.All`. See the sign-in note.
+- The three consent-settings checks are evaluated when the snapshot includes the two policy files
+  (`authorizationPolicy.json`, `adminConsentRequestPolicy.json`). If a file is missing, that check
+  shows "Not checked" rather than guessing. Live reading of those policies needs the third agreed
+  scope, `Policy.Read.All` (see the sign-in note). This has not been tested against a real tenant.
 - **No scheduler or alert delivery.** "Daily" is a design: the compare step exists (`--fail-on-risky`
   gives an exit code a scheduled task could use), but nothing schedules runs or sends notifications.
 - **Microsoft Graph only.** Permissions on other resources (Exchange Online or SharePoint APIs directly)

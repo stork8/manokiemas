@@ -285,6 +285,38 @@
         "lt": "Dažniausiai naudoja administravimo ir apskaitos priemonės, įskaitant šią."
       },
       "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#applicationreadall"
+    },
+    {
+      "name": "Policy.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "directory",
+      "ids": {
+        "delegated": "572fea84-0151-49b2-9301-11cb16974376",
+        "application": "246dd0d5-5bd0-4def-940b-0421030a5b68"
+      },
+      "adminConsentRequired": {
+        "delegated": true,
+        "application": true
+      },
+      "risk": {
+        "delegated": "low",
+        "application": "medium"
+      },
+      "explain": {
+        "en": {
+          "delegated": "Can read your organisation's policy settings (for example, who may let apps in) on behalf of the signed-in person. It cannot change those settings.",
+          "application": "Can read your organisation's policy settings even when nobody is signed in. It cannot change those settings."
+        },
+        "lt": {
+          "delegated": "Prisijungusio žmogaus vardu gali skaityti jūsų organizacijos politikos nustatymus (pvz., kas gali įsileisti programėles). Šių nustatymų keisti negali.",
+          "application": "Gali skaityti jūsų organizacijos politikos nustatymus, net kai niekas neprisijungęs. Šių nustatymų keisti negali."
+        }
+      },
+      "whyItMatters": {
+        "en": "Mostly used by inventory and audit tools, including this one, so they can check who is allowed to approve apps. It does not let the tool change any setting.",
+        "lt": "Dažniausiai naudoja apskaitos ir audito priemonės, įskaitant šią, kad patikrintų, kas gali tvirtinti programėles. Šis leidimas neduoda teisės keisti nustatymų."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#policyreadall"
     }
   ]
 }

@@ -25,6 +25,12 @@ The JSON shapes follow Microsoft's documented v1.0 resources, but they were writ
 `make_fixtures.py`), not recorded from the live API, so small differences from real responses are
 possible.
 
+The authorization-policy fixtures follow the v1.0 resource: user-consent policy IDs are in
+`defaultUserRolePermissions.permissionGrantPoliciesAssigned`. The beta API uses a sibling name,
+`permissionGrantPolicyIdsAssignedToDefaultUserRole`, on the policy object itself. The loader accepts
+both; these fixtures stay on the v1.0 name.
+
+
 ## Scenarios
 
 - `clinic-week/`: baseline on 2026-11-28 09:00, next snapshot on 2026-12-03 09:05 (the "daily" job did

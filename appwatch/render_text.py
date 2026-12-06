@@ -12,9 +12,17 @@ def render_text(rep: "R.Report", lang: str) -> str:
     lines = [f"== {t('app_title')}: {d.latest.tenant_name} =="]
     if d.latest.synthetic or d.previous.synthetic:
         lines.append(f"!! {t('synthetic_banner')}")
-    lines += ["", R.gap_heading(t, d.gap), R.gap_window(t, d.gap)]
+    lines += ["", t("readonly_line"), "", R.gap_heading(t, d.gap), R.gap_window(t, d.gap)]
     if d.gap.exceeds_free_log_window:
         lines.append(f"!! {t('gap_over_log_window')}")
+    lines += ["", f"-- {t('section_consent_question')} --"]
+    for r in rep.consent:
+        mark = {"pass": "OK ", "fail": "FIX", "missing": "?? "}[r.status]
+        lines.append(f"  [{mark}] {r.check['title'][lang]} ({r.check['scubaPolicy']})")
+        if r.status == FAIL:
+            lines.append(f"        {t('label_how_to_fix')}: {r.check['fix'][lang]}")
+        elif r.status == "missing":
+            lines.append(f"        {t('consent_missing_detail')}")
     lines += ["",
               f"{t('summary_risky')}: {len(a.findings)}",
               f"{t('summary_other')}: {len(a.other_changes)}",
@@ -45,13 +53,7 @@ def render_text(rep: "R.Report", lang: str) -> str:
             app = d.latest.apps.get(c.app_id) or d.previous.apps.get(c.app_id)
             perm = f" {c.permission}" if c.permission else ""
             lines.append(f"  {app.name if app else c.app_id}{perm}: {R.change_text(t, c)}")
-    lines += ["", f"-- {t('section_consent')} --"]
-    for r in rep.consent:
-        mark = {"pass": "OK ", "fail": "FIX", "missing": "?? "}[r.status]
-        lines.append(f"  [{mark}] {r.check['title'][lang]} ({r.check['scubaPolicy']})")
-        if r.status == FAIL:
-            lines.append(f"        {t('label_how_to_fix')}: {r.check['fix'][lang]}")
-    lines += ["", t("footer_readonly")]
+    lines += ["", t("footer_readonly"), t("readonly_line")]
     return "\n".join(lines) + "\n"
 
 

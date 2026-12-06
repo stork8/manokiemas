@@ -24,6 +24,7 @@ def test_catalogue_is_valid(catalogue):
 def test_required_permissions_present(catalogue):
     for name in REQUIRED:
         assert name in catalogue.permissions, name
+    assert "Policy.Read.All" in catalogue.permissions
 
 
 def test_well_known_apps_present(catalogue):
