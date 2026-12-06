@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "basis": {
+    "en": "Steps written in our own words from Microsoft Learn pages (checked 2026-12-06). Menu names are left in English because the Entra admin centre may show them in English.",
+    "urls": [
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal"
+    ]
+  },
+  "steps": {
+    "open": {
+      "en": [
+        "Sign in to the Microsoft Entra admin centre (https://entra.microsoft.com) with an admin account (at least the Cloud Application Administrator role).",
+        "Go to Entra ID > Enterprise apps > All applications.",
+        "Search for “{app}” and open it."
+      ],
+      "lt": [
+        "Prisijunkite prie „Microsoft Entra“ administravimo centro (https://entra.microsoft.com) administratoriaus paskyra (bent „Cloud Application Administrator“ vaidmuo).",
+        "Eikite į Entra ID > Enterprise apps > All applications.",
+        "Suraskite „{app}“ ir atidarykite."
+      ]
+    },
+    "admin_consent": {
+      "en": [
+        "Select Permissions, then the Admin consent tab.",
+        "Next to each risky permission, select the … menu and choose Revoke permission."
+      ],
+      "lt": [
+        "Pasirinkite Permissions, tada skirtuką Admin consent.",
+        "Prie kiekvieno rizikingo leidimo pasirinkite meniu … ir spauskite Revoke permission."
+      ]
+    },
+    "user_consent": {
+      "en": [
+        "Select Permissions, then the User consent tab, to see who approved the app.",
+        "The admin centre can't remove a person's own approval directly. The quickest step you can take there: select Properties, set “Enabled for users to sign-in?” to No, and select Save. Microsoft then stops issuing new tokens to this app in your organisation.",
+        "To remove the approvals completely, an IT helper can delete them with Microsoft Graph or PowerShell, following Microsoft's guide linked below."
+      ],
+      "lt": [
+        "Pasirinkite Permissions, tada skirtuką User consent, kad pamatytumėte, kas patvirtino programėlę.",
+        "Administravimo centre žmogaus suteikto patvirtinimo tiesiogiai pašalinti negalima. Greičiausias žingsnis, kurį ten galite atlikti: pasirinkite Properties, nustatykite „Enabled for users to sign-in?“ į No ir spauskite Save. Tada „Microsoft“ nebeišduoda šiai programėlei naujų prieigos raktų jūsų organizacijoje.",
+        "Norint patvirtinimus pašalinti visiškai, IT pagalbininkas gali juos ištrinti per „Microsoft Graph“ arba „PowerShell“ pagal toliau nurodytą „Microsoft“ vadovą."
+      ]
+    },
+    "after": {
+      "en": [
+        "Removing access does not stop people approving the app again. See the consent settings section of this report."
+      ],
+      "lt": [
+        "Pašalinus prieigą, žmonės vis tiek gali programėlę patvirtinti iš naujo. Žr. šios ataskaitos skyrių apie patvirtinimo nustatymus."
+      ]
+    }
+  }
+}

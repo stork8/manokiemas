@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "note": "Apps are matched by appId only, never by display name, because anyone can give an app any name. appIds checked against Microsoft Learn on 2026-12-06.",
+  "apps": [
+    {
+      "appId": "00000003-0000-0000-c000-000000000000",
+      "name": "Microsoft Graph",
+      "publisher": "Microsoft",
+      "kind": "microsoft-resource",
+      "notes": {
+        "en": "Not a third-party app. This is the Microsoft 365 data service that other apps ask permission to use. Every permission in this report is a permission on Microsoft Graph.",
+        "lt": "Tai ne trečiosios šalies programėlė. Tai „Microsoft 365“ duomenų paslauga, kurią naudoti kitos programėlės prašo leidimo. Visi šioje ataskaitoje nurodyti leidimai yra „Microsoft Graph“ leidimai."
+      },
+      "source": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+    },
+    {
+      "appId": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
+      "name": "Microsoft Graph Command Line Tools",
+      "publisher": "Microsoft",
+      "kind": "microsoft-first-party",
+      "notes": {
+        "en": "Microsoft's own tool used by Microsoft Graph PowerShell. It usually appears after an admin or IT helper ran PowerShell scripts. Check that someone you know actually did that.",
+        "lt": "„Microsoft“ įrankis, kurį naudoja „Microsoft Graph PowerShell“. Paprastai atsiranda, kai administratorius ar IT pagalbininkas paleido „PowerShell“ scenarijus. Pasitikrinkite, ar tai tikrai darė jums žinomas žmogus."
+      },
+      "source": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in"
+    },
+    {
+      "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+      "name": "Graph Explorer",
+      "publisher": "Microsoft",
+      "kind": "microsoft-first-party",
+      "notes": {
+        "en": "Microsoft's web tool for trying Microsoft Graph requests. Developers and IT helpers use it. If nobody in your organisation does that, ask who approved it.",
+        "lt": "„Microsoft“ žiniatinklio įrankis „Microsoft Graph“ užklausoms išbandyti. Juo naudojasi programuotojai ir IT pagalbininkai. Jei jūsų organizacijoje niekas to nedaro, išsiaiškinkite, kas jį patvirtino."
+      },
+      "source": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in"
+    }
+  ]
+}
