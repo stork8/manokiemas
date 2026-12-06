@@ -1,0 +1,4 @@
+{
+  "note": "Our own collection: GET /drives/{drive-id}/items/{item-id}/permissions per item. Graph has no single 'list all anonymous links' call; how the real tool finds these items is an open design question.",
+  "value": []
+}
