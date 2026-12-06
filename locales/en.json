@@ -306,5 +306,12 @@
   "wd_btn_fix2_noundo": "{title}… (cannot be undone)",
   "wd_roles_title": "Admin role needed (for IT helpers)",
   "wd_noundo_title": "This cannot be undone",
-  "wd_noundo_text": "Unlike the other fixes, this one has no undo button. The person has to connect the app again themselves."
+  "wd_noundo_text": "Unlike the other fixes, this one has no undo button. The person has to connect the app again themselves.",
+  "wd_band_capped": "The number is 80 or higher, but we do not say \"Looking good\" while a high-risk item is still open.",
+  "wd_ack_title": "Mark this as expected?",
+  "wd_ack_text": "Only do this if you know this is meant to be there. It changes nothing in Microsoft or Google; it only hides this item in this tool. You can undo it in the change log.",
+  "wd_ack_text_ai": "Only do this once you have looked at this setting and decided. It changes nothing in Microsoft or Google; it only hides this item in this tool. You can undo it in the change log.",
+  "wd_ack_score": "It will stop lowering your score.",
+  "wd_btn_ack_yes": "Yes, mark as expected",
+  "wd_btn_ack_ai_yes": "Yes, mark as reviewed"
 }

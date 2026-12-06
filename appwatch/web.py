@@ -134,7 +134,7 @@ def action_control(c: Ctx, f, action, primary=True) -> str:
     if action == "simulate_manual_step":
         return ""  # offered on the guide page only
     if action == "acknowledge":
-        return c.form(c.url(f"/ack/{f.id}"), action_label(c, f, action), cls)
+        return f'<a class="btn {cls}" href="{e(c.url(f"/mark/{f.id}"))}">{e(action_label(c, f, action))}</a>'
     lvl = level_of(action)
     if lvl == 3:
         gid = action.split(":", 1)[1]
@@ -238,6 +238,8 @@ def home(c: Ctx, flash=None) -> str:
   <span class="num">{s.score}<small> / 100</small></span>
   <span class="band band-{s.band}">{e(t('wd_band_' + s.band))}</span></div>
 <p class="note">{e(t('wd_example_weights'))}</p>""")
+    if s.band_capped:
+        parts.append(f'<p class="note capped">{e(t("wd_band_capped"))}</p>')
     if last:
         line = t("wd_last_check", when=local_time(last["checkedAt"], c.lang))
         parts.append(f"<p>{e(line)}</p>")
@@ -471,6 +473,19 @@ def consent_page(c: Ctx, plan: dict) -> str:
                         "danger" if plan["level"] == 2 else "", hidden=hidden)
                  + f'<p><a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></p>')
     return layout(c, t("wd_consent_title", vendor=vendor), "\n".join(parts))
+
+
+def ack_page(c: Ctx, f) -> str:
+    """Short confirmation before a finding is marked as expected / reviewed."""
+    t, ai = c.t, f.kind == "ai_setting"
+    body = [f'<p><a href="{e(c.url(f"/f/{f.id}"))}">← {e(t("wd_back"))}</a></p>',
+            f"<h1>{e(t('wd_ack_title'))}</h1>", f"<p><strong>{e(finding_line(c, f))}</strong></p>",
+            f"<p>{e(t('wd_ack_text_ai' if ai else 'wd_ack_text'))}"
+            + (f" {e(t('wd_ack_score'))}" if weight_of(f) else "") + "</p>",
+            c.form(c.url(f"/ack/{f.id}"), t("wd_btn_ack_ai_yes" if ai else "wd_btn_ack_yes"), "",
+                   hidden={"confirmed": "yes"}),
+            f'<p><a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></p>']
+    return layout(c, t("wd_ack_title"), "\n".join(body))
 
 
 def guide_page(c: Ctx, f, gid) -> str:

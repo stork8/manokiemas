@@ -29,6 +29,8 @@ def _score_text(ev, lang) -> str:
     c = web.Ctx(lang, wd, ai, "cli", None, ev)
     s = ev.score
     out = [t("wd_cli_score", score=s.score, band=t("wd_band_" + s.band)), ""]
+    if s.band_capped:
+        out.insert(1, t("wd_band_capped"))
     for r in s.reasons + s.more_reasons:
         out.append(f"  -{r.deduction:<3} {web.reason_line(c, r)}")
         for f in r.findings:

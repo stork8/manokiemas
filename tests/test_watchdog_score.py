@@ -46,7 +46,7 @@ def test_score_never_below_zero():
 
 
 def test_bands():
-    assert compute([CheckResult("x", FOUND, [F("public_share", "x")])]).band == "good"      # 90
+    assert compute([CheckResult("x", FOUND, [F("user_consent", "x")])]).band == "good"      # 97
     assert compute([CheckResult("a", FOUND, [F("secdef_turned_off", "a")]),
                     CheckResult("b", FOUND, [F("new_admin", "b")])]).band == "attention"  # 65
     assert compute([CheckResult(c, FOUND, [F("secdef_turned_off", c)]) for c in "abc"]).band == "act"
@@ -80,3 +80,34 @@ def test_every_kind_has_a_weight():
     for k in kinds:
         data = {"risky": True, "legacy": True, "applies": True, "can_turn_off": "yes"}
         assert isinstance(weight_of(F(k, "c", **data)), int), k
+
+
+def test_band_is_capped_while_a_high_risk_item_is_open():
+    """A public link at 90/100 must not read 'Looking good'."""
+    s = compute([CheckResult("x", FOUND, [F("public_share", "x")])])
+    assert s.score == 90 and s.band == "attention" and s.band_capped
+    assert [f.kind for f in s.capped_by] == ["public_share"]
+
+
+def test_cap_lifts_when_the_item_is_marked_expected_or_gone():
+    f = F("new_admin", "new_admin")
+    r = CheckResult("new_admin", FOUND, [f])
+    assert compute([r]).band_capped
+    s = compute([r], acknowledged_ids={f.id})
+    assert s.band == "good" and not s.band_capped and s.capped_by == []
+
+
+def test_cap_never_changes_the_number_and_low_risk_items_do_not_cap():
+    s = compute([CheckResult("x", FOUND, [F("new_app", "x", risky=False)])])
+    assert s.score == 90 and s.band == "good" and not s.band_capped
+    r = compute([CheckResult("x", FOUND, [F("new_app", "x", risky=True)])])
+    assert r.score == 85 and r.band == "attention" and r.band_capped
+
+
+def test_text_report_explains_the_cap():
+    from types import SimpleNamespace
+    from appwatch.cli_watchdog import _score_text
+    ev = SimpleNamespace(score=compute([CheckResult("public_share", FOUND, [F("public_share", "public_share")])]))
+    out = _score_text(ev, "en")
+    assert "Needs attention" in out and "we do not say \"Looking good\" while a high-risk item is still open" in out
+    assert "Looking good" not in out.replace("we do not say \"Looking good\"", "")

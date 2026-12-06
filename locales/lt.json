@@ -316,5 +316,12 @@
   "wd_btn_fix2_noundo": "{title}… (atšaukti negalima)",
   "wd_roles_title": "Reikalingas administratoriaus vaidmuo (IT pagalbininkams)",
   "wd_noundo_title": "Atšaukti negalima",
-  "wd_noundo_text": "Skirtingai nei kiti taisymai, šiam atšaukimo mygtuko nėra. Žmogus turi pats iš naujo prijungti programėlę."
+  "wd_noundo_text": "Skirtingai nei kiti taisymai, šiam atšaukimo mygtuko nėra. Žmogus turi pats iš naujo prijungti programėlę.",
+  "wd_band_capped": "Balas yra 80 ar didesnis, bet nesakome „Atrodo gerai“, kol lieka atvira didelės rizikos problema.",
+  "wd_ack_title": "Pažymėti tai kaip laukiamą?",
+  "wd_ack_text": "Tai darykite tik jei žinote, kad taip ir turi būti. „Microsoft“ ar „Google“ nieko nekeičia; tik paslepia šį įrašą šiame įrankyje. Vėliau galėsite atšaukti pakeitimų žurnale.",
+  "wd_ack_text_ai": "Tai darykite tik apžiūrėję šį nustatymą ir apsisprendę. „Microsoft“ ar „Google“ nieko nekeičia; tik paslepia šį įrašą šiame įrankyje. Vėliau galėsite atšaukti pakeitimų žurnale.",
+  "wd_ack_score": "Jis nebemažins jūsų balo.",
+  "wd_btn_ack_yes": "Taip, pažymėti kaip laukiamą",
+  "wd_btn_ack_ai_yes": "Taip, pažymėti kaip peržiūrėtą"
 }

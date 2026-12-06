@@ -41,7 +41,7 @@ def check_new_admins(prev: TenantState, cur: TenantState) -> CheckResult:
     for email, u in sorted(now.items()):
         if u.get("isAdmin") and not (before.get(email) or {}).get("isAdmin"):
             findings.append(Finding(fid("new_admin", email), NEW_ADMIN, "new_admin",
-                                    ["acknowledge", "remove_google_admin"],
+                                    ["remove_google_admin", "acknowledge"],
                                     {"user": u.get("name", {}).get("fullName") or email,
                                      "upn": email, "role": "Super Admin", "user_key": email}))
     return CheckResult(NEW_ADMIN, FOUND if findings else OK, findings, "wd_note_google_roles")

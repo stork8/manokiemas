@@ -32,6 +32,17 @@ EXAMPLE_WEIGHTS = {
 MAX_REASONS = 5
 BANDS = ((80, "good"), (50, "attention"), (0, "act"))
 
+# Open findings of these kinds are "high risk": while one is open the band can never be
+# "good", whatever the number says (a public link or a stray forwarding rule is not
+# "looking good"). The number itself is not changed.
+HIGH_RISK_KINDS = {"secdef_turned_off", "twosv_turned_off", "new_admin", "inbox_rule",
+                   "smtp_forwarding", "gmail_forwarding", "public_share", "public_share_google"}
+
+
+def is_high_risk(f) -> bool:
+    return f.kind in HIGH_RISK_KINDS or (f.kind == "new_app" and bool(f.data.get("risky")))
+
+
 # Findings a person may mark as "expected / reviewed" (local only, undoable).
 ACKNOWLEDGEABLE = {"new_admin", "microsoft_app", "ai_setting"}
 
@@ -66,6 +77,11 @@ class ScoreResult:
     open_findings: list
     acknowledged: list      # findings marked expected/reviewed
     not_checked: list = field(default_factory=list)
+    capped_by: list = field(default_factory=list)   # open high-risk findings that capped the band
+
+    @property
+    def band_capped(self) -> bool:
+        return bool(self.capped_by) and self.score >= BANDS[0][0]
 
 
 def compute(results, acknowledged_ids=frozenset()) -> ScoreResult:
@@ -84,5 +100,8 @@ def compute(results, acknowledged_ids=frozenset()) -> ScoreResult:
     reasons.sort(key=lambda x: (-x.deduction, order.get(x.check, len(order))))
     score = max(0, 100 - sum(x.deduction for x in reasons))
     band = next(name for floor, name in BANDS if score >= floor)
+    high = [f for f in open_f if is_high_risk(f)]
+    if high and band == "good":
+        band = "attention"
     return ScoreResult(score, band, reasons[:MAX_REASONS], reasons[MAX_REASONS:], results,
-                       open_f, acked, [r for r in results if r.status == NOT_CHECKED])
+                       open_f, acked, [r for r in results if r.status == NOT_CHECKED], high)

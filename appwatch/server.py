@@ -137,6 +137,10 @@ def make_handler(app: App):
                     if plan["level"] != 2:
                         return self._404(c)
                     return self._send(200, web.confirm_page(c, plan, flash))
+                if len(parts) == 2 and parts[0] == "mark":
+                    f = self._finding(c, parts[1])
+                    ok = f and f in c.ev.open_findings and "acknowledge" in f.actions
+                    return self._send(200, web.ack_page(c, f)) if ok else self._404(c)
                 if len(parts) == 3 and parts[0] == "consent":
                     plan = fixes.plan(app.workdir, c.ev, parts[1], parts[2])
                     if plan["level"] not in (1, 2) or plan.get("blocked"):
@@ -194,6 +198,8 @@ def make_handler(app: App):
                                                 consent_step="simulated")
                         return self._redirect(f"/?lang={lang}&done={entry['id']}")
                     if len(parts) == 2 and parts[0] == "ack":
+                        if get("confirmed") != "yes":
+                            return self._redirect(f"/mark/{parts[1]}?lang={lang}")
                         entry = fixes.acknowledge(app.workdir, ev, parts[1])
                         return self._redirect(f"/?lang={lang}&done={entry['id']}")
                     if len(parts) == 2 and parts[0] == "manual":

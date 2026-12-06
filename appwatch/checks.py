@@ -119,7 +119,7 @@ def check_new_admins(prev: TenantState, cur: TenantState) -> CheckResult:
         role, m = now[key]
         findings.append(Finding(
             fid("new_admin", *key), NEW_ADMIN, "new_admin",
-            ["acknowledge", "remove_admin_role", "guide:review_new_admin"],
+            ["guide:review_new_admin", "remove_admin_role", "acknowledge"],
             {"user": m.get("displayName") or "?", "upn": m.get("userPrincipalName") or "?",
              "role": role, "user_id": m.get("id"), "role_template_id": key[0]}))
     return CheckResult(NEW_ADMIN, FOUND if findings else OK, findings)
@@ -264,7 +264,7 @@ def check_ai_settings(prev: TenantState, cur: TenantState, ai_catalogue: dict) -
         ed = ai_edition_entry(e, edition)
         findings.append(Finding(
             fid("ai_setting", m.get("id")), AI_SETTINGS, "ai_setting",
-            ["acknowledge", f"guide:ai:{e['id']}"],
+            [f"guide:ai:{e['id']}", "acknowledge"],
             {"ai_id": e["id"], "title": m.get("title") or "?", "applies": applies,
              "can_turn_off": ed.get("canTurnOff", "unclear"), "edition": edition}))
     return CheckResult(AI_SETTINGS, FOUND if findings else OK, findings, "wd_note_ai_partial")

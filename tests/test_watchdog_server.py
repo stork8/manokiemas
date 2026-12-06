@@ -160,13 +160,30 @@ def test_undo_from_log(site):
     assert "error=" in post("/undo/c0001", lang="en", csrf=app.csrf)[1]
 
 
-def test_ack_from_home(site):
+def test_ack_needs_a_short_confirmation_and_is_not_the_main_button(site):
     app, get, post = site
     _, html, _ = get("/")
-    ack = link(html, r"/ack/new-admin-[a-z0-9]+")
-    assert "done=" in post(ack, lang="en", csrf=app.csrf)[1]
+    assert "/ack/new-admin" not in html and "/mark/new-admin" not in html   # home shows Review
+    fid = link(get("/")[1], r"/f/new-admin-[a-z0-9]+")
+    _, detail, _ = get(fid)
+    assert detail.index("/guide/new-admin") < detail.index("/confirm/new-admin") < detail.index("/mark/new-admin")
+    assert 'class="btn secondary" href="/mark/' in detail
+    mark = link(detail, r"/mark/new-admin-[a-z0-9]+")
+    code, page, _ = get(mark)
+    assert code == 200 and "Mark this as expected?" in page and "Yes, mark as expected" in page
+    assert "It will stop lowering your score." in page
+    ack = mark.replace("/mark/", "/ack/")
+    code, loc = post(ack, lang="en", csrf=app.csrf)        # without the confirmation step
+    assert code == 303 and loc.startswith("/mark/new-admin")
+    assert "done=" in post(ack, lang="en", csrf=app.csrf, confirmed="yes")[1]
     _, html2, _ = get("/")
     assert 'class="num">20<' in html2
+
+
+def test_home_primary_button_for_new_admin_is_review(site):
+    _, get, _ = site
+    _, html, _ = get("/")
+    assert "Review this person's access" in html or "/guide/new-admin" in html
 
 
 def test_run_next_and_history(site):

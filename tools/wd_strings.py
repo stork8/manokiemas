@@ -248,6 +248,20 @@ S = {
                        "Atšaukti negalima"),
     "wd_noundo_text": ("Unlike the other fixes, this one has no undo button. The person has to connect the app again themselves.",
                       "Skirtingai nei kiti taisymai, šiam atšaukimo mygtuko nėra. Žmogus turi pats iš naujo prijungti programėlę."),
+    "wd_band_capped": ("The number is 80 or higher, but we do not say \"Looking good\" while a high-risk item is still open.",
+                      "Balas yra 80 ar didesnis, bet nesakome „Atrodo gerai“, kol lieka atvira didelės rizikos problema."),
+    "wd_ack_title": ("Mark this as expected?",
+                    "Pažymėti tai kaip laukiamą?"),
+    "wd_ack_text": ("Only do this if you know this is meant to be there. It changes nothing in Microsoft or Google; it only hides this item in this tool. You can undo it in the change log.",
+                   "Tai darykite tik jei žinote, kad taip ir turi būti. „Microsoft“ ar „Google“ nieko nekeičia; tik paslepia šį įrašą šiame įrankyje. Vėliau galėsite atšaukti pakeitimų žurnale."),
+    "wd_ack_text_ai": ("Only do this once you have looked at this setting and decided. It changes nothing in Microsoft or Google; it only hides this item in this tool. You can undo it in the change log.",
+                      "Tai darykite tik apžiūrėję šį nustatymą ir apsisprendę. „Microsoft“ ar „Google“ nieko nekeičia; tik paslepia šį įrašą šiame įrankyje. Vėliau galėsite atšaukti pakeitimų žurnale."),
+    "wd_ack_score": ("It will stop lowering your score.",
+                    "Jis nebemažins jūsų balo."),
+    "wd_btn_ack_yes": ("Yes, mark as expected",
+                      "Taip, pažymėti kaip laukiamą"),
+    "wd_btn_ack_ai_yes": ("Yes, mark as reviewed",
+                         "Taip, pažymėti kaip peržiūrėtą"),
 }
 
 
