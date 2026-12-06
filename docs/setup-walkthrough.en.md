@@ -14,7 +14,7 @@
 ## What appwatch keeps on your computer
 
 - **Reading:** to check once a day without asking you to sign in each time, appwatch keeps a sign-in token that can only **read** settings. It is stored on this computer only, never on a server we run. Anyone who can use this computer's account could use it to read the same settings, so use a computer with its own password, and remove appwatch's access (last section) when you stop using it.
-- **Changing:** appwatch never keeps permission to change anything. When you click a fix, Microsoft or Google asks you to sign in and agree to that one kind of change, at that moment.
+- **Changing:** appwatch never keeps permission to change anything. When you click a fix, Microsoft or Google asks you to sign in and agree to that one kind of change, at that moment. (The demo shows this as a screen marked SIMULATED; it does not sign in.)
 - **The change log** (what was changed, with the setting before and after) is kept on this computer too.
 
 ## Microsoft 365 (Business Basic or Standard)
@@ -49,6 +49,21 @@ Asked for only when you click a fix: `Application.ReadWrite.All` (switch off or 
 - With delegated permissions, an admin can normally only read inbox rules and files that their own account can open. Reading every staff member's rules and shared files may need application permissions or extra mailbox access. This has to be tested on a real test tenant.
 - Mailbox-level forwarding is only visible through Exchange Online PowerShell, not Microsoft Graph.
 - On Google, reading another person's Gmail forwarding or Drive files normally needs a service account with domain-wide delegation, which is harder to set up than the steps above.
+
+## Admin roles each fix needs (for IT helpers)
+
+The person who signs in to approve a fix needs an admin role that is allowed to make that change. These are the roles Microsoft's own API pages name (checked 7 December 2026). **Nobody has tried them on a real account with appwatch.** They matter when someone other than a Global Administrator does the clicking (for example an IT helper working for several organisations).
+
+| Fix | Microsoft 365 role named on Microsoft's page |
+|---|---|
+| Stop staff connecting apps on their own (authorization policy) | **Privileged Role Administrator**, the least privileged role listed |
+| Remove an admin role from someone | **Privileged Role Administrator**, the least privileged role listed |
+| Pause or delete an app (service principal) | **Cloud Application Administrator** or **Application Administrator** (for delete, also Security Administrator). The role needed to restore a deleted app was not checked |
+| Turn on security defaults | At least **Conditional Access Administrator** |
+| Switch off an inbox rule; remove a public link | Microsoft's pages name no Entra role. Changing another person's rules or files needs access to their mailbox or file; not tested with one admin sign-in |
+| Google fixes | Not researched yet. Changing another person's Gmail settings or Drive files normally needs a service account with domain-wide delegation |
+
+The same text appears under "For IT helpers" on each confirm screen of the demo.
 
 ## Removing appwatch's access
 

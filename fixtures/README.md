@@ -51,8 +51,10 @@ Made-up organisations for the watchdog demo. Every file is synthetic and marked 
 | Scenario | Plan | What happens |
 |---|---|---|
 | `ms-clinic` | Microsoft 365 Business Basic, EEA | 30 Nov first check. Then: an inbox rule redirecting mail outside (2 Dec), an unverified AI mail app (3 Dec, computer off), a volunteer made Global Administrator (4 Dec, off), security defaults switched off, mailbox forwarding to a personal address, two "anyone" links and Copilot app announcement MC1152323 (6 Dec), a verified meeting-notes app (7 Dec), then the computer is off until 17 Dec (10-day gap). Demo opens on 6 Dec. |
-| `ms-calm` | Microsoft 365 Business Basic | A tidy tenant (staff cannot connect apps); one public link appears on 7 Dec. |
+| `ms-calm` | Microsoft 365 Business Basic | A tidy tenant (staff cannot connect apps, audit logging on); one public link appears on 7 Dec. |
 | `google-choir` | Google Workspace Business Starter | An AI note app gets Gmail and Drive access (2 Dec); the treasurer auto-forwards mail outside and a member becomes super admin (3 Dec); 2-Step Verification no longer enforced for one person, a members list shared with anyone with the link, and the Gemini in Chrome announcement (4 Dec). Demo opens on 4 Dec. |
+
+`ms-clinic` also has audit logging off (`auditConfig.json`, a fixture standing in for Exchange Online PowerShell's `UnifiedAuditLogIngestionEnabled`). Google scenarios have no such file; the check reports "not checked" there.
 
 Each scenario has `start/` (the tenant on its first day, shaped like Microsoft Graph v1.0 or Google Admin SDK / Gmail / Drive responses, written by hand) and `days.json` (which days the computer is on, the changes made each day, and a "demo only" note of what happened). Regenerate with:
 

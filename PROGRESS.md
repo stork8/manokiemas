@@ -128,3 +128,34 @@ Sources checked on Microsoft Learn and Google support (7 Dec 2026): permission s
 - Not checked: Conditional Access detail, audit logs ("who did it"), Google non-super-admin roles, Gmail filters, Google third-party app access setting.
 - Lithuanian text not reviewed by a native speaker; no screen-reader or real-user test.
 - Product name is still "appwatch" (placeholder).
+
+## 2026-12-07: fixes after Fellowship Critic's prototype review
+
+Critic's notes: `/workspace/mozilla-fellowship/research/critic-prototype-review.md`. All fixes are on fixtures only; `decision.md` was not edited (Critic is taking the section 10 point to Scout). Small local commits; nothing pushed.
+
+| # | Item | Done | Commit |
+|---|---|---|---|
+| 1 | LT `remove_public_share.does` contradicted EN ("neteks" = will lose it, EN says they keep it). Fixed; every LT string re-read against EN (4 more slips fixed: "susiteikti", "pašto dėžutė įsilaužiama", cancel/undo wording, `wd_can_no`). New `tests/test_meaning_parity.py` checks negations both ways, key phrases per string, and the old contradiction. | yes | `593adc7` |
+| 2 | "Is audit logging on?" check (Microsoft; fixture `auditConfig.json`); level-3 guide to Purview; `wd_gap_beyond_7` now says changes are still caught and only "who did it" can be lost. Google: not checked. | yes | `9b7211e` |
+| 4, 6, 11 | Simulated "Microsoft/Google will now ask you to sign in and approve" step before every fix, plain-language permission, labelled SIMULATED, cannot be skipped. Gmail forwarding moved to level 2 (decision.md section 5: level 1 is only app sign-in and inbox rules). `revoke_google_token` (no undo) has its own button style, warning box and label, and no undo promise. Confirm buttons name the action ("Yes, remove the public link"). Required Entra roles on the confirm screen's IT-helper part and in the setup guide. | yes | `6af8458` |
+| 5, 10 | New-admin row: Review is primary, "Remove admin role" next, "Mark as expected" last and quiet, with a short confirmation page. AI rows: guide first. Band capped to "Needs attention" while a high-risk item is open (number unchanged, page explains it). | yes | `71e83e0` |
+| 7, 8 | Plain names for permissions and roles in the main UI (raw names under "For IT helpers"), one-line explanation of MC numbers, Conditional Access wording, change log in sentences with the raw record under "For IT helpers". Notices that do not apply (MC1152323 in the EEA) are not listed under "New since last check". | yes | `a1a886f` |
+| 3 | Dark score card with a CSS-only ring (no JavaScript, no inline styles: one class per percent), inline SVG icons per check, severity and band, severity chips with words, text alternative on the ring, contrast tests. | yes | `22824e0` |
+| 9 | Google gaps left as documented. | left as is | – |
+| docs | README, what-is-simulated (EN, LT), setup guide (EN, LT; new roles table), fixtures README, three sample pages regenerated. | yes | this entry's commit |
+
+Overclaims reworded: `disable_app_signin` stops new sign-ins and says we have not confirmed what happens to access already held; the old public link coming back is "assumed, not confirmed"; "one click" became "one button, then approve" with a note that a real version adds Microsoft/Google's own sign-in.
+
+Visual check: headless Chrome screenshots of the clinic home page, the consent page, the tidy clinic (85/100, band capped) and a static sample page opened from disk. Not checked with a screen reader or real users.
+
+Facts checked on Microsoft Learn (7 Dec 2026): audit log is included in Business plans but off by default for some; Privileged Role Administrator is the least privileged role for authorizationPolicy update and for removing a directory role member; service principal update/delete roles; security defaults need at least Conditional Access Administrator.
+
+Tests: 1267 passed (was 326 before the Critic review work).
+
+### Still not fixed or not verified
+
+- No real sign-in, API call or token: the "sign in and approve" screen is a picture. Entra roles come from Microsoft's pages and were not tried on a tenant; Google admin roles are not researched.
+- Reading `UnifiedAuditLogIngestionEnabled` for real needs Exchange Online PowerShell; untested.
+- High-risk list, severity cut-offs and weights are example choices, not research.
+- Lithuanian is checked by tests and re-reading, not by a native speaker. No screen-reader test.
+- The command line has no sign-in step (the log records `consentStep: not_shown`).

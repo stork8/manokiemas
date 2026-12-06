@@ -51,6 +51,153 @@ footer { max-width:52rem; margin:2rem auto; padding:1rem; color:var(--muted); fo
          border-top:1px solid var(--line); }
 label.confirm { display:flex; gap:.5rem; align-items:flex-start; margin:1rem 0; font-weight:600; }
 label.confirm input { width:1.3rem; height:1.3rem; margin-top:.2rem; }
+
+/* ---- look: dark score card with a CSS-only ring, icons, severity chips ---- */
+.icon { width:1.4em; height:1.4em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
+        stroke-linejoin:round; vertical-align:-.3em; flex:none; }
+.hero { display:flex; align-items:center; gap:1.5rem 2rem; flex-wrap:wrap; background:#0f2b3a; color:#fff;
+        border-radius:1rem; padding:1.5rem; margin:1rem 0; }
+.hero .note { color:#d3e3ec; }
+.hero a { color:#9fd3ff; }
+.ring { --p:0; --c:#3ddc97; width:10.5rem; height:10.5rem; border-radius:50%; position:relative; flex:none;
+        display:grid; place-items:center;
+        background:conic-gradient(var(--c) calc(var(--p) * 1%), #2c4a5c 0); }
+.ring::before { content:""; position:absolute; inset:.9rem; border-radius:50%; background:#0f2b3a; }
+.ring .num { position:relative; font-size:3rem; font-weight:800; line-height:1; color:#fff; text-align:center; }
+.ring .num small { display:block; font-size:.95rem; font-weight:600; color:#d3e3ec; margin-top:.2rem; }
+.ring.ring-good { --c:#3ddc97; } .ring.ring-attention { --c:#ffc857; } .ring.ring-act { --c:#ff7a7a; }
+.hero .band { display:inline-flex; align-items:center; gap:.4rem; font-size:1.25rem; color:#fff;
+              border:2px solid currentColor; background:transparent; }
+.hero .band-good { color:#7ee8b4; } .hero .band-attention { color:#ffd98a; } .hero .band-act { color:#ffa3a3; }
+.hero-text p { margin:.4rem 0; }
+.sev { display:inline-flex; align-items:center; gap:.3rem; font-size:.85rem; font-weight:700;
+       border:2px solid currentColor; border-radius:1rem; padding:.05rem .6rem .05rem .4rem; white-space:nowrap; }
+.sev .icon { width:1.1em; height:1.1em; }
+.sev-high { color:var(--bad); } .sev-medium { color:var(--warn); } .sev-low { color:var(--link); }
+.sev-info, .sev-ok { color:var(--muted); }
+.sev-ok { color:var(--good); }
+.badge { display:inline-flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; flex:none;
+         border-radius:50%; background:var(--soft); color:#0f2b3a; border:1px solid var(--line); }
+.reasons li { border-left-width:1px; border-radius:.8rem; }
+.reasons .row { display:flex; gap:.9rem; align-items:center; flex:1 1 20rem; }
+.reasons .meta { display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; margin-bottom:.2rem; }
+.card h3 .icon { margin-right:.3rem; }
+h1 .icon { margin-right:.3rem; width:1.2em; height:1.2em; }
+button, .btn { border-radius:.6rem; }
+.card { border-radius:.8rem; }
+/* simulated sign-in step, and the "cannot be undone" separation */
+.simulated-banner { border:3px dashed var(--warn); background:#fff8e6; border-radius:.6rem; padding:.75rem 1rem; margin:1rem 0; }
+.fake-dialog { border:2px solid #5a5a5a; border-radius:.6rem; padding:1rem 1.25rem; margin:1rem 0; background:#f7f7f7; max-width:34rem; }
+.fake-dialog .fake-title { font-weight:700; margin:0 0 .5rem; }
+.irreversible-note { border-color:var(--bad); background:#fdeeee; border-width:3px; }
+.btn.irreversible, button.irreversible { background:#fff; color:var(--bad); border:3px double var(--bad); }
+.capped { font-weight:600; }
+@media (forced-colors: active) { .ring { border:6px solid CanvasText; background:none; } .ring::before { display:none; }
+                                 .ring .num { color:CanvasText; } }
+@media (max-width: 30rem) { .ring { width:8.5rem; height:8.5rem; } .ring .num { font-size:2.4rem; } }
+/* the ring fill: one class per percent, because the page forbids inline styles */
+.ring-0 { --p:0; }
+.ring-1 { --p:1; }
+.ring-2 { --p:2; }
+.ring-3 { --p:3; }
+.ring-4 { --p:4; }
+.ring-5 { --p:5; }
+.ring-6 { --p:6; }
+.ring-7 { --p:7; }
+.ring-8 { --p:8; }
+.ring-9 { --p:9; }
+.ring-10 { --p:10; }
+.ring-11 { --p:11; }
+.ring-12 { --p:12; }
+.ring-13 { --p:13; }
+.ring-14 { --p:14; }
+.ring-15 { --p:15; }
+.ring-16 { --p:16; }
+.ring-17 { --p:17; }
+.ring-18 { --p:18; }
+.ring-19 { --p:19; }
+.ring-20 { --p:20; }
+.ring-21 { --p:21; }
+.ring-22 { --p:22; }
+.ring-23 { --p:23; }
+.ring-24 { --p:24; }
+.ring-25 { --p:25; }
+.ring-26 { --p:26; }
+.ring-27 { --p:27; }
+.ring-28 { --p:28; }
+.ring-29 { --p:29; }
+.ring-30 { --p:30; }
+.ring-31 { --p:31; }
+.ring-32 { --p:32; }
+.ring-33 { --p:33; }
+.ring-34 { --p:34; }
+.ring-35 { --p:35; }
+.ring-36 { --p:36; }
+.ring-37 { --p:37; }
+.ring-38 { --p:38; }
+.ring-39 { --p:39; }
+.ring-40 { --p:40; }
+.ring-41 { --p:41; }
+.ring-42 { --p:42; }
+.ring-43 { --p:43; }
+.ring-44 { --p:44; }
+.ring-45 { --p:45; }
+.ring-46 { --p:46; }
+.ring-47 { --p:47; }
+.ring-48 { --p:48; }
+.ring-49 { --p:49; }
+.ring-50 { --p:50; }
+.ring-51 { --p:51; }
+.ring-52 { --p:52; }
+.ring-53 { --p:53; }
+.ring-54 { --p:54; }
+.ring-55 { --p:55; }
+.ring-56 { --p:56; }
+.ring-57 { --p:57; }
+.ring-58 { --p:58; }
+.ring-59 { --p:59; }
+.ring-60 { --p:60; }
+.ring-61 { --p:61; }
+.ring-62 { --p:62; }
+.ring-63 { --p:63; }
+.ring-64 { --p:64; }
+.ring-65 { --p:65; }
+.ring-66 { --p:66; }
+.ring-67 { --p:67; }
+.ring-68 { --p:68; }
+.ring-69 { --p:69; }
+.ring-70 { --p:70; }
+.ring-71 { --p:71; }
+.ring-72 { --p:72; }
+.ring-73 { --p:73; }
+.ring-74 { --p:74; }
+.ring-75 { --p:75; }
+.ring-76 { --p:76; }
+.ring-77 { --p:77; }
+.ring-78 { --p:78; }
+.ring-79 { --p:79; }
+.ring-80 { --p:80; }
+.ring-81 { --p:81; }
+.ring-82 { --p:82; }
+.ring-83 { --p:83; }
+.ring-84 { --p:84; }
+.ring-85 { --p:85; }
+.ring-86 { --p:86; }
+.ring-87 { --p:87; }
+.ring-88 { --p:88; }
+.ring-89 { --p:89; }
+.ring-90 { --p:90; }
+.ring-91 { --p:91; }
+.ring-92 { --p:92; }
+.ring-93 { --p:93; }
+.ring-94 { --p:94; }
+.ring-95 { --p:95; }
+.ring-96 { --p:96; }
+.ring-97 { --p:97; }
+.ring-98 { --p:98; }
+.ring-99 { --p:99; }
+.ring-100 { --p:100; }
+.hero-text { flex:1 1 16rem; }
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -63,62 +210,66 @@ label.confirm input { width:1.3rem; height:1.3rem; margin-top:.2rem; }
 <main id="main">
 
 <h1>How safe is your organisation&#x27;s account?</h1>
-<div class="score" aria-label="Safety score 20 out of 100">
-  <span class="num">20<small> / 100</small></span>
-  <span class="band band-act">Act now</span></div>
-<p class="note">The points taken off are example weights for this prototype, not research. They show the idea, not a measured risk.</p>
+<section class="hero" aria-label="How safe is your organisation&#x27;s account?">
+  <div class="ring ring-20 ring-act" role="img" aria-label="Safety score 20 out of 100. Act now.">
+    <span aria-hidden="true" class="num">20<small> / 100</small></span></div>
+  <div class="hero-text"><p class="band band-act"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M9 9l6 6 M15 9l-6 6"/></svg>Act now</p>
+  <p class="note">The points taken off are example weights for this prototype, not research. They show the idea, not a measured risk.</p></div></section>
 <p>Last check: 2026-12-04 09:00 (Vilnius)</p>
 <h2>Why this score</h2><ul class='reasons'>
-<li><span><span class="ded">−20</span> 1 person does not have to use 2-Step Verification</span><span class="actions"><a class="btn " href="/guide/twosv-turned-off-7b4d2e9ada/enforce_2sv_google?lang=en">Show me how</a> <a href="/f/twosv-turned-off-7b4d2e9ada?lang=en">Details</a></span></li>
-<li><span><span class="ded">−15</span> 1 new admin since you started watching</span><span class="actions"><form class="inline" method="post" action="/ack/new-admin-58e334e6f8?lang=en"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="en"><button type="submit" class="">Mark as expected</button></form> <a href="/f/new-admin-58e334e6f8?lang=en">Details</a></span></li>
-<li><span><span class="ded">−15</span> Mail is forwarded outside your organisation (1 place)</span><span class="actions"><form class="inline" method="post" action="/fix/gmail-forwarding-989fb8a6cb/disable_gmail_forwarding?lang=en"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="en"><button type="submit" class="">Switch forwarding off (you can undo)</button></form> <a href="/f/gmail-forwarding-989fb8a6cb?lang=en">Details</a></span></li>
-<li><span><span class="ded">−15</span> 1 new app can reach email or files</span><span class="actions"><a class="btn " href="/confirm/new-app-ded4a6e869/revoke_google_token?lang=en">Disconnect this app…</a> <a href="/f/new-app-ded4a6e869?lang=en">Details</a></span></li>
-<li><span><span class="ded">−10</span> 1 file can be opened by anyone with the link</span><span class="actions"><a class="btn " href="/confirm/public-share-386cf1398f/remove_drive_anyone?lang=en">Remove &#x27;anyone with the link&#x27;…</a> <a href="/f/public-share-386cf1398f?lang=en">Details</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4"/></svg></span><span><span class="meta"><span class="ded">−20</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span></span>1 person does not have to use 2-Step Verification</span></span><span class="actions"><a class="btn " href="/guide/twosv-turned-off-7b4d2e9ada/enforce_2sv_google?lang=en">Show me how</a> <a href="/f/twosv-turned-off-7b4d2e9ada?lang=en">Details</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7z M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span></span>1 new admin since you started watching</span></span><span class="actions"><a class="btn " href="/confirm/new-admin-58e334e6f8/remove_google_admin?lang=en">Remove super admin…</a> <a href="/f/new-admin-58e334e6f8?lang=en">Details</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h14v11H3z M3 7l7 5 7-5 M19 8l3 3-3 3"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span></span>Mail is forwarded outside your organisation (1 place)</span></span><span class="actions"><a class="btn " href="/confirm/gmail-forwarding-989fb8a6cb/disable_gmail_forwarding?lang=en">Switch forwarding off…</a> <a href="/f/gmail-forwarding-989fb8a6cb?lang=en">Details</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M15 15h4v4h-4z"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span></span>1 new app can reach email or files</span></span><span class="actions"><a class="btn irreversible" href="/confirm/new-app-ded4a6e869/revoke_google_token?lang=en">Disconnect this app… (cannot be undone)</a> <a href="/f/new-app-ded4a6e869?lang=en">Details</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg></span><span><span class="meta"><span class="ded">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Medium risk</span></span>1 file can be opened by anyone with the link</span></span><span class="actions"><a class="btn " href="/confirm/public-share-386cf1398f/remove_drive_anyone?lang=en">Remove &#x27;anyone with the link&#x27;…</a> <a href="/f/public-share-386cf1398f?lang=en">Details</a></span></li>
 </ul>
 <p>1 more smaller item is listed below.</p>
 <h2>New since the last check</h2><ul>
 <li><a href="/f/twosv-turned-off-7b4d2e9ada?lang=en">music@choir.example.org no longer has to use 2-Step Verification</a></li>
 <li><a href="/f/public-share-386cf1398f?lang=en">“Members and phone numbers.xlsx” (treasurer@choir.example.org) can be opened by anyone with the link</a></li>
-<li><a href="/f/ai-setting-0042d29475?lang=en">Gemini in Chrome (AI browsing assistant) is on by default (gwu-2025-10-gemini-in-chrome)</a></li>
+<li><a href="/f/ai-setting-0042d29475?lang=en">Gemini in Chrome (AI browsing assistant) is on by default</a></li>
 </ul>
 <h2>Everything we check</h2>
-<section class="card" id="check-mfa" aria-labelledby="h-mfa"><h3 id="h-mfa">Second sign-in step (MFA) <span class="status-found">· 1 found</span></h3><p class="note">Microsoft 365: are security defaults on? Google Workspace: is 2-Step Verification enforced for everyone?</p>
+<section class="card" id="check-mfa" aria-labelledby="h-mfa"><h3 id="h-mfa"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4"/></svg>Second sign-in step (MFA) <span class="status-found">· 1 found</span></h3><p class="note">Microsoft 365: are security defaults on? Google Workspace: is 2-Step Verification enforced for everyone?</p>
 <ul>
-<li><span class="tag">−20</span> <a href="/f/twosv-turned-off-7b4d2e9ada?lang=en">music@choir.example.org no longer has to use 2-Step Verification</a></li>
+<li><span class="tag">−20</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span> <a href="/f/twosv-turned-off-7b4d2e9ada?lang=en">music@choir.example.org no longer has to use 2-Step Verification</a></li>
 </ul>
 </section>
-<section class="card" id="check-new_admin" aria-labelledby="h-new_admin"><h3 id="h-new_admin">New admins <span class="status-found">· 1 found</span></h3><p class="note">Anyone who became an admin since you started watching.</p>
+<section class="card" id="check-new_admin" aria-labelledby="h-new_admin"><h3 id="h-new_admin"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7z M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>New admins <span class="status-found">· 1 found</span></h3><p class="note">Anyone who became an admin since you started watching.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/new-admin-58e334e6f8?lang=en">Librarian (fictional) (music@choir.example.org) became Super Admin</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span> <a href="/f/new-admin-58e334e6f8?lang=en">Librarian (fictional) (music@choir.example.org) became Super Admin (can change everything in your Google account)</a></li>
 </ul>
 <p class="note">Only super admins are checked; other admin roles are not read yet.</p>
 </section>
-<section class="card" id="check-forwarding" aria-labelledby="h-forwarding"><h3 id="h-forwarding">Mail forwarded outside your organisation <span class="status-found">· 1 found</span></h3><p class="note">Inbox rules and mailbox settings that send copies of mail to outside addresses.</p>
+<section class="card" id="check-forwarding" aria-labelledby="h-forwarding"><h3 id="h-forwarding"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h14v11H3z M3 7l7 5 7-5 M19 8l3 3-3 3"/></svg>Mail forwarded outside your organisation <span class="status-found">· 1 found</span></h3><p class="note">Inbox rules and mailbox settings that send copies of mail to outside addresses.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/gmail-forwarding-989fb8a6cb?lang=en">treasurer@choir.example.org auto-forwards all mail to treasurer.home@personal.example.com</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span> <a href="/f/gmail-forwarding-989fb8a6cb?lang=en">treasurer@choir.example.org auto-forwards all mail to treasurer.home@personal.example.com</a></li>
 </ul>
 <p class="note">Automatic forwarding is checked; forwarding through Gmail filters is not checked yet.</p>
 </section>
-<section class="card" id="check-new_app" aria-labelledby="h-new_app"><h3 id="h-new_app">New apps and AI agents with access <span class="status-found">· 1 found</span></h3><p class="note">Apps that got access to email, files or calendars since you started watching.</p>
+<section class="card" id="check-new_app" aria-labelledby="h-new_app"><h3 id="h-new_app"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M15 15h4v4h-4z"/></svg>New apps and AI agents with access <span class="status-found">· 1 found</span></h3><p class="note">Apps that got access to email, files or calendars since you started watching.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/new-app-ded4a6e869?lang=en">NoteGenie AI (fictional) can now use: openid, userinfo.email, gmail.readonly, drive</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>High risk</span> <a href="/f/new-app-ded4a6e869?lang=en">NoteGenie AI (fictional) can now use: confirm who the person is, see the email address, read all email, read, change, share and delete all Drive files</a></li>
 </ul>
 </section>
-<section class="card" id="check-public_share" aria-labelledby="h-public_share"><h3 id="h-public_share">Files anyone can open <span class="status-found">· 1 found</span></h3><p class="note">Files shared with &#x27;anyone with the link&#x27;, no sign-in needed.</p>
+<section class="card" id="check-public_share" aria-labelledby="h-public_share"><h3 id="h-public_share"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg>Files anyone can open <span class="status-found">· 1 found</span></h3><p class="note">Files shared with &#x27;anyone with the link&#x27;, no sign-in needed.</p>
 <ul>
-<li><span class="tag">−10</span> <a href="/f/public-share-386cf1398f?lang=en">“Members and phone numbers.xlsx” (treasurer@choir.example.org) can be opened by anyone with the link</a></li>
+<li><span class="tag">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Medium risk</span> <a href="/f/public-share-386cf1398f?lang=en">“Members and phone numbers.xlsx” (treasurer@choir.example.org) can be opened by anyone with the link</a></li>
 </ul>
 <p class="note">Only files in the recorded list are checked.</p>
 </section>
-<section class="card" id="check-app_consent" aria-labelledby="h-app_consent"><h3 id="h-app_consent">Staff connecting apps on their own <span class="status-not_checked">· not checked</span></h3><p class="note">Whether staff can give an app access to their mail and files without an admin.</p>
+<section class="card" id="check-app_consent" aria-labelledby="h-app_consent"><h3 id="h-app_consent"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6z M8 11V8a4 4 0 017-2.6"/></svg>Staff connecting apps on their own <span class="status-not_checked">· not checked</span></h3><p class="note">Whether staff can give an app access to their mail and files without an admin.</p>
 <p class="note">Not checked: on Google Workspace this setting (API controls) is managed in the Admin console; we did not find a way to read it.</p>
 </section>
-<section class="card" id="check-ai_settings" aria-labelledby="h-ai_settings"><h3 id="h-ai_settings">AI features and data sharing <span class="status-found">· 2 found</span></h3><p class="note">AI features the vendor announced or switched on, and whether your plan lets you turn each one off.</p>
+<section class="card" id="check-ai_settings" aria-labelledby="h-ai_settings"><h3 id="h-ai_settings"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>AI features and data sharing <span class="status-found">· 2 found</span></h3><p class="note">AI features the vendor announced or switched on, and whether your plan lets you turn each one off.</p>
 <ul>
-<li><span class="tag">−5</span> <a href="/f/ai-setting-b566d98dde?lang=en">Gemini AI is switched on inside Gmail, Docs, Drive and other apps (gwu-2025-01-gemini-in-business)</a></li>
-<li><span class="tag">−5</span> <a href="/f/ai-setting-0042d29475?lang=en">Gemini in Chrome (AI browsing assistant) is on by default (gwu-2025-10-gemini-in-chrome)</a></li>
+<li><span class="tag">−5</span> <span class="sev sev-low"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v6 M12 7.5v.5"/></svg>Low risk</span> <a href="/f/ai-setting-b566d98dde?lang=en">Gemini AI is switched on inside Gmail, Docs, Drive and other apps</a></li>
+<li><span class="tag">−5</span> <span class="sev sev-low"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v6 M12 7.5v.5"/></svg>Low risk</span> <a href="/f/ai-setting-0042d29475?lang=en">Gemini in Chrome (AI browsing assistant) is on by default</a></li>
 </ul>
-<p class="note">Most AI switches cannot be read by an API. This list comes from vendor announcements matched against a small hand-written table.</p>
+<p class="note">Most AI switches cannot be read automatically. This list comes from vendor announcements matched against a small hand-written table.</p>
+</section>
+<section class="card" id="check-audit_logging" aria-labelledby="h-audit_logging"><h3 id="h-audit_logging"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 4h10v17H7z M10 8h4 M10 12h4 M10 16h2"/></svg>Is audit logging on? <span class="status-not_checked">· not checked</span></h3><p class="note">Microsoft 365: is Microsoft recording who changes what? Without it, nobody can find out afterwards who made a change.</p>
+<p class="note">Not checked yet for Google Workspace.</p>
 </section>
 <h2>Demo controls</h2><div class='card'><p>Play the next recorded day, start again, or switch to another made-up organisation.</p><div class='actions'>
 <form class="inline" method="post" action="/run-next?lang=en"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="en"><button type="submit" class="">Run the next daily check</button></form>

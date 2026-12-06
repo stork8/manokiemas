@@ -51,6 +51,153 @@ footer { max-width:52rem; margin:2rem auto; padding:1rem; color:var(--muted); fo
          border-top:1px solid var(--line); }
 label.confirm { display:flex; gap:.5rem; align-items:flex-start; margin:1rem 0; font-weight:600; }
 label.confirm input { width:1.3rem; height:1.3rem; margin-top:.2rem; }
+
+/* ---- look: dark score card with a CSS-only ring, icons, severity chips ---- */
+.icon { width:1.4em; height:1.4em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
+        stroke-linejoin:round; vertical-align:-.3em; flex:none; }
+.hero { display:flex; align-items:center; gap:1.5rem 2rem; flex-wrap:wrap; background:#0f2b3a; color:#fff;
+        border-radius:1rem; padding:1.5rem; margin:1rem 0; }
+.hero .note { color:#d3e3ec; }
+.hero a { color:#9fd3ff; }
+.ring { --p:0; --c:#3ddc97; width:10.5rem; height:10.5rem; border-radius:50%; position:relative; flex:none;
+        display:grid; place-items:center;
+        background:conic-gradient(var(--c) calc(var(--p) * 1%), #2c4a5c 0); }
+.ring::before { content:""; position:absolute; inset:.9rem; border-radius:50%; background:#0f2b3a; }
+.ring .num { position:relative; font-size:3rem; font-weight:800; line-height:1; color:#fff; text-align:center; }
+.ring .num small { display:block; font-size:.95rem; font-weight:600; color:#d3e3ec; margin-top:.2rem; }
+.ring.ring-good { --c:#3ddc97; } .ring.ring-attention { --c:#ffc857; } .ring.ring-act { --c:#ff7a7a; }
+.hero .band { display:inline-flex; align-items:center; gap:.4rem; font-size:1.25rem; color:#fff;
+              border:2px solid currentColor; background:transparent; }
+.hero .band-good { color:#7ee8b4; } .hero .band-attention { color:#ffd98a; } .hero .band-act { color:#ffa3a3; }
+.hero-text p { margin:.4rem 0; }
+.sev { display:inline-flex; align-items:center; gap:.3rem; font-size:.85rem; font-weight:700;
+       border:2px solid currentColor; border-radius:1rem; padding:.05rem .6rem .05rem .4rem; white-space:nowrap; }
+.sev .icon { width:1.1em; height:1.1em; }
+.sev-high { color:var(--bad); } .sev-medium { color:var(--warn); } .sev-low { color:var(--link); }
+.sev-info, .sev-ok { color:var(--muted); }
+.sev-ok { color:var(--good); }
+.badge { display:inline-flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; flex:none;
+         border-radius:50%; background:var(--soft); color:#0f2b3a; border:1px solid var(--line); }
+.reasons li { border-left-width:1px; border-radius:.8rem; }
+.reasons .row { display:flex; gap:.9rem; align-items:center; flex:1 1 20rem; }
+.reasons .meta { display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; margin-bottom:.2rem; }
+.card h3 .icon { margin-right:.3rem; }
+h1 .icon { margin-right:.3rem; width:1.2em; height:1.2em; }
+button, .btn { border-radius:.6rem; }
+.card { border-radius:.8rem; }
+/* simulated sign-in step, and the "cannot be undone" separation */
+.simulated-banner { border:3px dashed var(--warn); background:#fff8e6; border-radius:.6rem; padding:.75rem 1rem; margin:1rem 0; }
+.fake-dialog { border:2px solid #5a5a5a; border-radius:.6rem; padding:1rem 1.25rem; margin:1rem 0; background:#f7f7f7; max-width:34rem; }
+.fake-dialog .fake-title { font-weight:700; margin:0 0 .5rem; }
+.irreversible-note { border-color:var(--bad); background:#fdeeee; border-width:3px; }
+.btn.irreversible, button.irreversible { background:#fff; color:var(--bad); border:3px double var(--bad); }
+.capped { font-weight:600; }
+@media (forced-colors: active) { .ring { border:6px solid CanvasText; background:none; } .ring::before { display:none; }
+                                 .ring .num { color:CanvasText; } }
+@media (max-width: 30rem) { .ring { width:8.5rem; height:8.5rem; } .ring .num { font-size:2.4rem; } }
+/* the ring fill: one class per percent, because the page forbids inline styles */
+.ring-0 { --p:0; }
+.ring-1 { --p:1; }
+.ring-2 { --p:2; }
+.ring-3 { --p:3; }
+.ring-4 { --p:4; }
+.ring-5 { --p:5; }
+.ring-6 { --p:6; }
+.ring-7 { --p:7; }
+.ring-8 { --p:8; }
+.ring-9 { --p:9; }
+.ring-10 { --p:10; }
+.ring-11 { --p:11; }
+.ring-12 { --p:12; }
+.ring-13 { --p:13; }
+.ring-14 { --p:14; }
+.ring-15 { --p:15; }
+.ring-16 { --p:16; }
+.ring-17 { --p:17; }
+.ring-18 { --p:18; }
+.ring-19 { --p:19; }
+.ring-20 { --p:20; }
+.ring-21 { --p:21; }
+.ring-22 { --p:22; }
+.ring-23 { --p:23; }
+.ring-24 { --p:24; }
+.ring-25 { --p:25; }
+.ring-26 { --p:26; }
+.ring-27 { --p:27; }
+.ring-28 { --p:28; }
+.ring-29 { --p:29; }
+.ring-30 { --p:30; }
+.ring-31 { --p:31; }
+.ring-32 { --p:32; }
+.ring-33 { --p:33; }
+.ring-34 { --p:34; }
+.ring-35 { --p:35; }
+.ring-36 { --p:36; }
+.ring-37 { --p:37; }
+.ring-38 { --p:38; }
+.ring-39 { --p:39; }
+.ring-40 { --p:40; }
+.ring-41 { --p:41; }
+.ring-42 { --p:42; }
+.ring-43 { --p:43; }
+.ring-44 { --p:44; }
+.ring-45 { --p:45; }
+.ring-46 { --p:46; }
+.ring-47 { --p:47; }
+.ring-48 { --p:48; }
+.ring-49 { --p:49; }
+.ring-50 { --p:50; }
+.ring-51 { --p:51; }
+.ring-52 { --p:52; }
+.ring-53 { --p:53; }
+.ring-54 { --p:54; }
+.ring-55 { --p:55; }
+.ring-56 { --p:56; }
+.ring-57 { --p:57; }
+.ring-58 { --p:58; }
+.ring-59 { --p:59; }
+.ring-60 { --p:60; }
+.ring-61 { --p:61; }
+.ring-62 { --p:62; }
+.ring-63 { --p:63; }
+.ring-64 { --p:64; }
+.ring-65 { --p:65; }
+.ring-66 { --p:66; }
+.ring-67 { --p:67; }
+.ring-68 { --p:68; }
+.ring-69 { --p:69; }
+.ring-70 { --p:70; }
+.ring-71 { --p:71; }
+.ring-72 { --p:72; }
+.ring-73 { --p:73; }
+.ring-74 { --p:74; }
+.ring-75 { --p:75; }
+.ring-76 { --p:76; }
+.ring-77 { --p:77; }
+.ring-78 { --p:78; }
+.ring-79 { --p:79; }
+.ring-80 { --p:80; }
+.ring-81 { --p:81; }
+.ring-82 { --p:82; }
+.ring-83 { --p:83; }
+.ring-84 { --p:84; }
+.ring-85 { --p:85; }
+.ring-86 { --p:86; }
+.ring-87 { --p:87; }
+.ring-88 { --p:88; }
+.ring-89 { --p:89; }
+.ring-90 { --p:90; }
+.ring-91 { --p:91; }
+.ring-92 { --p:92; }
+.ring-93 { --p:93; }
+.ring-94 { --p:94; }
+.ring-95 { --p:95; }
+.ring-96 { --p:96; }
+.ring-97 { --p:97; }
+.ring-98 { --p:98; }
+.ring-99 { --p:99; }
+.ring-100 { --p:100; }
+.hero-text { flex:1 1 16rem; }
 </style></head>
 <body>
 <a class="skip" href="#main">Pereiti prie pagrindinio turinio</a>
@@ -63,66 +210,72 @@ label.confirm input { width:1.3rem; height:1.3rem; margin-top:.2rem; }
 <main id="main">
 
 <h1>Kiek saugi jūsų organizacijos paskyra?</h1>
-<div class="score" aria-label="Saugumo balas: 15 iš 100">
-  <span class="num">15<small> / 100</small></span>
-  <span class="band band-act">Veikite dabar</span></div>
-<p class="note">Atimami taškai yra pavyzdiniai šio prototipo svoriai, ne tyrimo rezultatas. Jie parodo idėją, o ne išmatuotą riziką.</p>
+<section class="hero" aria-label="Kiek saugi jūsų organizacijos paskyra?">
+  <div class="ring ring-5 ring-act" role="img" aria-label="Saugumo balas: 5 iš 100. Veikite dabar.">
+    <span aria-hidden="true" class="num">5<small> / 100</small></span></div>
+  <div class="hero-text"><p class="band band-act"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M9 9l6 6 M15 9l-6 6"/></svg>Veikite dabar</p>
+  <p class="note">Atimami taškai yra pavyzdiniai šio prototipo svoriai, ne tyrimo rezultatas. Jie parodo idėją, o ne išmatuotą riziką.</p></div></section>
 <p>Paskutinis patikrinimas: 2026-12-06 09:00 (Vilniaus laiku)</p>
 <h2>Kodėl toks balas</h2><ul class='reasons'>
-<li><span><span class="ded">−20</span> Išjungti numatytieji saugos nustatymai (antrasis prisijungimo žingsnis visiems)</span><span class="actions"><a class="btn " href="/confirm/secdef-turned-off-c0017131f6/enable_security_defaults?lang=lt">Įjungti numatytuosius saugos nustatymus…</a> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Daugiau</a></span></li>
-<li><span><span class="ded">−15</span> 1 naujas administratorius nuo stebėjimo pradžios</span><span class="actions"><form class="inline" method="post" action="/ack/new-admin-21b94eddf0?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Pažymėti kaip laukiamą</button></form> <a href="/f/new-admin-21b94eddf0?lang=lt">Daugiau</a></span></li>
-<li><span><span class="ded">−15</span> Laiškai persiunčiami už organizacijos ribų (2 vietos)</span><span class="actions"><a class="btn" href="/?lang=lt#check-forwarding">Rodyti visus (2)</a> </span></li>
-<li><span><span class="ded">−15</span> 1 nauja programėlė gali pasiekti laiškus ar failus</span><span class="actions"><form class="inline" method="post" action="/fix/new-app-a120ee0831/disable_app_signin?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Išjungti šią programėlę (galima atšaukti)</button></form> <a href="/f/new-app-a120ee0831?lang=lt">Daugiau</a></span></li>
-<li><span><span class="ded">−10</span> 2 failus gali atidaryti bet kas, turintis nuorodą</span><span class="actions"><a class="btn" href="/?lang=lt#check-public_share">Rodyti visus (2)</a> </span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4"/></svg></span><span><span class="meta"><span class="ded">−20</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span></span>Išjungti numatytieji saugos nustatymai (antrasis prisijungimo žingsnis visiems)</span></span><span class="actions"><a class="btn " href="/confirm/secdef-turned-off-c0017131f6/enable_security_defaults?lang=lt">Įjungti numatytuosius saugos nustatymus…</a> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Daugiau</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7z M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span></span>1 naujas administratorius nuo stebėjimo pradžios</span></span><span class="actions"><a class="btn " href="/guide/new-admin-21b94eddf0/review_new_admin?lang=lt">Parodyti, kaip</a> <a href="/f/new-admin-21b94eddf0?lang=lt">Daugiau</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h14v11H3z M3 7l7 5 7-5 M19 8l3 3-3 3"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span></span>Laiškai persiunčiami už organizacijos ribų (2 vietos)</span></span><span class="actions"><a class="btn" href="/?lang=lt#check-forwarding">Rodyti visus (2)</a> </span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M15 15h4v4h-4z"/></svg></span><span><span class="meta"><span class="ded">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span></span>1 nauja programėlė gali pasiekti laiškus ar failus</span></span><span class="actions"><a class="btn " href="/consent/new-app-a120ee0831/disable_app_signin?lang=lt">Išjungti šią programėlę (galima atšaukti)</a> <a href="/f/new-app-a120ee0831?lang=lt">Daugiau</a></span></li>
+<li><span class="row"><span class="badge"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg></span><span><span class="meta"><span class="ded">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Vidutinė rizika</span></span>2 failus gali atidaryti bet kas, turintis nuorodą</span></span><span class="actions"><a class="btn" href="/?lang=lt#check-public_share">Rodyti visus (2)</a> </span></li>
 </ul>
-<p>Žemiau yra dar 2 smulkesni dalykai.</p>
+<p>Žemiau yra dar 3 smulkesni dalykai.</p>
 <h2>Nauja nuo paskutinio patikrinimo</h2><ul>
 <li><a href="/f/secdef-turned-off-c0017131f6?lang=lt">Numatytieji saugos nustatymai išjungti nuo stebėjimo pradžios</a></li>
 <li><a href="/f/smtp-forwarding-9b3c8ced07?lang=lt">Pašto dėžutė coordinator@clinic.example.org persiunčia visus laiškus adresu coordinator.home@personal.example.com</a></li>
 <li><a href="/f/public-share-5bbd586b91?lang=lt">„Patient intake form (template).docx“ (reception@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
 <li><a href="/f/public-share-b360b3f2be?lang=lt">„Volunteer rota 2027.xlsx“ (coordinator@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
-<li><a href="/f/ai-setting-0f83b62802?lang=lt">„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose (MC1152323)</a></li>
 </ul>
 <h2>Viskas, ką tikriname</h2>
-<section class="card" id="check-mfa" aria-labelledby="h-mfa"><h3 id="h-mfa">Antrasis prisijungimo žingsnis (MFA) <span class="status-found">· rasta: 1</span></h3><p class="note">„Microsoft 365“: ar įjungti numatytieji saugos nustatymai? „Google Workspace“: ar dviejų veiksmų patvirtinimas privalomas visiems?</p>
+<section class="card" id="check-mfa" aria-labelledby="h-mfa"><h3 id="h-mfa"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4"/></svg>Antrasis prisijungimo žingsnis (MFA) <span class="status-found">· rasta: 1</span></h3><p class="note">„Microsoft 365“: ar įjungti numatytieji saugos nustatymai? „Google Workspace“: ar dviejų veiksmų patvirtinimas privalomas visiems?</p>
 <ul>
-<li><span class="tag">−20</span> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Numatytieji saugos nustatymai išjungti nuo stebėjimo pradžios</a></li>
+<li><span class="tag">−20</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Numatytieji saugos nustatymai išjungti nuo stebėjimo pradžios</a></li>
 </ul>
 </section>
-<section class="card" id="check-new_admin" aria-labelledby="h-new_admin"><h3 id="h-new_admin">Nauji administratoriai <span class="status-found">· rasta: 1</span></h3><p class="note">Visi, kurie tapo administratoriais nuo tada, kai pradėjote stebėti.</p>
+<section class="card" id="check-new_admin" aria-labelledby="h-new_admin"><h3 id="h-new_admin"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7z M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Nauji administratoriai <span class="status-found">· rasta: 1</span></h3><p class="note">Visi, kurie tapo administratoriais nuo tada, kai pradėjote stebėti.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/new-admin-21b94eddf0?lang=lt">Weekend volunteer (fictional) (volunteer@clinic.example.org) tapo: Global Administrator</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span> <a href="/f/new-admin-21b94eddf0?lang=lt">Weekend volunteer (fictional) (volunteer@clinic.example.org) tapo: Global Administrator (gali keisti viską jūsų paskyroje)</a></li>
 </ul>
 </section>
-<section class="card" id="check-forwarding" aria-labelledby="h-forwarding"><h3 id="h-forwarding">Laiškai persiunčiami už organizacijos ribų <span class="status-found">· rasta: 2</span></h3><p class="note">Pašto taisyklės ir pašto dėžutės nustatymai, siunčiantys laiškų kopijas išorės adresais.</p>
+<section class="card" id="check-forwarding" aria-labelledby="h-forwarding"><h3 id="h-forwarding"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h14v11H3z M3 7l7 5 7-5 M19 8l3 3-3 3"/></svg>Laiškai persiunčiami už organizacijos ribų <span class="status-found">· rasta: 2</span></h3><p class="note">Pašto taisyklės ir pašto dėžutės nustatymai, siunčiantys laiškų kopijas išorės adresais.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/inbox-rule-5ea3d5e390?lang=lt">Pašto taisyklė „Send everything to my backup“ dėžutėje reception@clinic.example.org siunčia laiškus adresu reception.backup@mailbox.example.net</a></li>
-<li><span class="tag">−15</span> <a href="/f/smtp-forwarding-9b3c8ced07?lang=lt">Pašto dėžutė coordinator@clinic.example.org persiunčia visus laiškus adresu coordinator.home@personal.example.com</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span> <a href="/f/inbox-rule-5ea3d5e390?lang=lt">Pašto taisyklė „Send everything to my backup“ dėžutėje reception@clinic.example.org siunčia laiškus adresu reception.backup@mailbox.example.net</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span> <a href="/f/smtp-forwarding-9b3c8ced07?lang=lt">Pašto dėžutė coordinator@clinic.example.org persiunčia visus laiškus adresu coordinator.home@personal.example.com</a></li>
 </ul>
 </section>
-<section class="card" id="check-new_app" aria-labelledby="h-new_app"><h3 id="h-new_app">Naujos programėlės ir DI agentai su prieiga <span class="status-found">· rasta: 1</span></h3><p class="note">Programėlės, gavusios prieigą prie laiškų, failų ar kalendorių nuo tada, kai pradėjote stebėti.</p>
+<section class="card" id="check-new_app" aria-labelledby="h-new_app"><h3 id="h-new_app"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M15 15h4v4h-4z"/></svg>Naujos programėlės ir DI agentai su prieiga <span class="status-found">· rasta: 1</span></h3><p class="note">Programėlės, gavusios prieigą prie laiškų, failų ar kalendorių nuo tada, kai pradėjote stebėti.</p>
 <ul>
-<li><span class="tag">−15</span> <a href="/f/new-app-a120ee0831?lang=lt">InboxPilot AI Assistant (fictional) dabar gali naudoti: Mail.ReadWrite, Mail.Send, User.Read, offline_access</a></li>
+<li><span class="tag">−15</span> <span class="sev sev-high"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z M12 10v4 M12 17.5v.5"/></svg>Didelė rizika</span> <a href="/f/new-app-a120ee0831?lang=lt">InboxPilot AI Assistant (fictional) dabar gali naudoti: skaityti, keisti ir trinti laiškus, siųsti laiškus žmogaus vardu, matyti žmogaus vardą ir profilį, išlaikyti prieigą, kai žmogus uždaro programėlę</a></li>
 </ul>
 </section>
-<section class="card" id="check-public_share" aria-labelledby="h-public_share"><h3 id="h-public_share">Failai, kuriuos gali atidaryti bet kas <span class="status-found">· rasta: 2</span></h3><p class="note">Failai, bendrinami „bet kam, turinčiam nuorodą“, be prisijungimo.</p>
+<section class="card" id="check-public_share" aria-labelledby="h-public_share"><h3 id="h-public_share"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg>Failai, kuriuos gali atidaryti bet kas <span class="status-found">· rasta: 2</span></h3><p class="note">Failai, bendrinami „bet kam, turinčiam nuorodą“, be prisijungimo.</p>
 <ul>
-<li><span class="tag">−10</span> <a href="/f/public-share-5bbd586b91?lang=lt">„Patient intake form (template).docx“ (reception@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
-<li><span class="tag">−10</span> <a href="/f/public-share-b360b3f2be?lang=lt">„Volunteer rota 2027.xlsx“ (coordinator@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+<li><span class="tag">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Vidutinė rizika</span> <a href="/f/public-share-5bbd586b91?lang=lt">„Patient intake form (template).docx“ (reception@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+<li><span class="tag">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Vidutinė rizika</span> <a href="/f/public-share-b360b3f2be?lang=lt">„Volunteer rota 2027.xlsx“ (coordinator@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
 </ul>
 <p class="note">„Microsoft“ neturi vieno visų viešų nuorodų sąrašo. Tikram įrankiui tektų tikrinti failą po failo; kaip tai padaryti nebrangiai, dar neišspręsta.</p>
 </section>
-<section class="card" id="check-app_consent" aria-labelledby="h-app_consent"><h3 id="h-app_consent">Darbuotojai patys jungia programėles <span class="status-found">· rasta: 1</span></h3><p class="note">Ar darbuotojai gali suteikti programėlei prieigą prie savo laiškų ir failų be administratoriaus.</p>
+<section class="card" id="check-app_consent" aria-labelledby="h-app_consent"><h3 id="h-app_consent"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 11h12v9H6z M8 11V8a4 4 0 017-2.6"/></svg>Darbuotojai patys jungia programėles <span class="status-found">· rasta: 1</span></h3><p class="note">Ar darbuotojai gali suteikti programėlei prieigą prie savo laiškų ir failų be administratoriaus.</p>
 <ul>
-<li><span class="tag">−5</span> <a href="/f/user-consent-3fc7a5dacd?lang=lt">Darbuotojai gali įsileisti bet kokią programėlę į savo laiškus ir failus</a></li>
+<li><span class="tag">−5</span> <span class="sev sev-low"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v6 M12 7.5v.5"/></svg>Maža rizika</span> <a href="/f/user-consent-3fc7a5dacd?lang=lt">Darbuotojai gali įsileisti bet kokią programėlę į savo laiškus ir failus</a></li>
 </ul>
 </section>
-<section class="card" id="check-ai_settings" aria-labelledby="h-ai_settings"><h3 id="h-ai_settings">DI funkcijos ir duomenų bendrinimas <span class="status-found">· rasta: 2</span></h3><p class="note">DI funkcijos, kurias tiekėjas paskelbė ar įjungė, ir ar jūsų planas leidžia kiekvieną iš jų išjungti.</p>
+<section class="card" id="check-ai_settings" aria-labelledby="h-ai_settings"><h3 id="h-ai_settings"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>DI funkcijos ir duomenų bendrinimas <span class="status-found">· rasta: 2</span></h3><p class="note">DI funkcijos, kurias tiekėjas paskelbė ar įjungė, ir ar jūsų planas leidžia kiekvieną iš jų išjungti.</p>
 <ul>
-<li><span class="tag">−5</span> <a href="/f/ai-setting-fef91089cd?lang=lt">„Microsoft 365 Copilot Chat“ prieinamas visiems, turintiems darbo paskyrą (MC980252)</a></li>
-<li><span class="tag">informacijai</span> <a href="/f/ai-setting-0f83b62802?lang=lt">„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose (MC1152323)</a></li>
+<li><span class="tag">−5</span> <span class="sev sev-low"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v6 M12 7.5v.5"/></svg>Maža rizika</span> <a href="/f/ai-setting-fef91089cd?lang=lt">„Microsoft 365 Copilot Chat“ prieinamas visiems, turintiems darbo paskyrą</a></li>
+<li><span class="tag">informacijai</span> <span class="sev sev-info"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M8 12h8"/></svg>Informacijai</span> <a href="/f/ai-setting-0f83b62802?lang=lt">„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose</a></li>
 </ul>
-<p class="note">Daugumos DI jungiklių negalima nuskaityti per API. Šis sąrašas sudarytas iš tiekėjų pranešimų, sulygintų su maža rankomis parašyta lentele.</p>
+<p class="note">Daugumos DI jungiklių negalima nuskaityti automatiškai. Šis sąrašas sudarytas iš tiekėjų pranešimų, sulygintų su maža rankomis parašyta lentele.</p>
+</section>
+<section class="card" id="check-audit_logging" aria-labelledby="h-audit_logging"><h3 id="h-audit_logging"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 4h10v17H7z M10 8h4 M10 12h4 M10 16h2"/></svg>Ar įjungtas audito žurnalas? <span class="status-found">· rasta: 1</span></h3><p class="note">„Microsoft 365“: ar „Microsoft“ registruoja, kas ką keičia? Be to vėliau niekas negali išsiaiškinti, kas atliko pakeitimą.</p>
+<ul>
+<li><span class="tag">−10</span> <span class="sev sev-medium"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M12 8v5 M12 16v.5"/></svg>Vidutinė rizika</span> <a href="/f/audit-off-88a1392cad?lang=lt">Audito žurnalas išjungtas: „Microsoft“ neregistruoja, kas ką keičia</a></li>
+</ul>
+<p class="note">Šio nustatymo negalima nuskaityti taip pat kaip kitų. Tikra versija dar turi rasti būdą jį nuskaityti su vienu prisijungimu [neišbandyta].</p>
 </section>
 <h2>Demonstracijos valdymas</h2><div class='card'><p>Paleiskite kitą įrašytą dieną, pradėkite iš naujo arba perjunkite į kitą išgalvotą organizaciją.</p><div class='actions'>
 <form class="inline" method="post" action="/run-next?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Paleisti kitą kasdienį patikrinimą</button></form>
