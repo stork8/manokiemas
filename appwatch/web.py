@@ -390,10 +390,9 @@ def confirm_page(c: Ctx, plan: dict, flash=None) -> str:
         parts.append(f'<div class="flash err" role="alert">{e(t(plan["blocked"]))}</div>')
         parts.append(f'<p><a class="btn" href="{e(c.url(f"/guide/{f.id}/secdef_with_ca"))}">{e(t("wd_btn_guide"))}</a></p>')
     else:
-        parts.append('<div class="actions">'
-                     + c.form(c.url(f"/fix/{f.id}/{fix}"), t("wd_btn_confirm"), "danger",
-                              hidden={"token": plan["token"]}, confirm_box=t("wd_confirm_box"))
-                     + f' <a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></div>')
+        parts.append(c.form(c.url(f"/fix/{f.id}/{fix}"), t("wd_btn_confirm"), "danger",
+                            hidden={"token": plan["token"]}, confirm_box=t("wd_confirm_box"))
+                     + f'<p><a class="btn secondary" href="{e(c.url(f"/f/{f.id}"))}">{e(t("wd_btn_cancel"))}</a></p>')
     return layout(c, t("wd_confirm_title", title=c.tx(meta["title"])), "\n".join(parts))
 
 

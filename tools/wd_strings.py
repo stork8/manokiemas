@@ -137,7 +137,7 @@ S = {
     "wd_ai_region_excluded": ("The vendor says this change does not apply in your region (EEA), so it does not lower your score.",
                               "Tiekėjas teigia, kad šis pakeitimas jūsų regione (EEE) netaikomas, todėl balo nemažina."),
     "wd_sources": ("Sources", "Šaltiniai"),
-    "wd_confirm_title": ("Before you {title}", "Prieš atliekant: {title}"),
+    "wd_confirm_title": ("Before you continue: {title}", "Prieš atliekant: {title}"),
     "wd_staff_title": ("What changes for your staff", "Kas pasikeis jūsų darbuotojams"),
     "wd_can_undo": ("You can undo this afterwards from the change log.", "Vėliau tai galėsite atšaukti pakeitimų žurnale."),
     "wd_cannot_undo": ("This cannot be undone by this tool.", "Šiuo įrankiu to atšaukti negalima."),
