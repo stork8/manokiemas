@@ -2,10 +2,12 @@
   "schemaVersion": 1,
   "licence": "CC-BY-4.0",
   "basis": {
-    "en": "Steps written in our own words from Microsoft Learn pages (checked 2026-12-06). Menu names are left in English because the Entra admin centre may show them in English.",
+    "en": "Steps written in our own words from Microsoft Learn pages (checked 6 Dec 2026). Menu names are left in English because the Entra admin centre may show them in English.",
     "urls": [
-      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
-      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal"
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal",
+      "https://learn.microsoft.com/en-us/entra/identity-platform/howto-remove-app",
+      "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in"
     ]
   },
   "steps": {
@@ -21,34 +23,44 @@
         "Suraskite „{app}“ ir atidarykite."
       ]
     },
-    "admin_consent": {
+    "disable_signin": {
       "en": [
-        "Select Permissions, then the Admin consent tab.",
-        "Next to each risky permission, select the … menu and choose Revoke permission."
+        "Reversible first step: select Properties, set “Enabled for users to sign-in?” to No, and select Save. Microsoft then stops issuing new tokens to this app in your organisation. You can turn sign-in back on later."
       ],
       "lt": [
-        "Pasirinkite Permissions, tada skirtuką Admin consent.",
-        "Prie kiekvieno rizikingo leidimo pasirinkite meniu … ir spauskite Revoke permission."
+        "Grįžtamas pirmas žingsnis: pasirinkite Properties, nustatykite „Enabled for users to sign-in?“ į No ir spauskite Save. Tada „Microsoft“ nebeišduoda šiai programėlei naujų prieigos raktų jūsų organizacijoje. Prisijungimą vėliau galite vėl įjungti."
       ]
     },
-    "user_consent": {
+    "delete_app": {
       "en": [
-        "Select Permissions, then the User consent tab, to see who approved the app.",
-        "The admin centre can't remove a person's own approval directly. The quickest step you can take there: select Properties, set “Enabled for users to sign-in?” to No, and select Save. Microsoft then stops issuing new tokens to this app in your organisation.",
-        "To remove the approvals completely, an IT helper can delete them with Microsoft Graph or PowerShell, following Microsoft's guide linked below."
+        "Main fix, on the same Properties page: select Delete, then Yes to confirm. This removes the enterprise app from your organisation. Official guidance is that, to take away an app’s access after it was granted consent, an admin must remove its service principal (the enterprise app). The deleted app stays in a recycle bin for 30 days, so you can restore it if you change your mind."
       ],
       "lt": [
-        "Pasirinkite Permissions, tada skirtuką User consent, kad pamatytumėte, kas patvirtino programėlę.",
-        "Administravimo centre žmogaus suteikto patvirtinimo tiesiogiai pašalinti negalima. Greičiausias žingsnis, kurį ten galite atlikti: pasirinkite Properties, nustatykite „Enabled for users to sign-in?“ į No ir spauskite Save. Tada „Microsoft“ nebeišduoda šiai programėlei naujų prieigos raktų jūsų organizacijoje.",
-        "Norint patvirtinimus pašalinti visiškai, IT pagalbininkas gali juos ištrinti per „Microsoft Graph“ arba „PowerShell“ pagal toliau nurodytą „Microsoft“ vadovą."
+        "Pagrindinis taisymas, tame pačiame Properties puslapyje: pasirinkite Delete, tada Yes, kad patvirtintumėte. Taip įmonės programėlė pašalinama iš jūsų organizacijos. Oficialus nurodymas: norint atimti programėlei suteiktą prieigą, administratorius turi pašalinti jos tarnybos objektą (įmonės programėlę). Ištrinta programėlė 30 dienų lieka šiukšliadėžėje, tad persigalvoję galite ją atkurti."
+      ]
+    },
+    "microsoft_owned": {
+      "en": [
+        "This is a Microsoft first-party app. Microsoft does not let you delete first-party apps from the admin centre. Review whether someone you trust is using it. The reversible sign-in setting above may still be worth trying; we have not tested that setting on a first-party app."
+      ],
+      "lt": [
+        "Tai pirmoji „Microsoft“ programėlė. „Microsoft“ neleidžia tokių programėlių ištrinti administravimo centre. Pasitikrinkite, ar ja naudojasi jums patikimas žmogus. Grįžtamą prisijungimo nustatymą aukščiau vis tiek verta pabandyti; šio nustatymo pirmosios šalies programėlėje nesame išbandę."
       ]
     },
     "after": {
       "en": [
-        "Removing access does not stop people approving the app again. See the consent settings section of this report."
+        "Staff can approve the app again unless you also fix who is allowed to connect apps. See {consent_link}."
       ],
       "lt": [
-        "Pašalinus prieigą, žmonės vis tiek gali programėlę patvirtinti iš naujo. Žr. šios ataskaitos skyrių apie patvirtinimo nustatymus."
+        "Darbuotojai gali programėlę patvirtinti iš naujo, jei nepataisysite, kas gali jungti programėles. Žr. {consent_link}."
+      ]
+    },
+    "advanced": {
+      "en": [
+        "An IT helper can instead remove individual grants with Microsoft Graph or PowerShell. That is not needed if you delete the enterprise app."
+      ],
+      "lt": [
+        "IT pagalbininkas gali atskirus leidimus šalinti per „Microsoft Graph“ ar „PowerShell“. Jei įmonės programėlę ištrinate, to daryti nereikia."
       ]
     }
   }

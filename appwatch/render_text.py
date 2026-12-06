@@ -32,7 +32,7 @@ def render_text(rep: "R.Report", lang: str) -> str:
     if not a.findings:
         lines.append(t("no_risky_changes") if d.changes else t("no_changes_at_all"))
     for f in a.findings:
-        lines.append(f"[{f.rank}] {f.app.name} ({R.risk_label(t, f.highest_level)}) - {R.publisher_text(t, f.app)}")
+        lines.append(f"[{f.rank}] {f.app.name} ({R.risk_label(t, f.highest_level)}) - {R.publisher_text(t, f.app, rep.catalogue)}")
         seen = []
         for c in f.changes:
             txt = R.change_text(t, c)
@@ -43,8 +43,11 @@ def render_text(rep: "R.Report", lang: str) -> str:
             lines.append(f"    - {v.access.permission} [{R.risk_label(t, v.level)}] {R.explain(rep.catalogue, t, v.access)}")
             lines.append(f"      {t('label_who')}: {R.coverage(t, v.access)}")
         lines.append(f"    {t('label_revoke')}:")
-        for i, s in enumerate(R.revoke_steps(rep.catalogue, t, f.revoke_routes, f.app.name), 1):
-            lines.append(f"      {i}. {s}")
+        main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
+        for i, step in enumerate(main, 1):
+            lines.append(f"      {i}. {R.fill_consent_link(step, t, html=False)}")
+        if advanced and not rep.catalogue.is_microsoft_owned(f.app):
+            lines.append(f"      {t('label_advanced')}: " + " ".join(advanced))
         for u in R.revoke_links(rep.catalogue):
             lines.append(f"      {t('label_guide')}: {u}")
     if a.other_changes:

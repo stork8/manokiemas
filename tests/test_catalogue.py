@@ -14,7 +14,8 @@ REQUIRED = ["Mail.Read", "Mail.ReadWrite", "Mail.Send", "Files.Read.All", "Files
 def raw():
     return {k: json.loads((CATALOGUE_DIR / f).read_text(encoding="utf-8")) for k, f in (
         ("permissions", "permissions.json"), ("apps", "apps.json"),
-        ("consent", "consent-settings.json"), ("revoke", "revoke-steps.json"))}
+        ("consent", "consent-settings.json"), ("revoke", "revoke-steps.json"),
+        ("microsoft_tenants", "microsoft-tenants.json"))}
 
 
 def test_catalogue_is_valid(catalogue):
@@ -70,6 +71,7 @@ def test_every_entry_has_en_and_lt(catalogue):
     (lambda r: r["consent"]["checks"][0].update(rule="something"), "unknown rule"),
     (lambda r: r["consent"]["derivedFrom"].update(name="Someone"), "ScubaGear"),
     (lambda r: r["revoke"]["steps"]["open"].update(lt=[]), "revoke.steps.open.lt"),
+    (lambda r: r["microsoft_tenants"]["tenants"].pop(0), "missing documented tenant"),
 ])
 def test_schema_validation_catches_problems(mutate, needle):
     r = raw()
@@ -88,3 +90,12 @@ def test_strict_load_raises(tmp_path):
     with pytest.raises(CatalogueError):
         load_catalogue(tmp_path)
     assert load_catalogue(tmp_path, strict=False).permissions
+
+
+def test_microsoft_tenant_list(catalogue):
+    ids = catalogue.microsoft_tenant_ids
+    assert "f8cdef31-a31e-4b4a-93e4-5f571e91255a" in ids
+    assert "72f988bf-86f1-41af-91ab-2d7cd011db47" in ids
+    for ten in catalogue.microsoft_tenants:
+        assert ten["sources"]
+        assert all(src["url"].startswith("https://learn.microsoft.com/") for src in ten["sources"])

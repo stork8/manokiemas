@@ -11,7 +11,8 @@ RISKY_LEVELS = ("high", "critical")
 
 BONUS_APPLICATION = 15   # acts with nobody signed in
 BONUS_TENANT_WIDE = 10   # covers everyone (AllPrincipals or application permission)
-BONUS_UNVERIFIED = 10    # publisher not verified, and not a known Microsoft app
+BONUS_UNVERIFIED = 10    # publisher not verified, and not Microsoft-owned
+SCORE_MICROSOFT_OWNED = -20  # still listed and explained, but not treated as alarming
 BONUS_NEW_APP = 10       # app appeared since the previous snapshot
 BONUS_PERSISTENT = 5     # also holds offline_access next to a high-risk delegated permission
 
@@ -82,15 +83,17 @@ def _revoke_routes(accesses):
     return tuple(routes)
 
 
-def score_finding(f: Finding, is_new_app: bool) -> int:
+def score_finding(f: Finding, is_new_app: bool, catalogue: Catalogue | None = None) -> int:
     accesses = [p.access for p in f.permissions]
     score = max(RISK_WEIGHT[p.level] for p in f.permissions)
     if any(a.kind == "application" for a in accesses):
         score += BONUS_APPLICATION
     if any(a.kind == "application" or a.all_users for a in accesses):
         score += BONUS_TENANT_WIDE
-    microsoft_known = bool(f.known_app and f.known_app.get("publisher") == "Microsoft")
-    if not f.app.verified_publisher and not microsoft_known:
+    microsoft_owned = catalogue.is_microsoft_owned(f.app) if catalogue else False
+    if microsoft_owned:
+        score += SCORE_MICROSOFT_OWNED
+    elif not f.app.verified_publisher:
         score += BONUS_UNVERIFIED
     if is_new_app:
         score += BONUS_NEW_APP
@@ -129,7 +132,7 @@ def assess(diff: DiffResult, catalogue: Catalogue) -> Assessment:
         f = Finding(app=app, changes=risky, permissions=perms, context_permissions=context,
                     known_app=catalogue.apps.get(app_id),
                     revoke_routes=_revoke_routes([p.access for p in perms]))
-        f.score = score_finding(f, any(c.type == NEW_APP for c in risky))
+        f.score = score_finding(f, any(c.type == NEW_APP for c in risky), catalogue)
         findings.append(f)
 
     findings.sort(key=lambda f: (-f.score, f.app.name.lower()))

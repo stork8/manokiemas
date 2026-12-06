@@ -31,6 +31,7 @@ class AppInfo:
     publisher: str
     verified_publisher: str | None
     account_enabled: bool
+    app_owner_organization_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -122,7 +123,8 @@ def load_snapshot(path) -> Snapshot:
         apps[s["appId"]] = AppInfo(
             app_id=s["appId"], sp_id=s["id"], name=s["displayName"],
             publisher=s.get("publisherName") or "", verified_publisher=vp,
-            account_enabled=bool(s.get("accountEnabled", True)))
+            account_enabled=bool(s.get("accountEnabled", True)),
+            app_owner_organization_id=s.get("appOwnerOrganizationId"))
 
     # Delegated permissions: merge grants per (client app, resource, scope value).
     merged = {}

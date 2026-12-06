@@ -60,7 +60,9 @@ def change_text(t: Translator, change: D.Change) -> str:
     return t(f"change_{change.type}")
 
 
-def publisher_text(t: Translator, app) -> str:
+def publisher_text(t: Translator, app, catalogue: Catalogue) -> str:
+    if catalogue.is_microsoft_owned(app):
+        return t("publisher_microsoft")
     if app.verified_publisher:
         return t("publisher_verified", name=app.verified_publisher)
     return t("publisher_unverified")
@@ -87,13 +89,33 @@ def risk_label(t: Translator, level) -> str:
     return t(f"risk_{level or 'unknown'}")
 
 
-def revoke_steps(catalogue: Catalogue, t: Translator, routes, app_name: str) -> list:
+def fill_consent_link(text: str, t: Translator, html: bool = False) -> str:
+    label = t("section_consent_question")
+    if html:
+        replacement = f'<a href="#consent">{_escape(label)}</a>'
+        return text.replace("{consent_link}", replacement)
+    return text.replace("{consent_link}", f"“{label}”")
+
+
+def _escape(s: str) -> str:
+    from html import escape
+    return escape(s, quote=True)
+
+
+def revoke_guide(catalogue: Catalogue, t: Translator, app, html: bool = False):
+    """Return (main_steps, advanced_steps) in the report language."""
     steps = catalogue.revoke["steps"]
-    out = [s.replace("{app}", app_name) for s in steps["open"][t.lang]]
-    for route in routes:
-        out.extend(steps[route][t.lang])
-    out.extend(steps["after"][t.lang])
-    return out
+    name = app.name
+    microsoft_owned = catalogue.is_microsoft_owned(app)
+    out = [s.replace("{app}", name) for s in steps["open"][t.lang]]
+    out.extend(steps["disable_signin"][t.lang])
+    if microsoft_owned:
+        out.extend(steps["microsoft_owned"][t.lang])
+    else:
+        out.extend(steps["delete_app"][t.lang])
+    out.extend(steps["after"][t.lang])  # may contain {consent_link}
+    advanced = list(steps["advanced"][t.lang])
+    return out, advanced
 
 
 def revoke_links(catalogue: Catalogue) -> list:

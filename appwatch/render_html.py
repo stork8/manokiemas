@@ -84,7 +84,7 @@ def _finding(rep, t, f):
             changes.append(txt)
     out = [f'<article class="card {_level_class(level)}" aria-labelledby="f{f.rank}">',
            f'<h3 id="f{f.rank}"><span class="rank">{e(f.rank)}</span>{e(f.app.name)} {_badge(t, level)}</h3>',
-           f'<p class="note">{e(R.publisher_text(t, f.app))} · appId <code>{e(f.app.app_id)}</code></p>',
+           f'<p class="note">{e(R.publisher_text(t, f.app, rep.catalogue))} · appId <code>{e(f.app.app_id)}</code></p>',
            f'<p><b>{e(t("label_what_changed"))}:</b></p><ul>'
            + "".join(f"<li>{e(x)}</li>" for x in changes) + "</ul>"]
     if f.known_app:
@@ -94,9 +94,15 @@ def _finding(rep, t, f):
     if f.context_permissions:
         out.append('<p class="note">' + e(t("label_other_permissions")) + ": " + ", ".join(
             f'<code>{e(v.access.permission)}</code>' for v in f.context_permissions) + "</p>")
+    main, advanced = R.revoke_guide(rep.catalogue, t, f.app)
     out.append(f'<h4>{e(t("label_revoke"))}</h4><ol class="steps">')
-    out.extend(f"<li>{e(s)}</li>" for s in R.revoke_steps(rep.catalogue, t, f.revoke_routes, f.app.name))
-    out.append("</ol><p class=\"note\">" + " · ".join(
+    for step in main:
+        out.append(f"<li>{R.fill_consent_link(e(step), t, html=True)}</li>")
+    out.append("</ol>")
+    if advanced and not rep.catalogue.is_microsoft_owned(f.app):
+        out.append('<p class="note"><b>' + e(t("label_advanced")) + ":</b> "
+                   + e(" ".join(advanced)) + "</p>")
+    out.append('<p class="note">' + " · ".join(
         f'<a href="{e(u)}" rel="noopener noreferrer">{e(t("label_guide"))} {i}</a>'
         for i, u in enumerate(R.revoke_links(rep.catalogue), 1)) + "</p>")
     out.append("</article>")
@@ -198,7 +204,7 @@ def render_html(rep: "R.Report", lang: str, alt_lang_href: str | None = None) ->
             f'<code>{e(v.access.permission)}</code> {_badge(t, v.level)} <span class="note">{e(R.coverage(t, v.access))}</span>'
             + (f'<span class="new">{e(t("label_new_marker"))}</span>' if v.is_new and not row.is_new else "")
             for v in row.permissions)
-        parts.append(f"<tr><td>{e(row.app.name)}{new}</td><td>{e(R.publisher_text(t, row.app))}</td>"
+        parts.append(f"<tr><td>{e(row.app.name)}{new}</td><td>{e(R.publisher_text(t, row.app, rep.catalogue))}</td>"
                      f"<td>{perms}</td><td>{_badge(t, row.highest_level)}</td></tr>")
     parts.append("</tbody></table>")
 

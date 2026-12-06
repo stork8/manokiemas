@@ -45,6 +45,25 @@ All times Europe/Vilnius.
   that the kit only reads policy and settings and changes nothing. Sample reports regenerated.
   Tests: 101 passed.
 
+
+- **21:20–21:25** Two credibility fixes from Critic after reading the English report.
+  1) Microsoft first-party apps are now detected by `appOwnerOrganizationId` against a sourced
+     list in `catalogue/microsoft-tenants.json`: `f8cdef31-…` (Microsoft Services) and
+     `72f988bf-…` (Microsoft). Both IDs are documented on Microsoft Learn (checked 6 Dec 2026).
+     Matching apps show “Made by Microsoft” / “Sukurta „Microsoft“”, not an unverified warning.
+     Grants are still listed and explained; the priority score subtracts 20 so they are not
+     treated as alarming. Detection is never by display name. Fixtures: Microsoft Graph uses the
+     Services tenant; Graph Command Line Tools uses the Microsoft tenant listed for that app.
+     The list is not claimed complete; IDs were not confirmed on a live tenant.
+  2) Removal steps rewritten. Main path is now: reversible disable of “Enabled for users to
+     sign-in?”, then Delete on the same Properties page (with a 30-day recycle bin and a link to
+     Microsoft Learn). Staff can re-approve unless consent settings are fixed (link to that
+     section). PowerShell/Graph is only an optional advanced note. First-party Microsoft apps
+     cannot be deleted from the admin centre (documented); the report says so instead of offering
+     Delete. Official docs say removing the service principal takes away the app's access after
+     consent; they do not use the exact sentence “this deletes all of its grants”.
+  Sample reports regenerated. Tests: 113 passed.
+
 ### Not done / open
 
 - No live sign-in or Graph calls (by design for this phase). The three-scope design
@@ -54,3 +73,6 @@ All times Europe/Vilnius.
 - Lithuanian text not reviewed by a native speaker.
 - HTML not yet checked by a person in a browser or with a screen reader.
 - No scheduler or notification delivery.
+- Microsoft first-party tenant list may be incomplete; IDs not confirmed on a live tenant.
+- Delete / disable-sign-in steps not clicked through on a live tenant. Effect on existing tokens
+  after deletion not verified here. Disable-sign-in on first-party Microsoft apps not tested.

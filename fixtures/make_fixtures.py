@@ -6,6 +6,9 @@ The only real identifiers are public, well-known Microsoft values copied from
 Microsoft Learn (checked 6 Dec 2026):
   * Microsoft Graph appId 00000003-0000-0000-c000-000000000000
   * Microsoft Graph Command Line Tools appId 14d82eec-204b-4c2f-b7e8-296a70dab67e
+  * Microsoft first-party tenant IDs (see catalogue/microsoft-tenants.json):
+      f8cdef31-a31e-4b4a-93e4-5f571e91255a (Microsoft Services)
+      72f988bf-86f1-41af-91ab-2d7cd011db47 (Microsoft)
   * permission IDs (app role / scope IDs) from
     https://learn.microsoft.com/en-us/graph/permissions-reference
 The JSON is shaped like Microsoft Graph v1.0 list responses. Nothing here was
@@ -19,7 +22,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GRAPH_APP_ID = "00000003-0000-0000-c000-000000000000"
-MS_TENANT = "f8cdef31-a31e-4b4a-93e4-5f571e91255a"  # Microsoft services tenant (public)
+MS_SERVICES_TENANT = "f8cdef31-a31e-4b4a-93e4-5f571e91255a"  # Microsoft Services (Learn)
+MS_CORP_TENANT = "72f988bf-86f1-41af-91ab-2d7cd011db47"      # Microsoft (Learn; Graph CLI / Graph Explorer)
 TENANT_ID = "2caedae7-ae0d-488f-9e25-fe859c340bf4"  # made up
 TENANT_NAME = "Example Community Clinic (synthetic)"
 DOMAIN = "clinic.example.org"
@@ -99,7 +103,7 @@ def graph_sp():
                "type": "User", "value": n,
                "adminConsentDescription": "(text omitted in fixture)"}
               for n, i in SCOPES.items()]
-    return sp(SP_GRAPH, GRAPH_APP_ID, "Microsoft Graph", MS_TENANT,
+    return sp(SP_GRAPH, GRAPH_APP_ID, "Microsoft Graph", MS_SERVICES_TENANT,
               "Microsoft Services", appRoles=roles, oauth2PermissionScopes=scopes,
               signInAudience="AzureADMultipleOrgs")
 
@@ -171,7 +175,7 @@ def baseline():
     sps = [
         graph_sp(),
         sp(SP_GRAPH_CLI, "14d82eec-204b-4c2f-b7e8-296a70dab67e",
-           "Microsoft Graph Command Line Tools", MS_TENANT, "Microsoft Corporation",
+           "Microsoft Graph Command Line Tools", MS_CORP_TENANT, "Microsoft Corporation",
            signInAudience="AzureADandPersonalMicrosoftAccount"),
         sp(SP_ROTA, "c75c9288-a5fa-4445-8083-4ff2bc88e136", "RotaPlanner (fictional)",
            "713270b9-a442-4e09-87cf-887f6f30adac", "RotaPlanner Ltd (fictional)",

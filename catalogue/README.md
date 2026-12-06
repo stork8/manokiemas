@@ -10,7 +10,8 @@ This folder is plain data, kept separate from the code, so other tools can reuse
 | `permissions.json` | Microsoft Graph permissions: what each one lets an app do, in plain English and Lithuanian, a risk level for delegated and application use, why it matters, and a link to Microsoft's reference. Includes the three read-only scopes this kit itself would request: Directory.Read.All, Application.Read.All and Policy.Read.All. |
 | `apps.json` | Well-known apps, matched by **appId only** (display names can be faked). |
 | `consent-settings.json` | Tenant "who can let apps in" checks. Policy choices **derived from CISA ScubaGear** (CC0, public domain): MS.AAD.5.1v1, 5.2v1, 5.3v1. Wording is ours. |
-| `revoke-steps.json` | Click-by-click steps for the Microsoft Entra admin centre. |
+| `revoke-steps.json` | Click-by-click steps for the Microsoft Entra admin centre (disable sign-in, then delete; PowerShell only as an advanced note). |
+| `microsoft-tenants.json` | Documented Microsoft first-party tenant IDs, used to detect Microsoft-owned apps by `appOwnerOrganizationId`. |
 
 ## Sources and copying rules
 
@@ -22,7 +23,9 @@ This folder is plain data, kept separate from the code, so other tools can reuse
   phrasing ("Allows the app ...").
 - Revoke steps are our own words based on Microsoft Learn:
   [Review permissions granted to enterprise applications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions)
-  and [Disable user sign-in for an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal).
+  [Disable user sign-in for an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal),
+[Delete an enterprise application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal)
+and [Remove a registered app](https://learn.microsoft.com/en-us/entra/identity-platform/howto-remove-app).
 - ScubaGear rules check tenant settings; they do not explain individual permissions. They seed only
   `consent-settings.json`.
 

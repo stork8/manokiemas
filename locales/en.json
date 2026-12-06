@@ -80,5 +80,7 @@
   "label_status": "Status",
   "label_other_permissions": "Other permissions this app already holds",
   "readonly_line": "This kit only reads policy and settings. It changes nothing.",
-  "section_consent_question": "Can staff connect apps on their own?"
+  "section_consent_question": "Can staff connect apps on their own?",
+  "publisher_microsoft": "Made by Microsoft",
+  "label_advanced": "Optional, advanced"
 }

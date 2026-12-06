@@ -81,5 +81,7 @@
   "label_status": "Būsena",
   "label_other_permissions": "Kiti šios programėlės jau turimi leidimai",
   "readonly_line": "Ši priemonė tik skaito politiką ir nustatymus. Ji nieko nekeičia.",
-  "section_consent_question": "Ar darbuotojai gali patys prijungti programėles?"
+  "section_consent_question": "Ar darbuotojai gali patys prijungti programėles?",
+  "publisher_microsoft": "Sukurta „Microsoft“",
+  "label_advanced": "Pasirinktinai, pažengusiems"
 }

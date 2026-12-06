@@ -97,21 +97,70 @@ catalogue/                           the open catalogue (CC BY 4.0), data only
 
 Priority score (first draft): catalogue risk weight (critical 40, high 30, medium 15, low 5,
 not-in-catalogue 15), plus 15 if the app acts with nobody signed in, 10 if it covers everyone, 10 if the
-publisher is unverified and the app isn't a known Microsoft app, 10 if the app is new, 5 if it also holds
-`offline_access` next to a high-risk delegated permission.
+publisher is unverified and the app is not Microsoft-owned, 10 if the app is new, 5 if it also holds
+`offline_access` next to a high-risk delegated permission. Microsoft-owned apps are still listed and
+explained, but 20 points are subtracted so they are not treated as alarming.
 
 ## The catalogue: the shared, reusable part
 
 [`catalogue/`](catalogue/) is plain JSON under **CC BY 4.0**, so any tool can reuse or translate it.
 Seeded with: Mail.Read, Mail.ReadWrite, Mail.Send, Files.Read.All, Files.ReadWrite.All, Sites.Read.All,
 offline_access, User.Read, Contacts.Read, Calendars.ReadWrite (plus Directory.Read.All,
-Application.Read.All and Policy.Read.All); three well-known Microsoft apps; three consent-settings checks; revoke steps.
+Application.Read.All and Policy.Read.All); three well-known Microsoft apps; the two documented Microsoft
+first-party tenant IDs; three consent-settings checks; revoke steps.
 
 - Explanations are **our own words**, based on the
   [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
   Microsoft's text is not copied (its licence for this use is unconfirmed); entries link to it.
 - The consent-settings checks are **derived from [CISA ScubaGear](https://github.com/cisagov/ScubaGear)**
   (CC0 / public domain), policies MS.AAD.5.1v1, 5.2v1, 5.3v1. Wording is ours.
+
+
+## Microsoft first-party apps
+
+First-party Microsoft apps (for example Microsoft Graph Command Line Tools) often have no
+verified-publisher badge, so a naive check would call them "Publisher not verified". This kit instead
+looks at `servicePrincipal.appOwnerOrganizationId` and compares it with a short list in
+[`catalogue/microsoft-tenants.json`](catalogue/microsoft-tenants.json), never with the display name
+(anyone can name an app "Microsoft …").
+
+The two IDs in that list are documented on Microsoft Learn (checked 6 Dec 2026):
+
+- `f8cdef31-a31e-4b4a-93e4-5f571e91255a` — Microsoft Services. Microsoft Learn describes this as the
+  Microsoft services / first-party-app tenant and shows filtering first-party service principals on it
+  ([service principal creation logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/understand-service-principal-creation-with-new-audit-log-properties),
+  [Office 365 Conditional Access reference](https://learn.microsoft.com/en-us/entra/identity/conditional-access/reference-office-365-application-contents),
+  [verify first-party apps](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in),
+  [app governance FAQ](https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-faq)).
+- `72f988bf-86f1-41af-91ab-2d7cd011db47` — Microsoft. The same verify-first-party-apps page lists
+  Microsoft Graph Command Line Tools and Graph Explorer as Microsoft tenant-owned applications under
+  this ID (the table is "some, but not all"). Azure CLI docs also call it the Microsoft tenant
+  ([Azure CLI Graph migration](https://learn.microsoft.com/en-us/cli/azure/microsoft-graph-migration)).
+
+Matching apps are labelled **Made by Microsoft** / **Sukurta „Microsoft“**. Their grants are still
+listed and explained. This list is not claimed to be complete, and the IDs have not been confirmed
+against a live tenant in this prototype (see limits below).
+
+## Removing access
+
+The steps in the report, in this order, are:
+
+1. A reversible first step: in the Entra admin centre, open the app, go to Properties, set
+   “Enabled for users to sign-in?” to No, and Save
+   ([Microsoft Learn](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal)).
+2. The main fix, on the same Properties page: Delete, then Yes. Official guidance is that, to take
+   away an app’s access after consent, an admin must remove its service principal (the enterprise app)
+   ([delete an enterprise application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal);
+   [remove an application](https://learn.microsoft.com/en-us/entra/identity-platform/howto-remove-app)).
+   The deleted app stays in a recycle bin for 30 days.
+3. A warning that staff can approve the app again unless the consent settings are also fixed, with a
+   link to that section of the report.
+
+PowerShell or Microsoft Graph appears only as an optional “advanced” note. Microsoft first-party apps
+cannot be deleted from the admin centre
+([verify first-party apps](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in);
+[unable to delete an application](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/app-integration/unable-delete-app));
+the report says so instead of offering Delete.
 
 ## Sign-in (not built)
 
@@ -151,7 +200,14 @@ admin-consent click. The kit only reads policy and settings; it changes nothing.
 - **Lithuanian texts need native review.** All `lt` strings in `locales/lt.json` and `catalogue/*.json`
   were written by the builder and have **not** been checked by a native speaker.
 - **Revoke steps** follow Microsoft Learn as of 6 Dec 2026; the portal changes often, and the steps have
-  not been clicked through on a live tenant. The admin centre can't remove a single user's own consent;
-  the report says so and offers disabling sign-in or Graph/PowerShell instead.
+  not been clicked through on a live tenant. Official docs say that removing the enterprise app
+  (the service principal) is how you take away an app's access after consent; they do not use the
+  exact sentence "this deletes all of its grants". Token lifetime after deletion has not been verified
+  here. Microsoft first-party apps cannot be deleted from the admin centre (documented); whether the
+  reversible sign-in setting works on those apps has not been tested here.
+- **Microsoft first-party tenant IDs.** The two IDs above are documented on Microsoft Learn, but the
+  list may not be complete (Microsoft's own table is "some, but not all"). We have not read
+  `appOwnerOrganizationId` from a live tenant, so the fixture values follow the documentation rather
+  than a captured response. An app from another Microsoft-owned tenant would be labelled unverified.
 - The HTML report was checked by automated tests (structure, escaping, content), not yet by a person in
   a browser or with a screen reader.
