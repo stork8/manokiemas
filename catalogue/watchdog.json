@@ -39,7 +39,7 @@
   },
   "kinds": {
     "secdef_turned_off": {"en": "Security defaults make everyone set up a second sign-in step (for example an app on their phone) and block old sign-in methods that skip it. Someone switched them off since the last check. Without them, a stolen or guessed password is enough to get into a mailbox.", "lt": "Numatytieji saugos nustatymai reikalauja, kad visi nusistatytų antrąjį prisijungimo žingsnį (pvz., programėlę telefone), ir blokuoja senus prisijungimo būdus, kurie jį apeina. Kažkas juos išjungė po paskutinio patikrinimo. Be jų užtenka pavogto ar atspėto slaptažodžio, kad būtų patekta į pašto dėžutę."},
-    "secdef_off": {"en": "Security defaults are off and no Conditional Access policy was found. Without a second sign-in step, a stolen or guessed password is enough to get into a mailbox.", "lt": "Numatytieji saugos nustatymai išjungti, o sąlyginės prieigos politikos nerasta. Be antrojo prisijungimo žingsnio užtenka pavogto ar atspėto slaptažodžio, kad būtų patekta į pašto dėžutę."},
+    "secdef_off": {"en": "Security defaults are off and no sign-in rules (Conditional Access policies) were found. Without a second sign-in step, a stolen or guessed password is enough to get into a mailbox.", "lt": "Numatytieji saugos nustatymai išjungti, o prisijungimo taisyklių (sąlyginės prieigos politikų) nerasta. Be antrojo prisijungimo žingsnio užtenka pavogto ar atspėto slaptažodžio, kad būtų patekta į pašto dėžutę."},
     "twosv_turned_off": {"en": "2-Step Verification used to be required for this person and no longer is. A stolen password is now enough to get into their account.", "lt": "Šiam žmogui anksčiau buvo privalomas dviejų veiksmų patvirtinimas, o dabar nebe. Dabar užtenka pavogto slaptažodžio, kad būtų patekta į jo paskyrą."},
     "twosv_off": {"en": "2-Step Verification is not required for this person. A stolen password is enough to get into their account.", "lt": "Šiam žmogui dviejų veiksmų patvirtinimas neprivalomas. Užtenka pavogto slaptažodžio, kad būtų patekta į jo paskyrą."},
     "new_admin": {"en": "Admins can change every setting, add apps, reset passwords and give themselves access to mail. An admin you did not expect is one of the clearest signs that an account was taken over. If you know who this is and why, mark it as expected.", "lt": "Administratoriai gali keisti visus nustatymus, pridėti programėles, keisti slaptažodžius ir suteikti sau prieigą prie laiškų. Netikėtas administratorius yra vienas aiškiausių ženklų, kad paskyra buvo perimta. Jei žinote, kas tai ir kodėl, pažymėkite kaip laukiamą."},
@@ -185,8 +185,8 @@
       "sources": ["https://support.google.com/a/answer/9176657"]
     },
     "secdef_with_ca": {
-      "title": {"en": "Check MFA in Conditional Access", "lt": "Patikrinti MFA sąlyginės prieigos politikose"},
-      "why": {"en": "Your organisation uses Conditional Access, so security defaults cannot be switched on. This tool does not read Conditional Access policies yet.", "lt": "Jūsų organizacija naudoja sąlyginę prieigą, todėl numatytųjų saugos nustatymų įjungti negalima. Šis įrankis kol kas neskaito sąlyginės prieigos politikų."},
+      "title": {"en": "Check for a second sign-in step in your sign-in rules (Conditional Access)", "lt": "Patikrinti antrąjį prisijungimo žingsnį prisijungimo taisyklėse (sąlyginėje prieigoje)"},
+      "why": {"en": "Your organisation uses its own sign-in rules (Conditional Access), so security defaults cannot be switched on. This tool does not read those rules yet.", "lt": "Jūsų organizacija naudoja savo prisijungimo taisykles (sąlyginę prieigą), todėl numatytųjų saugos nustatymų įjungti negalima. Šis įrankis kol kas tų taisyklių neskaito."},
       "steps": {
         "en": ["Open the Entra admin centre > Protection > Conditional Access.", "Check that a policy requires MFA for all users, and that it is On (not 'Report-only')."],
         "lt": ["Atidarykite Entra administravimo centrą > Protection > Conditional Access.", "Patikrinkite, ar yra įjungta (ne „Report-only“) politika, reikalaujanti MFA visiems naudotojams."]
@@ -218,5 +218,48 @@
     "https://www.googleapis.com/auth/drive": {"en": "Read, change, share and delete Drive files. This tool would use it only to remove the one public link you picked.", "lt": "Skaityti, keisti, bendrinti ir trinti „Drive“ failus. Šis įrankis tai naudotų tik jūsų pasirinktai viešai nuorodai pašalinti."},
     "https://www.googleapis.com/auth/admin.directory.user.security": {"en": "Change people's security settings, including which apps are connected to their account.", "lt": "Keisti žmonių saugos nustatymus, įskaitant tai, kurios programėlės prijungtos prie jų paskyros."},
     "https://www.googleapis.com/auth/admin.directory.user": {"en": "Change user accounts, including admin rights. This tool would use it only to take super admin rights from one person.", "lt": "Keisti naudotojų paskyras, įskaitant administratoriaus teises. Šis įrankis tai naudotų tik vieno žmogaus pagrindinio administratoriaus teisėms atimti."}
+  },
+  "roleGlosses": {
+    "Global Administrator": {"en": "can change everything in your account", "lt": "gali keisti viską jūsų paskyroje"},
+    "Privileged Role Administrator": {"en": "can give or take away admin roles", "lt": "gali suteikti ar atimti administratoriaus vaidmenis"},
+    "Privileged Authentication Administrator": {"en": "can reset sign-in details, including for admins", "lt": "gali iš naujo nustatyti prisijungimo duomenis, taip pat administratoriams"},
+    "Security Administrator": {"en": "can change security settings and read security reports", "lt": "gali keisti saugos nustatymus ir skaityti saugos ataskaitas"},
+    "Conditional Access Administrator": {"en": "can change the sign-in rules (Conditional Access)", "lt": "gali keisti prisijungimo taisykles (sąlyginę prieigą)"},
+    "Exchange Administrator": {"en": "can manage everyone's email settings", "lt": "gali valdyti visų pašto nustatymus"},
+    "SharePoint Administrator": {"en": "can manage SharePoint and OneDrive sharing", "lt": "gali valdyti „SharePoint“ ir „OneDrive“ bendrinimą"},
+    "User Administrator": {"en": "can create people and reset most passwords", "lt": "gali kurti žmones ir keisti daugumos slaptažodžius"},
+    "Application Administrator": {"en": "can manage the apps connected to your account", "lt": "gali valdyti prie paskyros prijungtas programėles"},
+    "Cloud Application Administrator": {"en": "can manage the apps connected to your account", "lt": "gali valdyti prie paskyros prijungtas programėles"},
+    "AI Administrator": {"en": "can manage Microsoft's AI features", "lt": "gali valdyti „Microsoft“ dirbtinio intelekto funkcijas"},
+    "Super Admin": {"en": "can change everything in your Google account", "lt": "gali keisti viską jūsų „Google“ paskyroje"}
+  },
+  "plainPermissions": {
+    "Mail.Read": {"en": "read all email", "lt": "skaityti visus laiškus"},
+    "Mail.ReadWrite": {"en": "read, change and delete email", "lt": "skaityti, keisti ir trinti laiškus"},
+    "Mail.Send": {"en": "send email as the person", "lt": "siųsti laiškus žmogaus vardu"},
+    "Files.Read.All": {"en": "read all files in OneDrive and SharePoint", "lt": "skaityti visus failus „OneDrive“ ir „SharePoint“"},
+    "Files.ReadWrite.All": {"en": "read, change and delete all files in OneDrive and SharePoint", "lt": "skaityti, keisti ir trinti visus failus „OneDrive“ ir „SharePoint“"},
+    "Sites.Read.All": {"en": "read all SharePoint sites", "lt": "skaityti visas „SharePoint“ svetaines"},
+    "offline_access": {"en": "keep access after the person closes the app", "lt": "išlaikyti prieigą, kai žmogus uždaro programėlę"},
+    "User.Read": {"en": "see the person's name and profile", "lt": "matyti žmogaus vardą ir profilį"},
+    "Contacts.Read": {"en": "read contacts", "lt": "skaityti kontaktus"},
+    "Calendars.ReadWrite": {"en": "read and change calendars", "lt": "skaityti ir keisti kalendorius"},
+    "Directory.Read.All": {"en": "read the list of people and groups in your organisation", "lt": "skaityti jūsų organizacijos žmonių ir grupių sąrašą"},
+    "Application.Read.All": {"en": "see which apps are connected to your organisation", "lt": "matyti, kurios programėlės prijungtos prie jūsų organizacijos"},
+    "Policy.Read.All": {"en": "read your organisation's security policies", "lt": "skaityti jūsų organizacijos saugos politikas"},
+    "openid": {"en": "confirm who the person is", "lt": "patvirtinti, kas žmogus yra"},
+    "https://www.googleapis.com/auth/userinfo.email": {"en": "see the email address", "lt": "matyti el. pašto adresą"},
+    "https://www.googleapis.com/auth/userinfo.profile": {"en": "see the name and profile picture", "lt": "matyti vardą ir profilio nuotrauką"},
+    "https://www.googleapis.com/auth/gmail.readonly": {"en": "read all email", "lt": "skaityti visus laiškus"},
+    "https://www.googleapis.com/auth/gmail.modify": {"en": "read, change and delete email", "lt": "skaityti, keisti ir trinti laiškus"},
+    "https://www.googleapis.com/auth/gmail.send": {"en": "send email as the person", "lt": "siųsti laiškus žmogaus vardu"},
+    "https://mail.google.com/": {"en": "full access to the mailbox, including permanent deletion", "lt": "visiška prieiga prie pašto dėžutės, įskaitant negrįžtamą trynimą"},
+    "https://www.googleapis.com/auth/gmail.settings.sharing": {"en": "set up mail forwarding and delegation", "lt": "nustatyti laiškų persiuntimą ir įgaliojimus"},
+    "https://www.googleapis.com/auth/drive": {"en": "read, change, share and delete all Drive files", "lt": "skaityti, keisti, bendrinti ir trinti visus „Drive“ failus"},
+    "https://www.googleapis.com/auth/drive.readonly": {"en": "read all Drive files", "lt": "skaityti visus „Drive“ failus"},
+    "https://www.googleapis.com/auth/drive.file": {"en": "use only the Drive files the app created or was opened with", "lt": "naudoti tik tuos „Drive“ failus, kuriuos programėlė sukūrė arba kuriuos atidarė su ja"},
+    "https://www.googleapis.com/auth/calendar": {"en": "read and change calendars", "lt": "skaityti ir keisti kalendorius"},
+    "https://www.googleapis.com/auth/calendar.readonly": {"en": "read calendars", "lt": "skaityti kalendorius"},
+    "https://www.googleapis.com/auth/contacts.readonly": {"en": "read contacts", "lt": "skaityti kontaktus"}
   }
 }

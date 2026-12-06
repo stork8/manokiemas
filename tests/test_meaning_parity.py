@@ -76,6 +76,7 @@ NEG_LT = {
 }
 # "ne…" words that are not a negation of the sentence (free, unwanted, unexpected, ...).
 NOT_NEG_LT = {
+    "neapdorotas",   # "raw" (unprocessed), not a negation
     "nes", "neseniai", "net", "new", "nemokamame", "nemokamoje", "nemokamą", "nemokamas",
     "nepageidaujamų", "netikėtas", "nebrangiai", "neatsirado", "nebelėti", "negrįžtamą",
     "nenustatyta", "nepatvirtintų", "nepakitę", "nepavojingi", "nebent", "nemokamai", "nemokama",

@@ -73,8 +73,29 @@ class Ctx:
 
 # ---- text helpers ---------------------------------------------------------------------
 
+def not_applicable(f) -> bool:
+    """A vendor notice the vendor itself says does not apply here (e.g. EEA-only exclusion)."""
+    return f.kind == "ai_setting" and not f.data.get("applies", True)
+
+
+def plain_permissions_text(c: Ctx, d) -> str:
+    """The permissions an app can use, in plain words; unknown names are shown as they are."""
+    raw = d.get("scopes") or [x for x in (d.get("permissions") or "").split(", ") if x]
+    known = c.wd.get("plainPermissions", {})
+    return ", ".join(c.tx(known[x]) if x in known else x for x in raw)
+
+
+def plain_role(c: Ctx, role) -> str:
+    gloss = c.wd.get("roleGlosses", {}).get(role)
+    return f"{role} ({c.tx(gloss)})" if gloss else str(role)
+
+
 def finding_line(c: Ctx, f) -> str:
     data = f.data
+    if f.kind in ("new_app", "microsoft_app"):
+        data = {**data, "permissions": plain_permissions_text(c, data)}
+    elif f.kind == "new_admin":
+        data = {**data, "role": plain_role(c, data.get("role"))}
     if f.kind == "ai_setting" and c.ai:
         # the vendor's announcement title is English; show our EN/LT catalogue title
         entry = next((x for x in c.ai.get("entries", []) if x["id"] == data.get("ai_id")), None)
@@ -142,6 +163,22 @@ def action_control(c: Ctx, f, action, primary=True) -> str:
     if lvl == 1:
         return f'<a class="btn {cls}" href="{e(c.url(f"/consent/{f.id}/{action}"))}">{e(action_label(c, f, action))}</a>'
     return f'<a class="btn {cls}" href="{e(c.url(f"/confirm/{f.id}/{action}"))}">{e(action_label(c, f, action))}</a>'
+
+
+def readable_change(c: Ctx, en) -> str:
+    """One or two plain sentences under a change-log row (the raw record stays under 'for IT helpers')."""
+    t, a = c.t, en.get("action")
+    lines = []
+    if a == "fix" and en.get("fix") in c.wd["fixes"]:
+        lines.append(f'{t("wd_log_what")} {c.tx(c.wd["fixes"][en["fix"]]["does"])}')
+        step = en.get("consentStep")
+        if step in ("simulated", "not_shown"):
+            lines.append(t("wd_log_consent_simulated" if step == "simulated" else "wd_log_consent_not_shown"))
+    elif a == "undo":
+        lines.append(t("wd_log_undo_text"))
+    elif a == "acknowledge":
+        lines.append(t("wd_log_ack_text"))
+    return "".join(f'<br><span class="note">{e(x)}</span>' for x in lines)
 
 
 def describe_entry(c: Ctx, entry) -> str:
@@ -265,7 +302,7 @@ def home(c: Ctx, flash=None) -> str:
         if s.more_reasons:
             parts.append(f'<p>{e(t.plural("wd_more_reasons", len(s.more_reasons)))}</p>')
     if last and last.get("new") and not last.get("first"):
-        new = [f for f in ev.open_findings if f.id in set(last["new"])]
+        new = [f for f in ev.open_findings if f.id in set(last["new"]) and not not_applicable(f)]
         if new:
             parts.append(f"<h2>{e(t('wd_new_since_last'))}</h2><ul>")
             parts += [f'<li><a href="{e(c.url(f"/f/{f.id}"))}">{e(finding_line(c, f))}</a></li>' for f in new]
@@ -339,7 +376,8 @@ def _facts(c: Ctx, f) -> str:
     if f.kind in ("new_app", "microsoft_app"):
         rows += [(t("wd_fact_app"), d.get("app")), (t("wd_fact_publisher"), d.get("publisher")),
                  (t("wd_fact_verified"), t("wd_yes") if d.get("verified") else t("wd_no")),
-                 (t("wd_fact_permissions"), d.get("permissions")),
+                 (t("wd_fact_permissions"), plain_permissions_text(c, d)),
+                 (t("wd_fact_permissions_raw"), d.get("permissions")),
                  (t("wd_fact_who"), t("wd_fact_everyone") if d.get("everyone") else t.plural("wd_fact_people", d.get("users", 0)))]
     elif f.kind in ("public_share", "public_share_google"):
         rows += [(t("wd_fact_file"), d.get("file")), (t("wd_fact_owner"), d.get("owner")),
@@ -349,10 +387,14 @@ def _facts(c: Ctx, f) -> str:
         if "keeps_copy" in d:
             rows.append((t("wd_fact_keeps_copy"), t("wd_yes") if d.get("keeps_copy") else t("wd_no")))
     elif f.kind == "new_admin":
-        rows += [(t("wd_fact_person"), f'{d.get("user")} ({d.get("upn")})'), (t("wd_fact_role"), d.get("role"))]
+        rows += [(t("wd_fact_person"), f'{d.get("user")} ({d.get("upn")})'), (t("wd_fact_role"), plain_role(c, d.get("role")))]
+    elif f.kind == "ai_setting":
+        rows += [(t("wd_fact_mc"), d.get("ai_id"))]
     if not rows:
         return ""
-    return "<table>" + "".join(f"<tr><th scope=row>{e(k)}</th><td>{e(str(v))}</td></tr>" for k, v in rows) + "</table>"
+    gloss = f'<p class="note">{e(t("wd_mc_gloss"))}</p>' if f.kind == "ai_setting" else ""
+    return ("<table>" + "".join(f"<tr><th scope=row>{e(k)}</th><td>{e(str(v))}</td></tr>" for k, v in rows)
+            + "</table>" + gloss)
 
 
 def _ai_block(c: Ctx, f) -> str:
@@ -541,11 +583,12 @@ def log_page(c: Ctx, flash=None) -> str:
                 status = ""
             lvl = f' <span class="tag">{e(t("wd_level_tag", n=en["level"]))}</span>' if en.get("level") else ""
             details = (f'<details><summary>{e(t("wd_log_details"))}</summary><pre>'
-                       f'{e(json.dumps({k: en.get(k) for k in ("id", "before", "after", "request", "simulated") if k in en}, indent=2, ensure_ascii=False))}'
+                       f'{e(json.dumps({k: en.get(k) for k in ("id", "before", "after", "request", "consentStep", "simulated") if k in en}, indent=2, ensure_ascii=False))}'
                        f'</pre></details>')
+            says = readable_change(c, en)
             extra = f'<br><strong>{e(t("wd_flash_new_url", url=en["new_url"]))}</strong>' if en.get("url_changed") else ""
             parts.append(f"<tr><td>{e(local_time(en['time'], c.lang))}<br><span class='note'>{e(en['id'])}</span></td>"
-                         f"<td>{e(describe_entry(c, en))}{lvl}{extra}{details}</td><td>{status}</td></tr>")
+                         f"<td>{e(describe_entry(c, en))}{lvl}{says}{extra}{details}</td><td>{status}</td></tr>")
         parts.append("</tbody></table>")
     return layout(c, t("wd_log_title"), "\n".join(parts), "/log")
 
