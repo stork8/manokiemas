@@ -1,5 +1,7 @@
 # Sign-in design note (NOT implemented in this prototype)
 
+> **Update 7 Dec 2026 (watchdog):** this note was written for the earlier read-only app-inventory check. The watchdog adds read scopes for mail rules, files and service announcements, and asks for write scopes only at click time. The current plan, the token model and the open problems are in [setup-walkthrough.en.md](setup-walkthrough.en.md) ("Which permissions") and [what-is-simulated.en.md](what-is-simulated.en.md). The sign-in method below (browser sign-in with PKCE, never device code) is unchanged.
+
 The prototype reads saved snapshots only. It has no sign-in code and makes no network calls. This note
 records the agreed design for when live reading is built, after Pijus agrees to point it at a real
 (test) tenant.

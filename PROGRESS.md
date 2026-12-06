@@ -104,3 +104,27 @@ All times Europe/Vilnius.
 - Admin-tools allowlist is short and may be incomplete. Graph PowerShell sharing the Command
   Line Tools application ID is not stated on the official Graph PowerShell authentication page.
   Assignment-required and grant-revocation steps not clicked through on a live tenant.
+
+## 2026-12-07: watchdog rebuild (decision.md v2)
+
+Scout's new `decision.md` (score + watchdog, three fix levels, Microsoft and Google) replaced the app-inventory decision. Pijus asked for the full product, not an MVP, still on local fixtures only. decision.md was not edited.
+
+- **00:07** Synthetic watchdog fixtures for Microsoft 365 (`18b0d70`).
+- **00:20** Engine: day-by-day timelines with "computer off" days, baseline from the first check, seven checks for Microsoft and five plus AI for Google, example-weight score with top-5 reasons, fix levels 1–3, acknowledge, undo with drift check, local change log with before-state written first (`f32d03d`).
+- **00:25** Local web page on 127.0.0.1 (stdlib `http.server`, no JavaScript, strict CSP, CSRF token, Host check) and CLI commands (`661b4f8`).
+- **00:27–00:32** Tests for checks, score, fixes, daily run, web page, CLI, and EN/LT completeness of every string and catalogue entry (`8ae8fad`, `15913d2`, `ef8a181`, `874a869`).
+- **00:30** Setup walkthrough and "what is real" pages in English and Lithuanian, including the stored-read-token model (`cf0cb77`).
+- **00:32–00:36** Checked the pages in headless Chrome (screenshots, not a person): fixed the confirm-page layout and the English confirm title; AI items now show the EN/LT catalogue title; static exports inline their CSS and open from disk; sample pages for the three scenarios (`f97d47d`, `3ab0fc5`, `8940e93`).
+- **00:37** New README; the earlier app-inventory README moved to `docs/app-inventory-check.md`; version 0.2.0 (`bde6be7`).
+- Tests: 326 passed (includes the 120 earlier app-inventory tests).
+
+Sources checked on Microsoft Learn and Google support (7 Dec 2026): permission scopes for each Graph request in the log (messageRule update, security-defaults PATCH, servicePrincipal update, authorizationPolicy, permission delete, directoryRole member `/$ref`), admin role template IDs, security defaults vs Conditional Access, Set-Mailbox forwarding parameters, Message Center MC980252 and MC1152323, Gemini per-edition controls and Gemini in Chrome.
+
+### Not done / open (watchdog)
+
+- No sign-in, Graph or Google API calls, stored token or real scheduler. Everything runs on hand-written fixtures.
+- Delegated access to other staff members' mail rules and files is unproven (may need application permissions; Google needs domain-wide delegation for Gmail settings and other users' Drive files). Needs a test tenant.
+- Not verified: deleted-app restore bringing back grants; link URL after undoing a share removal (treated as a new URL); MC980252 "can Business Basic unpin Copilot Chat" (Learn page is inconsistent, marked unclear); Gemini off switch on Business Starter (marked unclear).
+- Not checked: Conditional Access detail, audit logs ("who did it"), Google non-super-admin roles, Gmail filters, Google third-party app access setting.
+- Lithuanian text not reviewed by a native speaker; no screen-reader or real-user test.
+- Product name is still "appwatch" (placeholder).
