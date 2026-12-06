@@ -1,0 +1,44 @@
+{
+  "kind": "admin#directory#users",
+  "users": [
+    {
+      "kind": "admin#directory#user",
+      "id": "100000000000000000001",
+      "primaryEmail": "chair@choir.example.org",
+      "name": {
+        "fullName": "Choir chair (fictional)"
+      },
+      "isAdmin": true,
+      "isDelegatedAdmin": false,
+      "isEnrolledIn2Sv": true,
+      "isEnforcedIn2Sv": true,
+      "suspended": false
+    },
+    {
+      "kind": "admin#directory#user",
+      "id": "100000000000000000002",
+      "primaryEmail": "treasurer@choir.example.org",
+      "name": {
+        "fullName": "Treasurer (fictional)"
+      },
+      "isAdmin": false,
+      "isDelegatedAdmin": false,
+      "isEnrolledIn2Sv": true,
+      "isEnforcedIn2Sv": true,
+      "suspended": false
+    },
+    {
+      "kind": "admin#directory#user",
+      "id": "100000000000000000003",
+      "primaryEmail": "music@choir.example.org",
+      "name": {
+        "fullName": "Librarian (fictional)"
+      },
+      "isAdmin": false,
+      "isDelegatedAdmin": false,
+      "isEnrolledIn2Sv": true,
+      "isEnforcedIn2Sv": true,
+      "suspended": false
+    }
+  ]
+}

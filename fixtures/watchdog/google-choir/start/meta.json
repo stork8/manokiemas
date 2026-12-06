@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC test data for a fictional organisation. Not from a real account.",
+  "provider": "google",
+  "tenantId": "C0SYNTHETIC",
+  "tenantDisplayName": "Example Community Choir (synthetic)",
+  "primaryDomain": "choir.example.org",
+  "acceptedDomains": [
+    "choir.example.org"
+  ],
+  "edition": "Google Workspace Business Starter",
+  "region": "EEA",
+  "capturedAt": "set by the daily run",
+  "source": "recorded-fixture",
+  "toolVersion": "0.2.0"
+}

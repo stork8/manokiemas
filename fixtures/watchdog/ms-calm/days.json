@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "timezone": "Europe/Vilnius",
+  "checkTime": "09:00",
+  "demoStartsAfter": "2026-12-07",
+  "days": [
+    {
+      "date": "2026-12-05",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "First check.",
+        "lt": "Pirmas patikrinimas."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "Nothing changed.",
+        "lt": "Niekas nepasikeitė."
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "append",
+          "file": "sharedItems.json",
+          "path": [
+            "value",
+            {
+              "itemId": "01SYNTHETICITEM0002"
+            },
+            "permissions"
+          ],
+          "value": {
+            "id": "cTowIy5mfG1lbWJlcnNoaXC",
+            "roles": [
+              "read"
+            ],
+            "hasPassword": false,
+            "expirationDateTime": null,
+            "link": {
+              "scope": "anonymous",
+              "type": "view",
+              "webUrl": "https://clinic-my.sharepoint.example/:x:/g/SYNTHETIC-cTowIy5mfG1lbWJlcnNoaXC"
+            }
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "The rota got a view-only 'anyone with the link' share.",
+        "lt": "Grafikas bendrinamas „bet kam, turinčiam nuorodą“ (tik peržiūra)."
+      }
+    }
+  ]
+}

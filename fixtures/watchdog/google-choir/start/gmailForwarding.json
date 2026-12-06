@@ -1,0 +1,23 @@
+{
+  "note": "Wrapper: Gmail users.settings.getAutoForwarding per user.",
+  "value": [
+    {
+      "user": "chair@choir.example.org",
+      "autoForwarding": {
+        "enabled": false
+      }
+    },
+    {
+      "user": "treasurer@choir.example.org",
+      "autoForwarding": {
+        "enabled": false
+      }
+    },
+    {
+      "user": "music@choir.example.org",
+      "autoForwarding": {
+        "enabled": false
+      }
+    }
+  ]
+}

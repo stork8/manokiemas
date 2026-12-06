@@ -1,0 +1,151 @@
+{
+  "synthetic": true,
+  "timezone": "Europe/Vilnius",
+  "checkTime": "09:00",
+  "demoStartsAfter": "2026-12-04",
+  "days": [
+    {
+      "date": "2026-11-30",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "First check: today's settings are saved as the starting point.",
+        "lt": "Pirmas patikrinimas: šiandienos nustatymai išsaugomi kaip atskaitos taškas."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "append",
+          "file": "tokens.json",
+          "path": [
+            "value",
+            {
+              "userKey": "treasurer@choir.example.org"
+            },
+            "items"
+          ],
+          "value": {
+            "kind": "admin#directory#token",
+            "clientId": "222222222222-synthetic.apps.googleusercontent.example",
+            "displayText": "NoteGenie AI (fictional)",
+            "scopes": [
+              "openid",
+              "https://www.googleapis.com/auth/userinfo.email",
+              "https://www.googleapis.com/auth/gmail.readonly",
+              "https://www.googleapis.com/auth/drive"
+            ],
+            "anonymous": false,
+            "nativeApp": false
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "The treasurer connected an AI note-taking app that can read all mail and all Drive files.",
+        "lt": "Iždininkas prijungė DI užrašų programėlę, kuri gali skaityti visus laiškus ir visus „Drive“ failus."
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "set",
+          "file": "gmailForwarding.json",
+          "path": [
+            "value",
+            {
+              "user": "treasurer@choir.example.org"
+            },
+            "autoForwarding"
+          ],
+          "value": {
+            "enabled": true,
+            "emailAddress": "treasurer.home@personal.example.com",
+            "disposition": "leaveInInbox"
+          }
+        },
+        {
+          "op": "set",
+          "file": "users.json",
+          "path": [
+            "users",
+            {
+              "primaryEmail": "music@choir.example.org"
+            },
+            "isAdmin"
+          ],
+          "value": true
+        }
+      ],
+      "whatHappened": {
+        "en": "The treasurer's mail is now auto-forwarded to a personal address; the librarian was made a super admin.",
+        "lt": "Iždininko laiškai automatiškai persiunčiami į asmeninį adresą; bibliotekininkas tapo pagrindiniu administratoriumi."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "set",
+          "file": "users.json",
+          "path": [
+            "users",
+            {
+              "primaryEmail": "music@choir.example.org"
+            },
+            "isEnforcedIn2Sv"
+          ],
+          "value": false
+        },
+        {
+          "op": "append",
+          "file": "driveFiles.json",
+          "path": [
+            "value",
+            {
+              "id": "1SYNTHETICfileMembers"
+            },
+            "permissions"
+          ],
+          "value": {
+            "kind": "drive#permission",
+            "id": "anyoneWithLink",
+            "type": "anyone",
+            "role": "reader",
+            "allowFileDiscovery": false
+          }
+        },
+        {
+          "op": "append",
+          "file": "announcements.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "id": "gwu-2025-10-gemini-in-chrome",
+            "title": "Use the Gemini in Chrome AI browsing assistant, now generally available",
+            "published": "2025-10-02",
+            "url": "https://workspaceupdates.googleblog.com/2025/10/use-gemini-in-chrome-ai-browsing-assistant.html"
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "2-Step Verification is no longer enforced for the librarian; the members list is shared with anyone who has the link; Google turned on Gemini in Chrome.",
+        "lt": "Bibliotekininkui nebeprivaloma dviejų veiksmų patvirtinimas; narių sąrašas bendrinamas su visais, turinčiais nuorodą; „Google“ įjungė „Gemini“ naršyklėje „Chrome“."
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "Nothing changed.",
+        "lt": "Niekas nepasikeitė."
+      }
+    }
+  ]
+}

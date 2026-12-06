@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "checked": "2026-12-07",
+  "note": "A small, hand-written table of vendor AI changes, keyed to the vendor's own announcement ID (Microsoft Message Center) or post URL (Google Workspace Updates). canTurnOff is per edition: yes (with the click path), no, unclear (we could not confirm), or n/a (does not apply to this edition). This is not a recall registry and it will go stale; it needs a maintainer.",
+  "entries": [
+    {
+      "id": "MC980252",
+      "provider": "microsoft",
+      "title": {"en": "Microsoft 365 Copilot Chat is available to everyone with a work account", "lt": "„Microsoft 365 Copilot Chat“ prieinamas visiems, turintiems darbo paskyrą"},
+      "what": {"en": "Since 15 January 2025, staff can use Copilot Chat, Microsoft's AI chat, from Teams, Outlook and the web at no extra cost. Agents that use your organisation's shared data are off by default; simpler agents are on.", "lt": "Nuo 2025 m. sausio 15 d. darbuotojai gali nemokamai naudotis „Copilot Chat“, „Microsoft“ DI pokalbių įrankiu, per „Teams“, „Outlook“ ir žiniatinklį. Agentai, naudojantys bendrus organizacijos duomenis, pagal nutylėjimą išjungti; paprastesni agentai įjungti."},
+      "editions": {
+        "Microsoft 365 Business Basic": {"canTurnOff": "unclear", "how": {"en": "Microsoft 365 admin centre > Copilot > Settings > Pin Microsoft Copilot Chat (needs the AI Administrator role). Microsoft Learn says Copilot Chat can no longer be unpinned from the navigation for all tenants since January 2026, but the same page still describes a 'Do not pin' option. We could not confirm whether a Business Basic organisation can remove access completely.", "lt": "„Microsoft 365“ administravimo centras > Copilot > Settings > Pin Microsoft Copilot Chat (reikia DI administratoriaus vaidmens). „Microsoft Learn“ teigia, kad nuo 2026 m. sausio „Copilot Chat“ nebegalima atsegti iš naršymo juostos jokioje organizacijoje, bet tame pačiame puslapyje vis dar aprašoma parinktis „Do not pin“. Nepavyko patvirtinti, ar „Business Basic“ organizacija gali visiškai išjungti prieigą."}},
+        "Microsoft 365 Business Standard": {"canTurnOff": "unclear", "how": {"en": "Same as Business Basic: Microsoft 365 admin centre > Copilot > Settings > Pin Microsoft Copilot Chat. Full removal not confirmed.", "lt": "Taip pat kaip „Business Basic“: „Microsoft 365“ administravimo centras > Copilot > Settings > Pin Microsoft Copilot Chat. Visiškas išjungimas nepatvirtintas."}}
+      },
+      "link": "https://admin.microsoft.com/",
+      "sources": ["https://mc.merill.net/message/MC980252", "https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar"]
+    },
+    {
+      "id": "MC1152323",
+      "provider": "microsoft",
+      "title": {"en": "The Microsoft 365 Copilot app installs itself on Windows computers", "lt": "„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose"},
+      "what": {"en": "Microsoft automatically installs the Copilot app on Windows devices that have the Microsoft 365 desktop apps, unless an admin opts out. Microsoft says this does not apply to customers in the European Economic Area (EEA).", "lt": "„Microsoft“ automatiškai įdiegia „Copilot“ programėlę „Windows“ įrenginiuose, kuriuose yra „Microsoft 365“ kompiuterio programos, nebent administratorius atsisako. „Microsoft“ teigia, kad tai netaikoma klientams Europos ekonominėje erdvėje (EEE)."},
+      "excludesRegions": ["EEA"],
+      "editions": {
+        "Microsoft 365 Business Basic": {"canTurnOff": "n/a", "how": {"en": "Business Basic does not include the desktop apps, so this should not apply [not checked on a live tenant].", "lt": "„Business Basic“ neapima kompiuterio programų, todėl tai neturėtų būti taikoma [nepatikrinta tikroje aplinkoje]."}},
+        "Microsoft 365 Business Standard": {"canTurnOff": "yes", "how": {"en": "Admins can opt out (the message says so). We did not check the exact setting path; follow the link in Message Center item MC1152323.", "lt": "Administratoriai gali atsisakyti (taip rašoma pranešime). Tikslaus nustatymo kelio nepatikrinome; žr. nuorodą „Message Center“ pranešime MC1152323."}}
+      },
+      "link": "https://admin.microsoft.com/",
+      "sources": ["https://mc.merill.net/message/MC1152323"]
+    },
+    {
+      "id": "gwu-2025-01-gemini-in-business",
+      "provider": "google",
+      "title": {"en": "Gemini AI is switched on inside Gmail, Docs, Drive and other apps", "lt": "„Gemini“ DI įjungtas „Gmail“, „Docs“, „Drive“ ir kitose programose"},
+      "what": {"en": "Google included Gemini in Workspace Business plans in January 2025. Gemini features in Gmail, Calendar, Drive, Docs, Meet and Chat are on by default.", "lt": "2025 m. sausį „Google“ įtraukė „Gemini“ į „Workspace Business“ planus. „Gemini“ funkcijos „Gmail“, „Calendar“, „Drive“, „Docs“, „Meet“ ir „Chat“ pagal nutylėjimą įjungtos."},
+      "editions": {
+        "Google Workspace Business Starter": {"canTurnOff": "unclear", "how": {"en": "The per-app on/off switch (Admin console > Generative AI > Gemini for Workspace > Feature access) is only in Enterprise Standard/Plus and some Education editions, not Business Starter. Google says people need 'smart features and personalization' on to use Gemini in Workspace apps, so turning smart features off may block it, but that also switches off other features. Not tested.", "lt": "Įjungimo ir išjungimo kiekvienai programai jungiklis (Admin console > Generative AI > Gemini for Workspace > Feature access) yra tik „Enterprise Standard/Plus“ ir kai kuriuose „Education“ leidimuose, ne „Business Starter“. „Google“ rašo, kad „Gemini“ programose veikia tik įjungus „išmaniąsias funkcijas ir personalizavimą“, todėl jas išjungus „Gemini“ gali būti užblokuotas, bet kartu išsijungs ir kitos funkcijos. Neišbandyta."}}
+      },
+      "otherEditions": {"canTurnOff": "unclear"},
+      "link": "https://admin.google.com/",
+      "sources": ["https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/manage-access-to-gemini-features-in-workspace-services", "https://slate.com/technology/2025/01/google-gemini-ai-workspace-default-opt-in.html"]
+    },
+    {
+      "id": "gwu-2025-10-gemini-in-chrome",
+      "provider": "google",
+      "title": {"en": "Gemini in Chrome (AI browsing assistant) is on by default", "lt": "„Gemini“ naršyklėje „Chrome“ (DI naršymo asistentas) įjungtas pagal nutylėjimą"},
+      "what": {"en": "From 2 October 2025 Gemini in Chrome is on by default for Workspace, including Business Starter and Nonprofits, unless you had already turned off the Gemini app service or the Chrome Gemini setting.", "lt": "Nuo 2025 m. spalio 2 d. „Gemini“ naršyklėje „Chrome“ „Workspace“ naudotojams, įskaitant „Business Starter“ ir „Nonprofits“, įjungtas pagal nutylėjimą, nebent jau buvote išjungę „Gemini“ programėlės paslaugą arba „Chrome Gemini“ nustatymą."},
+      "editions": {
+        "Google Workspace Business Starter": {"canTurnOff": "yes", "how": {"en": "Google says it can be turned on or off for the whole organisation, an organisational unit or a group: Admin console > Generative AI > Gemini app (turn the Gemini app off), or the Chrome Gemini setting.", "lt": "„Google“ rašo, kad jį galima įjungti arba išjungti visai organizacijai, organizaciniam padaliniui ar grupei: Admin console > Generative AI > Gemini app (išjungti „Gemini“ programėlę) arba „Chrome Gemini“ nustatymas."}}
+      },
+      "otherEditions": {"canTurnOff": "yes"},
+      "link": "https://admin.google.com/",
+      "sources": ["https://workspaceupdates.googleblog.com/2025/10/use-gemini-in-chrome-ai-browsing-assistant.html"]
+    }
+  ]
+}

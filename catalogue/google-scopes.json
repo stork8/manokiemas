@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "basis": "Scope names from Google's OAuth 2.0 scopes list (https://developers.google.com/identity/protocols/oauth2/scopes, checked 7 Dec 2026). Risk levels and wording are our own judgement, not Google's.",
+  "scopes": {
+    "openid": {"risk": "low", "en": "Confirms who you are when you sign in.", "lt": "Patvirtina, kas jūs esate, kai prisijungiate."},
+    "https://www.googleapis.com/auth/userinfo.email": {"risk": "low", "en": "Sees your email address.", "lt": "Mato jūsų el. pašto adresą."},
+    "https://www.googleapis.com/auth/userinfo.profile": {"risk": "low", "en": "Sees your name and profile picture.", "lt": "Mato jūsų vardą ir profilio nuotrauką."},
+    "https://www.googleapis.com/auth/gmail.readonly": {"risk": "high", "en": "Reads all of this person's email.", "lt": "Skaito visus šio žmogaus laiškus."},
+    "https://www.googleapis.com/auth/gmail.modify": {"risk": "critical", "en": "Reads, changes and deletes this person's email.", "lt": "Skaito, keičia ir trina šio žmogaus laiškus."},
+    "https://www.googleapis.com/auth/gmail.send": {"risk": "high", "en": "Sends email as this person.", "lt": "Siunčia laiškus šio žmogaus vardu."},
+    "https://mail.google.com/": {"risk": "critical", "en": "Full access to this person's mailbox, including permanent deletion.", "lt": "Visiška prieiga prie šio žmogaus pašto dėžutės, įskaitant negrįžtamą trynimą."},
+    "https://www.googleapis.com/auth/gmail.settings.sharing": {"risk": "critical", "en": "Can set up mail forwarding and delegation for this person.", "lt": "Gali nustatyti šio žmogaus laiškų persiuntimą ir įgaliojimus."},
+    "https://www.googleapis.com/auth/drive": {"risk": "critical", "en": "Reads, changes, shares and deletes all of this person's Drive files.", "lt": "Skaito, keičia, bendrina ir trina visus šio žmogaus „Drive“ failus."},
+    "https://www.googleapis.com/auth/drive.readonly": {"risk": "high", "en": "Reads all of this person's Drive files.", "lt": "Skaito visus šio žmogaus „Drive“ failus."},
+    "https://www.googleapis.com/auth/drive.file": {"risk": "low", "en": "Only the Drive files this app created or that the person opened with it.", "lt": "Tik tie „Drive“ failai, kuriuos sukūrė ši programėlė arba kuriuos žmogus su ja atidarė."},
+    "https://www.googleapis.com/auth/calendar": {"risk": "medium", "en": "Reads and changes this person's calendars.", "lt": "Skaito ir keičia šio žmogaus kalendorius."},
+    "https://www.googleapis.com/auth/calendar.readonly": {"risk": "low", "en": "Reads this person's calendars.", "lt": "Skaito šio žmogaus kalendorius."},
+    "https://www.googleapis.com/auth/contacts.readonly": {"risk": "medium", "en": "Reads this person's contacts.", "lt": "Skaito šio žmogaus kontaktus."}
+  }
+}

@@ -1,15 +1,14 @@
 """Generate SYNTHETIC watchdog fixtures for the fictional "Example Community Clinic".
 
-Two scenarios, each with a `previous/` and a `latest/` tenant state:
+Each scenario is a TIMELINE: a starting tenant state (`start/`) plus `days.json`,
+a list of days. On each day some changes happen in the (fictional) tenant, and the
+org's computer either runs the daily check or is switched off. The watchdog replays
+the days in order (see appwatch/daily.py).
 
-  clinic-today  Many things went wrong since the last check (used for the demo):
-                a new unverified AI app with mail access, an inbox rule forwarding
-                mail outside the org, mailbox SMTP forwarding, a new Global
-                Administrator, security defaults switched off, staff allowed to
-                consent to apps, two "anyone with the link" shares, and two
-                Message Center posts about AI features.
-  clinic-calm   A tidy tenant: security defaults on, user consent blocked, no
-                forwarding, one public share.
+  ms-clinic    "Example Community Clinic" on Microsoft 365 Business Basic.
+  ms-calm      The same clinic, tidy, where almost nothing happens.
+  google-choir "Example Community Choir" on Google Workspace Business Starter
+               (see make_google_fixtures.py).
 
 Everything is made up (users, apps, object IDs, rule IDs, links), except public,
 well-known Microsoft values copied from Microsoft Learn: the Graph appId, Graph
@@ -143,34 +142,67 @@ MC_COPILOT_APP = ("MC1152323", "Microsoft 365 Copilot Apps installation on devic
                   "2025-09-12T00:00:00Z", ["Microsoft 365 apps", "Microsoft 365 Copilot Chat"], True)
 
 
-def new_ai_app(apps):
-    sps, grants, assigns = copy.deepcopy(apps)
-    sps.append(mf.sp(mf.SP_INBOX, "ea73a628-4a88-4290-9bb0-e09e1f31dd9f",
-                     "InboxPilot AI Assistant (fictional)",
-                     "09a1ddd7-3533-40fd-9dc4-031efa15e100", "InboxPilot (fictional)"))
-    grants.append(mf.grant("Wm2cQ8rT6yHa4Jb0_SYNTHETIC_inbox_recep", mf.SP_INBOX,
+def new_ai_app_event():
+    return [
+        {"op": "append", "file": "servicePrincipals.json", "path": ["value"],
+         "value": mf.sp(mf.SP_INBOX, "ea73a628-4a88-4290-9bb0-e09e1f31dd9f",
+                        "InboxPilot AI Assistant (fictional)",
+                        "09a1ddd7-3533-40fd-9dc4-031efa15e100", "InboxPilot (fictional)")},
+        {"op": "append", "file": "oauth2PermissionGrants.json", "path": ["value"],
+         "value": mf.grant("Wm2cQ8rT6yHa4Jb0_SYNTHETIC_inbox_recep", mf.SP_INBOX,
                            "User.Read offline_access Mail.ReadWrite Mail.Send",
-                           "Principal", mf.U_RECEPTION))
-    return sps, grants, assigns
+                           "Principal", mf.U_RECEPTION)},
+    ]
 
 
-def write_state(scenario, which, captured_at, apps, extra, note):
-    d = OUT / scenario / which
+SP_MEETNOTES = "6c1d2e3f-4a5b-4c6d-8e7f-90a1b2c3d4e5"  # made up
+
+
+def meeting_notes_app_event():
+    return [
+        {"op": "append", "file": "servicePrincipals.json", "path": ["value"],
+         "value": mf.sp(SP_MEETNOTES, "7d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6",
+                        "MeetingNotes Bot (fictional)", "8e3f4a5b-6c7d-4e8f-90a1-b2c3d4e5f6a7",
+                        "MeetingNotes Inc (fictional)",
+                        verified={"displayName": "MeetingNotes Inc (fictional)",
+                                  "verifiedPublisherId": "9100003",
+                                  "addedDateTime": "2025-05-01T08:00:00Z"})},
+        {"op": "append", "file": "oauth2PermissionGrants.json", "path": ["value"],
+         "value": mf.grant("Qa7bRc8dSe9fTg0h_SYNTHETIC_notes_coord", SP_MEETNOTES,
+                           "User.Read Calendars.ReadWrite", "Principal", mf.U_COORD)},
+    ]
+
+
+def ev(op, file, path, value=None):
+    e = {"op": op, "file": file, "path": path}
+    if value is not None or op == "set":
+        e["value"] = value
+    return e
+
+
+def day(date, run=True, events=(), en="", lt=""):
+    return {"date": date, "machineOn": run, "events": list(events),
+            "whatHappened": {"en": en, "lt": lt}}
+
+
+def write_start(scenario, apps, extra, meta_extra=None):
+    d = OUT / scenario / "start"
     d.mkdir(parents=True, exist_ok=True)
     sps, grants, assigns = apps
     meta = {
         "synthetic": True,
         "note": "SYNTHETIC test data for a fictional organisation. Not from a real tenant.",
-        "scenario": note,
+        "provider": "microsoft",
         "tenantId": mf.TENANT_ID,
         "tenantDisplayName": mf.TENANT_NAME,
         "primaryDomain": DOMAIN,
         "acceptedDomains": [DOMAIN, "clinic.onmicrosoft.example"],
-        "edition": "Microsoft 365 Business Basic (Entra ID Free)",
+        "edition": "Microsoft 365 Business Basic",
         "region": "EEA",
-        "capturedAt": captured_at,
+        "capturedAt": "set by the daily run",
         "source": "recorded-fixture",
         "toolVersion": "0.2.0",
+        **(meta_extra or {}),
     }
     files = {
         "meta.json": meta,
@@ -179,73 +211,126 @@ def write_state(scenario, which, captured_at, apps, extra, note):
         "appRoleAssignedTo.json": mf.collection(
             f"servicePrincipals('{mf.SP_GRAPH}')/appRoleAssignedTo", assigns),
         "conditionalAccessPolicies.json": mf.collection("identity/conditionalAccess/policies", []),
+        "deletedItems.json": mf.collection("directory/deletedItems/microsoft.graph.servicePrincipal", []),
         **extra,
     }
     for name, obj in files.items():
         (d / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def main():
-    base = mf.baseline()
+def write_days(scenario, days, demo_day):
+    d = OUT / scenario
+    obj = {"synthetic": True, "timezone": "Europe/Vilnius", "checkTime": "09:00",
+           "demoStartsAfter": demo_day, "days": days}
+    (d / "days.json").write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n",
+                                 encoding="utf-8")
+
+
+def clinic_start():
     safe_rules = {
         mf.U_COORD: [rule("AQAAAJ5dZqA=SYN1", "Copy invoices to IT helper", True,
                           forward_to=[f"it-helper@{DOMAIN}"])],
         mf.U_RECEPTION: [rule("AQAAAJ5dZqA=SYN2", "Old holiday forward (switched off)", False,
                               forward_to=["old-temp@holiday.example.net"], seq=1)],
     }
-    prev_extra = {
+    return {
         "authorizationPolicy.json": mf.authorization_policy(legacy_user_consent=True),
         "directoryRoles.json": directory_roles([mf.U_ADMIN], [mf.U_ADMIN]),
         "securityDefaults.json": security_defaults(True),
         "messageRules.json": message_rules(safe_rules),
         "mailboxForwarding.json": mailbox_forwarding([
             (mf.U_ADMIN, None, False), (mf.U_COORD, None, False), (mf.U_RECEPTION, None, False)]),
-        "sharedItems.json": shared_items([]),
+        "sharedItems.json": shared_items([
+            {**share("01SYNTHETICITEM0001", "Patient intake form (template).docx", mf.U_RECEPTION,
+                     "aTowIy5mfG1lbWJlcnNoaXA", "view", ["read"]), "permissions": [
+                {"id": "aTowIy5mfG1lbWJlcnNoaXA-owner", "roles": ["owner"],
+                 "grantedToV2": {"user": {"id": mf.U_RECEPTION, "displayName": "Reception (fictional)"}}}]},
+            {**share("01SYNTHETICITEM0002", "Volunteer rota 2027.xlsx", mf.U_COORD,
+                     "bTowIy5mfG1lbWJlcnNoaXB", "edit", ["write"]), "permissions": [
+                {"id": "bTowIy5mfG1lbWJlcnNoaXB-owner", "roles": ["owner"],
+                 "grantedToV2": {"user": {"id": mf.U_COORD, "displayName": "Coordinator (fictional)"}}}]},
+        ]),
         "serviceAnnouncementMessages.json": service_messages([MC_COPILOT_CHAT]),
     }
-    today_rules = copy.deepcopy(safe_rules)
-    today_rules[mf.U_RECEPTION].append(
-        rule("AQAAAJ5dZqA=SYN3", "Send everything to my backup", True,
-             redirect_to=["reception.backup@mailbox.example.net"], seq=2))
-    latest_extra = {
-        "authorizationPolicy.json": mf.authorization_policy(legacy_user_consent=True),
-        "directoryRoles.json": directory_roles([mf.U_ADMIN, U_VOLUNTEER], [mf.U_ADMIN]),
-        "securityDefaults.json": security_defaults(False),
-        "messageRules.json": message_rules(today_rules),
-        "mailboxForwarding.json": mailbox_forwarding([
-            (mf.U_ADMIN, None, False),
-            (mf.U_COORD, "smtp:coordinator.home@personal.example.com", True),
-            (mf.U_RECEPTION, None, False)]),
-        "sharedItems.json": shared_items([
-            share("01SYNTHETICITEM0001", "Patient intake form (template).docx", mf.U_RECEPTION,
-                  "aTowIy5mfG1lbWJlcnNoaXA", "view", ["read"]),
-            share("01SYNTHETICITEM0002", "Volunteer rota 2027.xlsx", mf.U_COORD,
-                  "bTowIy5mfG1lbWJlcnNoaXB", "edit", ["write"]),
-        ]),
-        "serviceAnnouncementMessages.json": service_messages([MC_COPILOT_CHAT, MC_COPILOT_APP]),
-    }
-    write_state("clinic-today", "previous", "2026-12-05T09:00:00+02:00", base, prev_extra,
-                "Two days earlier: tidy-ish baseline.")
-    write_state("clinic-today", "latest", "2026-12-07T09:00:00+02:00", new_ai_app(base),
-                latest_extra, "Today: many risky changes for the demo.")
 
-    calm_extra = {
-        "authorizationPolicy.json": mf.authorization_policy(legacy_user_consent=False,
-                                                            users_can_register=False),
-        "directoryRoles.json": directory_roles([mf.U_ADMIN], [mf.U_ADMIN]),
-        "securityDefaults.json": security_defaults(True),
-        "messageRules.json": message_rules(safe_rules),
-        "mailboxForwarding.json": mailbox_forwarding([
-            (mf.U_ADMIN, None, False), (mf.U_COORD, None, False), (mf.U_RECEPTION, None, False)]),
-        "sharedItems.json": shared_items([
-            share("01SYNTHETICITEM0003", "Opening hours poster.pdf", mf.U_COORD,
-                  "cTowIy5mfG1lbWJlcnNoaXC", "view", ["read"])]),
-        "serviceAnnouncementMessages.json": service_messages([MC_COPILOT_APP]),
-    }
-    write_state("clinic-calm", "previous", "2026-12-06T09:00:00+02:00", base, calm_extra,
-                "Yesterday.")
-    write_state("clinic-calm", "latest", "2026-12-07T09:00:00+02:00", copy.deepcopy(base),
-                copy.deepcopy(calm_extra), "Today: nothing changed.")
+
+def anon_link(perm_id, link_type, roles):
+    return {"id": perm_id, "roles": roles, "hasPassword": False, "expirationDateTime": None,
+            "link": {"scope": "anonymous", "type": link_type,
+                     "webUrl": f"https://clinic-my.sharepoint.example/:x:/g/SYNTHETIC-{perm_id}"}}
+
+
+def main():
+    base = mf.baseline()
+    item = lambda iid: {"itemId": iid}  # noqa: E731
+    user = lambda uid: {"userId": uid}  # noqa: E731
+    write_start("ms-clinic", base, clinic_start())
+    days = [
+        day("2026-11-30", en="First check: the watchdog saves today's settings as the starting point.",
+            lt="Pirmas patikrinimas: šiandienos nustatymai išsaugomi kaip atskaitos taškas."),
+        day("2026-12-01", en="Nothing changed.", lt="Niekas nepasikeitė."),
+        day("2026-12-02", events=[ev("append", "messageRules.json",
+                                     ["value", user(mf.U_RECEPTION), "rules"],
+                                     rule("AQAAAJ5dZqA=SYN3", "Send everything to my backup", True,
+                                          redirect_to=["reception.backup@mailbox.example.net"], seq=2))],
+            en="Reception made an inbox rule that sends all mail to an outside address.",
+            lt="Registratūra sukūrė pašto taisyklę, kuri visus laiškus siunčia išorės adresu."),
+        day("2026-12-03", run=False, events=new_ai_app_event(),
+            en="Computer off. Reception connected an AI email assistant from an unverified publisher.",
+            lt="Kompiuteris išjungtas. Registratūra prijungė DI pašto asistentą iš nepatvirtinto leidėjo."),
+        day("2026-12-04", run=False, events=[ev("append", "directoryRoles.json",
+                                                ["value", {"roleTemplateId": GLOBAL_ADMIN}, "members"],
+                                                user_ref(U_VOLUNTEER))],
+            en="Computer off. A weekend volunteer was made a Global Administrator.",
+            lt="Kompiuteris išjungtas. Savaitgalio savanoris tapo visuotiniu administratoriumi."),
+        day("2026-12-05", en="Check runs again after two days off and catches up.",
+            lt="Patikrinimas vėl veikia po dviejų dienų pertraukos ir pasiveja."),
+        day("2026-12-06", events=[
+            ev("set", "securityDefaults.json", ["isEnabled"], False),
+            ev("set", "mailboxForwarding.json",
+               ["value", {"UserPrincipalName": f"coordinator@{DOMAIN}"}, "ForwardingSmtpAddress"],
+               "smtp:coordinator.home@personal.example.com"),
+            ev("set", "mailboxForwarding.json",
+               ["value", {"UserPrincipalName": f"coordinator@{DOMAIN}"}, "DeliverToMailboxAndForward"],
+               True),
+            ev("append", "sharedItems.json", ["value", item("01SYNTHETICITEM0001"), "permissions"],
+               anon_link("aTowIy5mfG1lbWJlcnNoaXA", "view", ["read"])),
+            ev("append", "sharedItems.json", ["value", item("01SYNTHETICITEM0002"), "permissions"],
+               anon_link("bTowIy5mfG1lbWJlcnNoaXB", "edit", ["write"])),
+            ev("append", "serviceAnnouncementMessages.json", ["value"],
+               service_messages([MC_COPILOT_APP])["value"][0]),
+        ], en="Security defaults were switched off; the coordinator's mailbox forwards to a home "
+              "address; two files got 'anyone with the link' sharing; Microsoft posted about the "
+              "Copilot app.",
+            lt="Išjungti numatytieji saugos nustatymai; koordinatoriaus pašto dėžutė persiunčia laiškus "
+               "į asmeninį adresą; du failai bendrinami „bet kam, turinčiam nuorodą“; „Microsoft“ "
+               "paskelbė apie „Copilot“ programėlę."),
+        day("2026-12-07", events=meeting_notes_app_event(),
+            en="The coordinator connected a meeting-notes app (verified publisher, calendar access).",
+            lt="Koordinatorius prijungė susitikimų užrašų programėlę (patvirtintas leidėjas, prieiga "
+               "prie kalendoriaus)."),
+        *[day(f"2026-12-{d:02d}", run=False, en="Computer off (holiday).",
+              lt="Kompiuteris išjungtas (atostogos).") for d in range(8, 17)],
+        day("2026-12-17", en="Back after 10 days off. Longer than Microsoft keeps sign-in and audit "
+                             "logs on the free tier (7 days).",
+            lt="Grįžta po 10 dienų pertraukos. Tai ilgiau, nei „Microsoft“ nemokamame plane saugo "
+               "prisijungimo ir audito žurnalus (7 dienas)."),
+    ]
+    write_days("ms-clinic", days, demo_day="2026-12-06")
+
+    calm = clinic_start()
+    calm["authorizationPolicy.json"] = mf.authorization_policy(legacy_user_consent=False,
+                                                               users_can_register=False)
+    write_start("ms-calm", base, calm)
+    write_days("ms-calm", [
+        day("2026-12-05", en="First check.", lt="Pirmas patikrinimas."),
+        day("2026-12-06", en="Nothing changed.", lt="Niekas nepasikeitė."),
+        day("2026-12-07", events=[
+            ev("append", "sharedItems.json", ["value", item("01SYNTHETICITEM0002"), "permissions"],
+               anon_link("cTowIy5mfG1lbWJlcnNoaXC", "view", ["read"]))],
+            en="The rota got a view-only 'anyone with the link' share.",
+            lt="Grafikas bendrinamas „bet kam, turinčiam nuorodą“ (tik peržiūra)."),
+    ], demo_day="2026-12-07")
     print("Watchdog fixtures written under", OUT)
 
 

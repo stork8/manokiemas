@@ -1,0 +1,47 @@
+{
+  "note": "Our own collection: GET /drives/{drive-id}/items/{item-id}/permissions per item. Graph has no single 'list all anonymous links' call; how the real tool finds these items is an open design question.",
+  "value": [
+    {
+      "driveId": "b!SYNTHETIC-drive-06b16cc8",
+      "itemId": "01SYNTHETICITEM0001",
+      "name": "Patient intake form (template).docx",
+      "owner": "reception@clinic.example.org",
+      "webUrl": "https://clinic-my.sharepoint.example/personal/06b16cc8/01SYNTHETICITEM0001",
+      "permissions": [
+        {
+          "id": "aTowIy5mfG1lbWJlcnNoaXA-owner",
+          "roles": [
+            "owner"
+          ],
+          "grantedToV2": {
+            "user": {
+              "id": "06b16cc8-2d07-4445-b74a-e493cbe78603",
+              "displayName": "Reception (fictional)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "driveId": "b!SYNTHETIC-drive-07bb92e6",
+      "itemId": "01SYNTHETICITEM0002",
+      "name": "Volunteer rota 2027.xlsx",
+      "owner": "coordinator@clinic.example.org",
+      "webUrl": "https://clinic-my.sharepoint.example/personal/07bb92e6/01SYNTHETICITEM0002",
+      "permissions": [
+        {
+          "id": "bTowIy5mfG1lbWJlcnNoaXB-owner",
+          "roles": [
+            "owner"
+          ],
+          "grantedToV2": {
+            "user": {
+              "id": "07bb92e6-9915-4bbc-84ee-b522a485dfb1",
+              "displayName": "Coordinator (fictional)"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
