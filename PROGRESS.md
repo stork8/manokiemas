@@ -142,7 +142,7 @@ Critic's notes: `/workspace/mozilla-fellowship/research/critic-prototype-review.
 | 7, 8 | Plain names for permissions and roles in the main UI (raw names under "For IT helpers"), one-line explanation of MC numbers, Conditional Access wording, change log in sentences with the raw record under "For IT helpers". Notices that do not apply (MC1152323 in the EEA) are not listed under "New since last check". | yes | `a1a886f` |
 | 3 | Dark score card with a CSS-only ring (no JavaScript, no inline styles: one class per percent), inline SVG icons per check, severity and band, severity chips with words, text alternative on the ring, contrast tests. | yes | `22824e0` |
 | 9 | Google gaps left as documented. | left as is | – |
-| docs | README, what-is-simulated (EN, LT), setup guide (EN, LT; new roles table), fixtures README, three sample pages regenerated. | yes | this entry's commit |
+| docs | README, what-is-simulated (EN, LT), setup guide (EN, LT; new roles table), fixtures README, three sample pages regenerated. | yes | `69293d4` |
 
 Overclaims reworded: `disable_app_signin` stops new sign-ins and says we have not confirmed what happens to access already held; the old public link coming back is "assumed, not confirmed"; "one click" became "one button, then approve" with a note that a real version adds Microsoft/Google's own sign-in.
 
