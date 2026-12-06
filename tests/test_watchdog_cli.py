@@ -87,6 +87,7 @@ def test_export_html_both_languages(wd, tmp_path, capsys):
     lt = (out / "score.lt.html").read_text(encoding="utf-8")
     assert "<script" not in en and 'lang="lt"' in lt
     assert "example weights" in en.lower()
+    assert "<style>" in en and 'href="score.lt.html"' in en   # opens from disk
 
 
 @pytest.mark.parametrize("bad", ["dist", "build", "out", "target", ".cache"])

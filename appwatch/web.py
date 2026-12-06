@@ -5,6 +5,7 @@ catalogue (catalogue/watchdog.json, catalogue/ai-settings.json).
 """
 import html
 import json
+from pathlib import Path
 import re
 from datetime import datetime
 from urllib.parse import quote
@@ -153,17 +154,25 @@ def layout(c: Ctx, title, body, path="/") -> str:
     links = "".join(
         f'<li><a href="{e(c.url(p))}"{" aria-current=page" if p == path else ""}>{e(n)}</a></li>'
         for p, n in nav)
+    static = getattr(c, "static", False)
+    if static:
+        # a file someone opens from disk: inline the styles, link the other language's file
+        css = f"<style>{(Path(__file__).parent / 'static' / 'app.css').read_text(encoding='utf-8')}</style>"
+        switch_href = f"score.{other}.html"
+    else:
+        css = '<link rel="stylesheet" href="/static/app.css">'
+        switch_href = f"{path}?lang={other}"
     return f"""<!doctype html>
 <html lang="{c.lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} · appwatch</title><link rel="stylesheet" href="/static/app.css"></head>
+<title>{e(title)} · appwatch</title>{css}</head>
 <body>
 <a class="skip" href="#main">{e(t("wd_skip"))}</a>
 <div class="demo" role="note">{e(t("wd_demo_banner"))}{static_note}</div>
 <header class="top">
   <div><a class="brand" href="{e(c.url('/'))}">appwatch</a> {org}</div>
   <nav aria-label="{e(t('wd_nav_label'))}"><ul>{links}
-    <li><a href="{e(f'{path}?lang={other}')}" hreflang="{other}" lang="{other}">{e(t("wd_switch_lang"))}</a></li></ul></nav>
+    <li><a href="{e(switch_href)}" hreflang="{other}" lang="{other}">{e(t("wd_switch_lang"))}</a></li></ul></nav>
 </header>
 <main id="main">
 {body}

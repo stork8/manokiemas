@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="lt">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiek saugi jūsų organizacijos paskyra? · appwatch</title><style>/* appwatch watchdog: plain, high-contrast, no JavaScript. */
+:root { --ink:#1b1b1b; --muted:#4a4a4a; --bg:#ffffff; --soft:#f3f4f6; --line:#c9ccd1;
+        --good:#1e6b33; --warn:#8a5a00; --bad:#a3141c; --link:#0b4ea2; --focus:#ffbf47; }
+* { box-sizing: border-box; }
+body { margin:0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       color:var(--ink); background:var(--bg); }
+a { color:var(--link); }
+a:focus, button:focus, input:focus, summary:focus { outline:3px solid var(--focus); outline-offset:2px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem; }
+.demo { background:#fff4ce; border-bottom:2px solid #e0b100; padding:.5rem 1rem; font-size:.95rem; }
+header.top { border-bottom:1px solid var(--line); padding:.75rem 1rem; display:flex; flex-wrap:wrap;
+             gap:.5rem 1.5rem; align-items:center; justify-content:space-between; }
+header.top .brand { font-weight:700; font-size:1.15rem; text-decoration:none; color:var(--ink); }
+header.top .org { color:var(--muted); font-size:.95rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size:1.6rem; margin:.5rem 0 1rem; } h2 { font-size:1.25rem; margin:2rem 0 .75rem; }
+.score { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; margin:1rem 0; }
+.score .num { font-size:3.5rem; font-weight:800; line-height:1; }
+.score .num small { font-size:1.25rem; font-weight:600; color:var(--muted); }
+.band { font-weight:700; padding:.2rem .6rem; border-radius:.3rem; border:2px solid currentColor; }
+.band-good { color:var(--good); } .band-attention { color:var(--warn); } .band-act { color:var(--bad); }
+.note { color:var(--muted); font-size:.9rem; }
+.reasons { list-style:none; padding:0; margin:0; }
+.reasons li { border:1px solid var(--line); border-left:6px solid var(--bad); border-radius:.4rem;
+              padding:.75rem 1rem; margin:.6rem 0; display:flex; gap:1rem; align-items:center;
+              justify-content:space-between; flex-wrap:wrap; }
+.reasons .ded { font-weight:800; color:var(--bad); min-width:3.2rem; display:inline-block; }
+.card { border:1px solid var(--line); border-radius:.4rem; padding:1rem; margin:.75rem 0; }
+.flash { border:2px solid var(--good); background:#eef8f0; border-radius:.4rem; padding:1rem; margin:1rem 0; }
+.flash.err { border-color:var(--bad); background:#fdeeee; }
+.warnbox { border:2px solid var(--warn); background:#fff8e6; border-radius:.4rem; padding:.75rem 1rem; margin:1rem 0; }
+button, .btn { font:inherit; font-size:1rem; padding:.55rem 1rem; border-radius:.35rem; cursor:pointer;
+               border:2px solid var(--link); background:var(--link); color:#fff; text-decoration:none;
+               display:inline-block; }
+.btn.secondary, button.secondary { background:#fff; color:var(--link); }
+button.danger { background:var(--bad); border-color:var(--bad); }
+form.inline { display:inline; margin:0; }
+.actions { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; }
+th, td { text-align:left; border-bottom:1px solid var(--line); padding:.5rem .4rem; vertical-align:top; }
+.status-ok { color:var(--good); font-weight:700; } .status-found { color:var(--bad); font-weight:700; }
+.status-not_checked { color:var(--warn); font-weight:700; }
+pre { background:var(--soft); padding:.75rem; overflow:auto; font-size:.85rem; border-radius:.3rem; }
+ol.steps li { margin:.4rem 0; }
+.tag { font-size:.8rem; border:1px solid var(--line); border-radius:1rem; padding:.05rem .5rem; color:var(--muted); }
+footer { max-width:52rem; margin:2rem auto; padding:1rem; color:var(--muted); font-size:.85rem;
+         border-top:1px solid var(--line); }
+label.confirm { display:flex; gap:.5rem; align-items:flex-start; margin:1rem 0; font-weight:600; }
+label.confirm input { width:1.3rem; height:1.3rem; margin-top:.2rem; }
+</style></head>
+<body>
+<a class="skip" href="#main">Pereiti prie pagrindinio turinio</a>
+<div class="demo" role="note">Demonstracija su išgalvotais duomenimis. Niekas čia neprijungta prie tikros „Microsoft 365“ ar „Google“ paskyros, ir jokie pakeitimai niekur nesiunčiami. <strong>Tai statinė kopija: mygtukai veikia tik gyvame puslapyje (python3 -m appwatch serve).</strong></div>
+<header class="top">
+  <div><a class="brand" href="/?lang=lt">appwatch</a> <span class="org">Example Community Clinic (synthetic) · Microsoft 365 Business Basic</span></div>
+  <nav aria-label="Pagrindinis meniu"><ul><li><a href="/?lang=lt" aria-current=page>Saugumo balas</a></li><li><a href="/history?lang=lt">Kasdieniai patikrinimai</a></li><li><a href="/log?lang=lt">Pakeitimų žurnalas</a></li><li><a href="/setup?lang=lt">Diegimo vadovas</a></li><li><a href="/about?lang=lt">Kas tikra?</a></li>
+    <li><a href="score.en.html" hreflang="en" lang="en">English</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Kiek saugi jūsų organizacijos paskyra?</h1>
+<div class="score" aria-label="Saugumo balas: 15 iš 100">
+  <span class="num">15<small> / 100</small></span>
+  <span class="band band-act">Veikite dabar</span></div>
+<p class="note">Atimami taškai yra pavyzdiniai šio prototipo svoriai, ne tyrimo rezultatas. Jie parodo idėją, o ne išmatuotą riziką.</p>
+<p>Paskutinis patikrinimas: 2026-12-06 09:00 (Vilniaus laiku)</p>
+<h2>Kodėl toks balas</h2><ul class='reasons'>
+<li><span><span class="ded">−20</span> Išjungti numatytieji saugos nustatymai (antrasis prisijungimo žingsnis visiems)</span><span class="actions"><a class="btn " href="/confirm/secdef-turned-off-c0017131f6/enable_security_defaults?lang=lt">Įjungti numatytuosius saugos nustatymus…</a> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Daugiau</a></span></li>
+<li><span><span class="ded">−15</span> 1 naujas administratorius nuo stebėjimo pradžios</span><span class="actions"><form class="inline" method="post" action="/ack/new-admin-21b94eddf0?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Pažymėti kaip laukiamą</button></form> <a href="/f/new-admin-21b94eddf0?lang=lt">Daugiau</a></span></li>
+<li><span><span class="ded">−15</span> Laiškai persiunčiami už organizacijos ribų (2 vietos)</span><span class="actions"><a class="btn" href="/?lang=lt#check-forwarding">Rodyti visus (2)</a> </span></li>
+<li><span><span class="ded">−15</span> 1 nauja programėlė gali pasiekti laiškus ar failus</span><span class="actions"><form class="inline" method="post" action="/fix/new-app-a120ee0831/disable_app_signin?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Išjungti šią programėlę (galima atšaukti)</button></form> <a href="/f/new-app-a120ee0831?lang=lt">Daugiau</a></span></li>
+<li><span><span class="ded">−10</span> 2 failus gali atidaryti bet kas, turintis nuorodą</span><span class="actions"><a class="btn" href="/?lang=lt#check-public_share">Rodyti visus (2)</a> </span></li>
+</ul>
+<p>Žemiau yra dar 2 smulkesni dalykai.</p>
+<h2>Nauja nuo paskutinio patikrinimo</h2><ul>
+<li><a href="/f/secdef-turned-off-c0017131f6?lang=lt">Numatytieji saugos nustatymai išjungti nuo stebėjimo pradžios</a></li>
+<li><a href="/f/smtp-forwarding-9b3c8ced07?lang=lt">Pašto dėžutė coordinator@clinic.example.org persiunčia visus laiškus adresu coordinator.home@personal.example.com</a></li>
+<li><a href="/f/public-share-5bbd586b91?lang=lt">„Patient intake form (template).docx“ (reception@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+<li><a href="/f/public-share-b360b3f2be?lang=lt">„Volunteer rota 2027.xlsx“ (coordinator@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+<li><a href="/f/ai-setting-0f83b62802?lang=lt">„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose (MC1152323)</a></li>
+</ul>
+<h2>Viskas, ką tikriname</h2>
+<section class="card" id="check-mfa" aria-labelledby="h-mfa"><h3 id="h-mfa">Antrasis prisijungimo žingsnis (MFA) <span class="status-found">· rasta: 1</span></h3><p class="note">„Microsoft 365“: ar įjungti numatytieji saugos nustatymai? „Google Workspace“: ar dviejų veiksmų patvirtinimas privalomas visiems?</p>
+<ul>
+<li><span class="tag">−20</span> <a href="/f/secdef-turned-off-c0017131f6?lang=lt">Numatytieji saugos nustatymai išjungti nuo stebėjimo pradžios</a></li>
+</ul>
+</section>
+<section class="card" id="check-new_admin" aria-labelledby="h-new_admin"><h3 id="h-new_admin">Nauji administratoriai <span class="status-found">· rasta: 1</span></h3><p class="note">Visi, kurie tapo administratoriais nuo tada, kai pradėjote stebėti.</p>
+<ul>
+<li><span class="tag">−15</span> <a href="/f/new-admin-21b94eddf0?lang=lt">Weekend volunteer (fictional) (volunteer@clinic.example.org) tapo: Global Administrator</a></li>
+</ul>
+</section>
+<section class="card" id="check-forwarding" aria-labelledby="h-forwarding"><h3 id="h-forwarding">Laiškai persiunčiami už organizacijos ribų <span class="status-found">· rasta: 2</span></h3><p class="note">Pašto taisyklės ir pašto dėžutės nustatymai, siunčiantys laiškų kopijas išorės adresais.</p>
+<ul>
+<li><span class="tag">−15</span> <a href="/f/inbox-rule-5ea3d5e390?lang=lt">Pašto taisyklė „Send everything to my backup“ dėžutėje reception@clinic.example.org siunčia laiškus adresu reception.backup@mailbox.example.net</a></li>
+<li><span class="tag">−15</span> <a href="/f/smtp-forwarding-9b3c8ced07?lang=lt">Pašto dėžutė coordinator@clinic.example.org persiunčia visus laiškus adresu coordinator.home@personal.example.com</a></li>
+</ul>
+</section>
+<section class="card" id="check-new_app" aria-labelledby="h-new_app"><h3 id="h-new_app">Naujos programėlės ir DI agentai su prieiga <span class="status-found">· rasta: 1</span></h3><p class="note">Programėlės, gavusios prieigą prie laiškų, failų ar kalendorių nuo tada, kai pradėjote stebėti.</p>
+<ul>
+<li><span class="tag">−15</span> <a href="/f/new-app-a120ee0831?lang=lt">InboxPilot AI Assistant (fictional) dabar gali naudoti: Mail.ReadWrite, Mail.Send, User.Read, offline_access</a></li>
+</ul>
+</section>
+<section class="card" id="check-public_share" aria-labelledby="h-public_share"><h3 id="h-public_share">Failai, kuriuos gali atidaryti bet kas <span class="status-found">· rasta: 2</span></h3><p class="note">Failai, bendrinami „bet kam, turinčiam nuorodą“, be prisijungimo.</p>
+<ul>
+<li><span class="tag">−10</span> <a href="/f/public-share-5bbd586b91?lang=lt">„Patient intake form (template).docx“ (reception@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+<li><span class="tag">−10</span> <a href="/f/public-share-b360b3f2be?lang=lt">„Volunteer rota 2027.xlsx“ (coordinator@clinic.example.org) gali atidaryti bet kas, turintis nuorodą</a></li>
+</ul>
+<p class="note">„Microsoft“ neturi vieno visų viešų nuorodų sąrašo. Tikram įrankiui tektų tikrinti failą po failo; kaip tai padaryti nebrangiai, dar neišspręsta.</p>
+</section>
+<section class="card" id="check-app_consent" aria-labelledby="h-app_consent"><h3 id="h-app_consent">Darbuotojai patys jungia programėles <span class="status-found">· rasta: 1</span></h3><p class="note">Ar darbuotojai gali suteikti programėlei prieigą prie savo laiškų ir failų be administratoriaus.</p>
+<ul>
+<li><span class="tag">−5</span> <a href="/f/user-consent-3fc7a5dacd?lang=lt">Darbuotojai gali įsileisti bet kokią programėlę į savo laiškus ir failus</a></li>
+</ul>
+</section>
+<section class="card" id="check-ai_settings" aria-labelledby="h-ai_settings"><h3 id="h-ai_settings">DI funkcijos ir duomenų bendrinimas <span class="status-found">· rasta: 2</span></h3><p class="note">DI funkcijos, kurias tiekėjas paskelbė ar įjungė, ir ar jūsų planas leidžia kiekvieną iš jų išjungti.</p>
+<ul>
+<li><span class="tag">−5</span> <a href="/f/ai-setting-fef91089cd?lang=lt">„Microsoft 365 Copilot Chat“ prieinamas visiems, turintiems darbo paskyrą (MC980252)</a></li>
+<li><span class="tag">informacijai</span> <a href="/f/ai-setting-0f83b62802?lang=lt">„Microsoft 365 Copilot“ programėlė pati įsidiegia „Windows“ kompiuteriuose (MC1152323)</a></li>
+</ul>
+<p class="note">Daugumos DI jungiklių negalima nuskaityti per API. Šis sąrašas sudarytas iš tiekėjų pranešimų, sulygintų su maža rankomis parašyta lentele.</p>
+</section>
+<h2>Demonstracijos valdymas</h2><div class='card'><p>Paleiskite kitą įrašytą dieną, pradėkite iš naujo arba perjunkite į kitą išgalvotą organizaciją.</p><div class='actions'>
+<form class="inline" method="post" action="/run-next?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><button type="submit" class="">Paleisti kitą kasdienį patikrinimą</button></form>
+<form class="inline" method="post" action="/reset?lang=lt"><input type="hidden" name="csrf" value="static-copy"><input type="hidden" name="lang" value="lt"><input type="hidden" name="scenario" value=""><button type="submit" class="secondary">Pradėti demonstraciją iš naujo</button></form>
+</div>
+</div>
+</main>
+<footer>Prototipas. Kiekvienas pakeitimas šiame puslapyje imituojamas su įrašytais, išgalvotais duomenimis.<br>Kodas: Apache-2.0. Leidimų katalogas ir tekstai: CC BY 4.0.</footer>
+</body></html>
