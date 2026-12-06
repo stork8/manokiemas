@@ -491,6 +491,9 @@ def _inline(text: str) -> str:
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|[\w./#-]+)\)",
                   r'<a href="\2" rel="noopener noreferrer">\1</a>', text)
+    # bare https links (not already inside a tag or <code>)
+    text = re.sub(r'(?<![">/\w])(https://[^\s<]*[^\s<.,;:)])',
+                  r'<a href="\1" rel="noopener noreferrer">\1</a>', text)
     return text
 
 
