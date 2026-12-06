@@ -200,3 +200,14 @@ def test_server_binds_loopback_only():
     from appwatch import server
     src = inspect.getsource(server.serve)
     assert '("127.0.0.1", port)' in src
+
+
+def test_ai_item_title_is_translated(make_demo):
+    from appwatch import web
+    from appwatch.watchdog import evaluate_workdir, load_watchdog_catalogue
+    wd, ai = load_watchdog_catalogue()
+    ev = evaluate_workdir(make_demo("google-choir"))
+    f = next(f for f in ev.score.open_findings if f.kind == "ai_setting")
+    lt = web.finding_line(web.Ctx("lt", wd, ai, "x", None, ev), f)
+    entry = next(e for e in ai["entries"] if e["id"] == f.data["ai_id"])
+    assert entry["title"]["lt"] in lt

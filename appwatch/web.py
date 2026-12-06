@@ -73,7 +73,13 @@ class Ctx:
 # ---- text helpers ---------------------------------------------------------------------
 
 def finding_line(c: Ctx, f) -> str:
-    return fmt(c.t(f"wd_f_{f.kind}"), f.data)
+    data = f.data
+    if f.kind == "ai_setting" and c.ai:
+        # the vendor's announcement title is English; show our EN/LT catalogue title
+        entry = next((x for x in c.ai.get("entries", []) if x["id"] == data.get("ai_id")), None)
+        if entry:
+            data = {**data, "title": c.tx(entry["title"])}
+    return fmt(c.t(f"wd_f_{f.kind}"), data)
 
 
 def reason_line(c: Ctx, r) -> str:
