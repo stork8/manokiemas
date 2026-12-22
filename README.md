@@ -29,6 +29,25 @@ Every change goes into a local change log that records the setting **before** th
 
 The score is 100 minus points per problem. **The points are example weights, not research.** They show the idea; they are not a measured risk. The band label never says "Looking good" while a high-risk item (a public link, a forwarding rule, a new admin, security defaults off, a risky new app) is still open, even if the number is 80 or more; the page says so.
 
+## Screenshots
+
+All screenshots are of the real running app (`python3 -m appwatch serve`) on made-up demo data only. No real Microsoft 365 or Google account is connected, and every fix is simulated.
+
+**Microsoft 365 clinic demo (English): score ring, up to five reasons, one button each**
+![Score page, clinic on Microsoft 365, English](docs/screenshots/01-score-ms-clinic-en.png)
+
+**Same page in Lithuanian**
+![Score page, Lithuanian](docs/screenshots/02-score-ms-clinic-lt.png)
+
+**Confirmation screen with "What changes for your staff" (serious fix, needs a tick box)**
+![Confirmation screen listing what changes for staff](docs/screenshots/03-confirm-staff-impact.png)
+
+**Change log with Undo (simulated change)**
+![Change log with an Undo button](docs/screenshots/04-change-log-undo.png)
+
+**Google Workspace choir demo**
+![Score page, choir on Google Workspace](docs/screenshots/05-score-google-choir.png)
+
 ## Try it (about 2 minutes)
 
 Needs Python 3.10 or newer. Uses only the Python standard library.

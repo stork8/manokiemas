@@ -131,7 +131,7 @@ Sources checked on Microsoft Learn and Google support (7 Dec 2026): permission s
 
 ## 2026-12-07: fixes after Fellowship Critic's prototype review
 
-Critic's notes: `/workspace/mozilla-fellowship/research/critic-prototype-review.md`. All fixes are on fixtures only; `decision.md` was not edited (Critic is taking the section 10 point to Scout). Small local commits; nothing pushed.
+Critic's notes: the red-team review notes (kept outside this repo). All fixes are on fixtures only; `decision.md` was not edited (Critic is taking the section 10 point to Scout). Small local commits; nothing pushed.
 
 | # | Item | Done | Commit |
 |---|---|---|---|
