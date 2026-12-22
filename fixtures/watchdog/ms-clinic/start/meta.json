@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC test data for a fictional organisation. Not from a real tenant.",
+  "provider": "microsoft",
+  "tenantId": "2caedae7-ae0d-488f-9e25-fe859c340bf4",
+  "tenantDisplayName": "Example Community Clinic (synthetic)",
+  "primaryDomain": "clinic.example.org",
+  "acceptedDomains": [
+    "clinic.example.org",
+    "clinic.onmicrosoft.example"
+  ],
+  "edition": "Microsoft 365 Business Basic",
+  "region": "EEA",
+  "capturedAt": "set by the daily run",
+  "source": "recorded-fixture",
+  "toolVersion": "0.2.0"
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "checked": "2026-12-07",
+  "note": "Plain-language text for the watchdog: what each check looks at, why a finding matters, what each fix changes for staff, and step-by-step guides. Written in our own words from the linked vendor documentation. Lithuanian text has not yet been reviewed by a native speaker.",
+  "checks": {
+    "mfa": {
+      "title": {"en": "Second sign-in step (MFA)", "lt": "Antrasis prisijungimo žingsnis (MFA)"},
+      "explain": {"en": "Microsoft 365: are security defaults on? Google Workspace: is 2-Step Verification enforced for everyone?", "lt": "„Microsoft 365“: ar įjungti numatytieji saugos nustatymai? „Google Workspace“: ar dviejų veiksmų patvirtinimas privalomas visiems?"}
+    },
+    "new_admin": {
+      "title": {"en": "New admins", "lt": "Nauji administratoriai"},
+      "explain": {"en": "Anyone who became an admin since you started watching.", "lt": "Visi, kurie tapo administratoriais nuo tada, kai pradėjote stebėti."}
+    },
+    "forwarding": {
+      "title": {"en": "Mail forwarded outside your organisation", "lt": "Laiškai persiunčiami už organizacijos ribų"},
+      "explain": {"en": "Inbox rules and mailbox settings that send copies of mail to outside addresses.", "lt": "Pašto taisyklės ir pašto dėžutės nustatymai, siunčiantys laiškų kopijas išorės adresais."}
+    },
+    "new_app": {
+      "title": {"en": "New apps and AI agents with access", "lt": "Naujos programėlės ir DI agentai su prieiga"},
+      "explain": {"en": "Apps that got access to email, files or calendars since you started watching.", "lt": "Programėlės, gavusios prieigą prie laiškų, failų ar kalendorių nuo tada, kai pradėjote stebėti."}
+    },
+    "public_share": {
+      "title": {"en": "Files anyone can open", "lt": "Failai, kuriuos gali atidaryti bet kas"},
+      "explain": {"en": "Files shared with 'anyone with the link', no sign-in needed.", "lt": "Failai, bendrinami „bet kam, turinčiam nuorodą“, be prisijungimo."}
+    },
+    "app_consent": {
+      "title": {"en": "Staff connecting apps on their own", "lt": "Darbuotojai patys jungia programėles"},
+      "explain": {"en": "Whether staff can give an app access to their mail and files without an admin.", "lt": "Ar darbuotojai gali suteikti programėlei prieigą prie savo laiškų ir failų be administratoriaus."}
+    },
+    "ai_settings": {
+      "title": {"en": "AI features and data sharing", "lt": "DI funkcijos ir duomenų bendrinimas"},
+      "explain": {"en": "AI features the vendor announced or switched on, and whether your plan lets you turn each one off.", "lt": "DI funkcijos, kurias tiekėjas paskelbė ar įjungė, ir ar jūsų planas leidžia kiekvieną iš jų išjungti."}
+    },
+    "audit_logging": {
+      "title": {"en": "Is audit logging on?", "lt": "Ar įjungtas audito žurnalas?"},
+      "explain": {"en": "Microsoft 365: is Microsoft recording who changes what? Without it, nobody can find out afterwards who made a change.", "lt": "„Microsoft 365“: ar „Microsoft“ registruoja, kas ką keičia? Be to vėliau niekas negali išsiaiškinti, kas atliko pakeitimą."}
+    }
+  },
+  "kinds": {
+    "secdef_turned_off": {"en": "Security defaults make everyone set up a second sign-in step (for example an app on their phone) and block old sign-in methods that skip it. Someone switched them off since the last check. Without them, a stolen or guessed password is enough to get into a mailbox.", "lt": "Numatytieji saugos nustatymai reikalauja, kad visi nusistatytų antrąjį prisijungimo žingsnį (pvz., programėlę telefone), ir blokuoja senus prisijungimo būdus, kurie jį apeina. Kažkas juos išjungė po paskutinio patikrinimo. Be jų užtenka pavogto ar atspėto slaptažodžio, kad būtų patekta į pašto dėžutę."},
+    "secdef_off": {"en": "Security defaults are off and no sign-in rules (Conditional Access policies) were found. Without a second sign-in step, a stolen or guessed password is enough to get into a mailbox.", "lt": "Numatytieji saugos nustatymai išjungti, o prisijungimo taisyklių (sąlyginės prieigos politikų) nerasta. Be antrojo prisijungimo žingsnio užtenka pavogto ar atspėto slaptažodžio, kad būtų patekta į pašto dėžutę."},
+    "twosv_turned_off": {"en": "2-Step Verification used to be required for this person and no longer is. A stolen password is now enough to get into their account.", "lt": "Šiam žmogui anksčiau buvo privalomas dviejų veiksmų patvirtinimas, o dabar nebe. Dabar užtenka pavogto slaptažodžio, kad būtų patekta į jo paskyrą."},
+    "twosv_off": {"en": "2-Step Verification is not required for this person. A stolen password is enough to get into their account.", "lt": "Šiam žmogui dviejų veiksmų patvirtinimas neprivalomas. Užtenka pavogto slaptažodžio, kad būtų patekta į jo paskyrą."},
+    "new_admin": {"en": "Admins can change every setting, add apps, reset passwords and give themselves access to mail. An admin you did not expect is one of the clearest signs that an account was taken over. If you know who this is and why, mark it as expected.", "lt": "Administratoriai gali keisti visus nustatymus, pridėti programėles, keisti slaptažodžius ir suteikti sau prieigą prie laiškų. Netikėtas administratorius yra vienas aiškiausių ženklų, kad paskyra buvo perimta. Jei žinote, kas tai ir kodėl, pažymėkite kaip laukiamą."},
+    "inbox_rule": {"en": "Forwarding everything to an outside address is a common trick after a mailbox is broken into: the attacker quietly gets a copy of every message. Even when a staff member set it up in good faith, it moves your organisation's mail out of your control.", "lt": "Visų laiškų persiuntimas išorės adresu yra dažnas triukas, kai į pašto dėžutę įsilaužiama: įsilaužėlis tyliai gauna kiekvieno laiško kopiją. Net jei darbuotojas tai nustatė gera valia, jūsų organizacijos laiškai patenka už jūsų kontrolės ribų."},
+    "smtp_forwarding": {"en": "This mailbox is set to forward all mail to an outside address. It is set on the mailbox itself, not in an inbox rule, so the person may not see it in Outlook.", "lt": "Ši pašto dėžutė nustatyta persiųsti visus laiškus išorės adresu. Tai nustatyta pačioje pašto dėžutėje, ne pašto taisyklėje, todėl žmogus to gali nematyti „Outlook“."},
+    "gmail_forwarding": {"en": "Automatic forwarding sends every new message to an outside address. It is a common trick after an account is broken into, and even in good faith it moves your organisation's mail out of your control.", "lt": "Automatinis persiuntimas siunčia kiekvieną naują laišką išorės adresu. Tai dažnas triukas įsilaužus į paskyrą, o net ir gera valia jūsų organizacijos laiškai patenka už jūsų kontrolės ribų."},
+    "new_app": {"en": "Someone gave this app access. Apps and AI assistants with mail or file access can read, send or share your organisation's data, and keep that access until someone removes it.", "lt": "Kažkas suteikė šiai programėlei prieigą. Programėlės ir DI asistentai, turintys prieigą prie laiškų ar failų, gali skaityti, siųsti ar bendrinti jūsų organizacijos duomenis ir išlaiko prieigą, kol kas nors jos nepašalina."},
+    "microsoft_app": {"en": "This is one of Microsoft's own apps. It is listed so you know it has access, but switching Microsoft's own apps off can break email or sign-in, so we do not offer that.", "lt": "Tai viena iš pačios „Microsoft“ programėlių. Ji parodyta, kad žinotumėte, jog turi prieigą, bet išjungus „Microsoft“ programėles gali sutrikti paštas ar prisijungimas, todėl to nesiūlome."},
+    "public_share": {"en": "Anyone who has the link can open this file without signing in. Links get forwarded, pasted into chats and sometimes indexed. If the file holds personal data, this may also be a data-protection problem.", "lt": "Kiekvienas, turintis nuorodą, gali atidaryti šį failą neprisijungęs. Nuorodos persiunčiamos, įklijuojamos į pokalbius ir kartais suindeksuojamos. Jei faile yra asmens duomenų, tai gali būti ir duomenų apsaugos problema."},
+    "public_share_google": {"en": "Anyone who has the link can open this file without signing in. Links get forwarded, pasted into chats and sometimes indexed. If the file holds personal data, this may also be a data-protection problem.", "lt": "Kiekvienas, turintis nuorodą, gali atidaryti šį failą neprisijungęs. Nuorodos persiunčiamos, įklijuojamos į pokalbius ir kartais suindeksuojamos. Jei faile yra asmens duomenų, tai gali būti ir duomenų apsaugos problema."},
+    "user_consent": {"en": "Staff can give any app access to their own mail and files without asking an admin. That is how most unwanted apps and AI assistants get in.", "lt": "Darbuotojai gali suteikti bet kuriai programėlei prieigą prie savo laiškų ir failų neklausdami administratoriaus. Būtent taip patenka dauguma nepageidaujamų programėlių ir DI asistentų."},
+    "ai_setting": {"en": "The vendor announced or switched on an AI feature. Read what it does and whether your plan lets you turn it off. If you have looked at it and are happy, mark it as reviewed.", "lt": "Tiekėjas paskelbė ar įjungė DI funkciją. Perskaitykite, ką ji daro ir ar jūsų planas leidžia ją išjungti. Jei peržiūrėjote ir viskas gerai, pažymėkite kaip peržiūrėtą."},
+    "audit_off": {"en": "Microsoft is not recording who does what in your account. If something goes wrong, there will be no record of who changed a setting, shared a file or read a mailbox. Microsoft does not switch this on by default for Business Basic, Standard or Premium. This tool cannot switch it on for you; it is a guided step in the Microsoft Purview portal.", "lt": "„Microsoft“ neregistruoja, kas ką daro jūsų paskyroje. Jei kas nors nutiks, nebus įrašų, kas pakeitė nustatymą, pasidalijo failu ar skaitė pašto dėžutę. „Microsoft“ pagal nutylėjimą šito neįjungia „Business Basic“, „Standard“ ar „Premium“ planuose. Šis įrankis negali to įjungti už jus; tai vadovo žingsnis „Microsoft Purview“ portale."}
+  },
+  "fixes": {
+    "disable_app_signin": {
+      "title": {"en": "Switch this app off", "lt": "Išjungti šią programėlę"},
+      "button": {"en": "Yes, switch this app off", "lt": "Taip, išjungti šią programėlę"},
+      "roles": {"en": "Application Administrator or Cloud Application Administrator (named on Microsoft's service-principal update page, for multitenant apps).", "lt": "Application Administrator arba Cloud Application Administrator (nurodyta „Microsoft“ service principal atnaujinimo puslapyje, kelių nuomininkų programėlėms)."},
+      "does": {"en": "Stops the app from signing in again, so no new sign-ins can happen. Nothing is deleted. We have not confirmed whether access the app already holds keeps working for a while. Undo switches it back on.", "lt": "Neleidžia programėlei prisijungti iš naujo, todėl nauji prisijungimai nebevyks. Niekas neištrinama. Nepatvirtinome, ar jau išduota prieiga dar kurį laiką veikia. Atšaukus ji vėl įjungiama."},
+      "staff": {"en": ["People who use this app will see a sign-in error in it.", "Their email and files are not touched."], "lt": ["Šią programėlę naudojantys žmonės joje matys prisijungimo klaidą.", "Jų laiškai ir failai nepaliečiami."]},
+      "sources": ["https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal"]
+    },
+    "delete_app": {
+      "title": {"en": "Delete this app", "lt": "Ištrinti šią programėlę"},
+      "button": {"en": "Yes, delete this app", "lt": "Taip, ištrinti šią programėlę"},
+      "roles": {"en": "Security Administrator, Cloud Application Administrator or Application Administrator (named on Microsoft's service-principal delete page). The role needed to restore a deleted app was not checked.", "lt": "Security Administrator, Cloud Application Administrator arba Application Administrator (nurodyta „Microsoft“ service principal ištrynimo puslapyje). Nepatikrinome, kokio vaidmens reikia ištrintai programėlei atkurti."},
+      "does": {"en": "Removes the app and its access from your organisation. Microsoft keeps deleted apps for 30 days, so undo can restore it within that time.", "lt": "Pašalina programėlę ir jos prieigą iš jūsų organizacijos. „Microsoft“ ištrintas programėles saugo 30 dienų, todėl per tą laiką atšaukus ją galima atkurti."},
+      "staff": {"en": ["Anyone using this app loses it, and has to approve it again if you bring it back.", "After 30 days the deletion is permanent.", "If staff can still connect apps on their own, someone may simply add it again."], "lt": ["Visi, naudojantys šią programėlę, jos netenka, ir jei ją grąžinsite, turės patvirtinti iš naujo.", "Po 30 dienų ištrynimas tampa galutinis.", "Jei darbuotojai vis dar gali patys jungti programėles, kas nors gali ją tiesiog pridėti vėl."]},
+      "warning": {"en": "Try 'Switch this app off' first. It is easier to reverse.", "lt": "Pirmiausia pabandykite „Išjungti šią programėlę“. Tai lengviau atšaukti."},
+      "sources": ["https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-application-portal", "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/restore-application"]
+    },
+    "disable_inbox_rule": {
+      "title": {"en": "Switch this rule off", "lt": "Išjungti šią taisyklę"},
+      "button": {"en": "Yes, switch this rule off", "lt": "Taip, išjungti šią taisyklę"},
+      "roles": {"en": "Microsoft's message-rule page names no Entra role. Changing another person's rules needs access to their mailbox; we have not tested how that works with one admin sign-in.", "lt": "„Microsoft“ pašto taisyklių puslapyje jokio Entra vaidmens nenurodoma. Kito žmogaus taisyklėms keisti reikia prieigos prie jo pašto dėžutės; neišbandėme, kaip tai veikia su vieno administratoriaus prisijungimu."},
+      "does": {"en": "Turns the inbox rule off without deleting it, so nothing more is forwarded. Undo turns the same rule back on.", "lt": "Išjungia pašto taisyklę jos neištrindamas, todėl daugiau niekas nebepersiunčiama. Atšaukus ta pati taisyklė vėl įjungiama."},
+      "staff": {"en": ["Mail stops going to the outside address.", "The rule stays in the person's Outlook, switched off."], "lt": ["Laiškai nebesiunčiami išorės adresu.", "Taisyklė lieka žmogaus „Outlook“, tik išjungta."]},
+      "sources": ["https://learn.microsoft.com/en-us/graph/api/messagerule-update?view=graph-rest-1.0"]
+    },
+    "disable_gmail_forwarding": {
+      "title": {"en": "Switch forwarding off", "lt": "Išjungti persiuntimą"},
+      "button": {"en": "Yes, switch forwarding off", "lt": "Taip, išjungti persiuntimą"},
+      "roles": {"en": "Google admin roles have not been researched yet. Changing another person's Gmail settings normally needs a service account with domain-wide delegation; we have not tested it.", "lt": "„Google“ administratorių vaidmenų dar netyrėme. Kito žmogaus „Gmail“ nustatymams keisti paprastai reikia paslaugos paskyros su viso domeno įgaliojimu; neišbandėme."},
+      "does": {"en": "Turns automatic forwarding off for this mailbox. The forwarding address stays saved, so undo turns it back on.", "lt": "Išjungia automatinį šios pašto dėžutės persiuntimą. Persiuntimo adresas lieka išsaugotas, todėl atšaukus jis vėl įjungiamas."},
+      "staff": {"en": ["New mail stops going to the outside address.", "Mail already forwarded is not recalled."], "lt": ["Nauji laiškai nebesiunčiami išorės adresu.", "Jau persiųsti laiškai neatšaukiami."]},
+      "sources": ["https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings/updateAutoForwarding"]
+    },
+    "remove_public_share": {
+      "title": {"en": "Remove the public link", "lt": "Pašalinti viešą nuorodą"},
+      "button": {"en": "Yes, remove the public link", "lt": "Taip, pašalinti viešą nuorodą"},
+      "roles": {"en": "Microsoft's permission-delete page names no Entra role; you need write access to the file. We have not tested this for other people's files.", "lt": "„Microsoft“ leidimo ištrynimo puslapyje jokio Entra vaidmens nenurodoma; reikia rašymo prieigos prie failo. Kitų žmonių failams to neišbandėme."},
+      "does": {"en": "Deletes the 'anyone with the link' permission on this file. People inside your organisation who already have access keep it.", "lt": "Ištrina šio failo leidimą „bet kam, turinčiam nuorodą“. Organizacijos žmonės, kurie jau turi prieigą, ją išlaiko."},
+      "staff": {"en": ["Anyone outside who has the old link can no longer open the file.", "If staff sent this link to partners, those partners will need a new one."], "lt": ["Niekas iš išorės su sena nuoroda nebegalės atidaryti failo.", "Jei darbuotojai šią nuorodą siuntė partneriams, partneriams reikės naujos."]},
+      "warning": {"en": "Undo creates a NEW link with a different address. We assume the old link will not work again, but we have not confirmed this on a real account.", "lt": "Atšaukus sukuriama NAUJA nuoroda kitu adresu. Manome, kad sena nuoroda vėl neveiks, bet tikroje paskyroje to nepatikrinome."},
+      "sources": ["https://learn.microsoft.com/en-us/graph/api/permission-delete?view=graph-rest-1.0", "https://learn.microsoft.com/en-us/graph/api/driveitem-createlink?view=graph-rest-1.0"]
+    },
+    "remove_drive_anyone": {
+      "title": {"en": "Remove 'anyone with the link'", "lt": "Pašalinti „bet kas, turintis nuorodą“"},
+      "button": {"en": "Yes, remove 'anyone with the link'", "lt": "Taip, pašalinti „bet kas, turintis nuorodą“"},
+      "roles": {"en": "Google admin roles have not been researched yet. Changing other people's Drive files normally needs domain-wide delegation or access to the file; we have not tested it.", "lt": "„Google“ administratorių vaidmenų dar netyrėme. Kitų žmonių „Drive“ failams keisti paprastai reikia viso domeno įgaliojimo arba prieigos prie failo; neišbandėme."},
+      "does": {"en": "Removes the 'anyone with the link' permission on this file. People who were shared on by name keep access.", "lt": "Pašalina šio failo leidimą „bet kas, turintis nuorodą“. Žmonės, kuriems failas bendrintas vardu, prieigą išlaiko."},
+      "staff": {"en": ["Anyone who only has the link can no longer open the file.", "If staff sent this link to partners, share it with them by name instead."], "lt": ["Niekas, turintis tik nuorodą, nebegalės atidaryti failo.", "Jei darbuotojai šią nuorodą siuntė partneriams, bendrinkite su jais vardu."]},
+      "warning": {"en": "Undo turns 'anyone with the link' back on. For Google Drive the file address does not change, so the old link should work again [not tested on a live account].", "lt": "Atšaukus vėl įjungiama „bet kas, turintis nuorodą“. „Google Drive“ failo adresas nesikeičia, todėl sena nuoroda turėtų vėl veikti [neišbandyta tikroje paskyroje]."},
+      "sources": ["https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/delete"]
+    },
+    "enable_security_defaults": {
+      "title": {"en": "Turn on security defaults", "lt": "Įjungti numatytuosius saugos nustatymus"},
+      "button": {"en": "Yes, turn on security defaults", "lt": "Taip, įjungti numatytuosius saugos nustatymus"},
+      "roles": {"en": "At least Conditional Access Administrator (Microsoft's security-defaults page).", "lt": "Bent „Conditional Access Administrator“ (pagal „Microsoft“ numatytųjų saugos nustatymų puslapį)."},
+      "does": {"en": "Switches on Microsoft's free baseline protection for the whole organisation.", "lt": "Įjungia nemokamą bazinę „Microsoft“ apsaugą visai organizacijai."},
+      "staff": {"en": ["Everyone will be asked to set up a second sign-in step (usually the Microsoft Authenticator app) and has 14 days to do it.", "Old email apps that use basic sign-in (some older Outlook versions, some phone mail apps, printers that send email) stop working.", "Admins will be asked for the second step more often.", "Cannot be used together with Conditional Access policies."], "lt": ["Visų bus paprašyta nusistatyti antrąjį prisijungimo žingsnį (dažniausiai „Microsoft Authenticator“ programėlę); tam skiriama 14 dienų.", "Seni pašto įrankiai, naudojantys paprastą prisijungimą (kai kurios senesnės „Outlook“ versijos, kai kurios telefonų pašto programėlės, laiškus siunčiantys spausdintuvai), nustos veikti.", "Administratorių antrojo žingsnio bus prašoma dažniau.", "Negalima naudoti kartu su sąlyginės prieigos politikomis."]},
+      "warning": {"en": "Tell staff before you do this. Undo switches security defaults off again.", "lt": "Prieš tai darydami, praneškite darbuotojams. Atšaukus numatytieji saugos nustatymai vėl išjungiami."},
+      "sources": ["https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults", "https://learn.microsoft.com/en-us/graph/api/identitysecuritydefaultsenforcementpolicy-update?view=graph-rest-1.0"]
+    },
+    "block_user_consent": {
+      "title": {"en": "Stop staff connecting apps on their own", "lt": "Neleisti darbuotojams patiems jungti programėlių"},
+      "button": {"en": "Yes, stop staff connecting apps", "lt": "Taip, neleisti darbuotojams jungti programėlių"},
+      "roles": {"en": "Privileged Role Administrator, the least privileged role that Microsoft's authorization-policy page supports for this change.", "lt": "Privileged Role Administrator – mažiausių teisių vaidmuo, kurį šiam pakeitimui palaiko „Microsoft“ autorizavimo politikos puslapis."},
+      "does": {"en": "From now on, only an admin can give a new app access to mail or files. Apps that already have access keep it.", "lt": "Nuo šiol tik administratorius galės suteikti naujai programėlei prieigą prie laiškų ar failų. Jau prieigą turinčios programėlės ją išlaiko."},
+      "staff": {"en": ["When staff try to connect a new app, they will see a message that they need admin approval.", "Apps they already use keep working."], "lt": ["Bandydami prijungti naują programėlę, darbuotojai matys pranešimą, kad reikia administratoriaus patvirtinimo.", "Jau naudojamos programėlės veikia toliau."]},
+      "warning": {"en": "Consider turning on the admin consent request workflow so staff can ask for approval. Undo restores the previous setting.", "lt": "Apsvarstykite galimybę įjungti administratoriaus sutikimo prašymų eigą, kad darbuotojai galėtų prašyti patvirtinimo. Atšaukus atkuriamas ankstesnis nustatymas."},
+      "sources": ["https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent", "https://learn.microsoft.com/en-us/graph/api/authorizationpolicy-update?view=graph-rest-1.0"]
+    },
+    "remove_admin_role": {
+      "title": {"en": "Remove this admin role", "lt": "Pašalinti šį administratoriaus vaidmenį"},
+      "button": {"en": "Yes, remove this admin role", "lt": "Taip, pašalinti šį administratoriaus vaidmenį"},
+      "roles": {"en": "Privileged Role Administrator, the least privileged role that Microsoft's remove-member page supports for this change.", "lt": "Privileged Role Administrator – mažiausių teisių vaidmuo, kurį šiam pakeitimui palaiko „Microsoft“ nario pašalinimo puslapis."},
+      "does": {"en": "Takes the admin role away from this person. Their account, mail and files stay as they are. Undo gives the role back.", "lt": "Atima iš šio žmogaus administratoriaus vaidmenį. Jo paskyra, laiškai ir failai lieka nepakitę. Atšaukus vaidmuo grąžinamas."},
+      "staff": {"en": ["This person can no longer change organisation settings.", "If they were taken over, also reset their password and check their sign-ins."], "lt": ["Šis žmogus nebegalės keisti organizacijos nustatymų.", "Jei jo paskyra buvo perimta, taip pat pakeiskite jo slaptažodį ir patikrinkite prisijungimus."]},
+      "warning": {"en": "Make sure at least one other admin remains.", "lt": "Įsitikinkite, kad lieka bent vienas kitas administratorius."},
+      "sources": ["https://learn.microsoft.com/en-us/graph/api/directoryrole-delete-member?view=graph-rest-1.0", "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/manage-roles-portal"]
+    },
+    "remove_google_admin": {
+      "title": {"en": "Remove super admin", "lt": "Pašalinti pagrindinio administratoriaus teises"},
+      "button": {"en": "Yes, remove super admin", "lt": "Taip, pašalinti pagrindinio administratoriaus teises"},
+      "roles": {"en": "Super admin. We have not checked whether lesser Google admin roles can do this.", "lt": "Pagrindinis administratorius. Netikrinome, ar tai gali padaryti mažesnių teisių „Google“ administratoriai."},
+      "does": {"en": "Takes super admin rights away from this person. Their account stays. Undo gives the rights back.", "lt": "Atima iš šio žmogaus pagrindinio administratoriaus teises. Paskyra lieka. Atšaukus teisės grąžinamos."},
+      "staff": {"en": ["This person can no longer change organisation settings.", "If they were taken over, also reset their password."], "lt": ["Šis žmogus nebegalės keisti organizacijos nustatymų.", "Jei jo paskyra buvo perimta, taip pat pakeiskite jo slaptažodį."]},
+      "warning": {"en": "Make sure at least one other super admin remains.", "lt": "Įsitikinkite, kad lieka bent vienas kitas pagrindinis administratorius."},
+      "sources": ["https://developers.google.com/workspace/admin/directory/reference/rest/v1/users/makeAdmin", "https://support.google.com/a/answer/172176"]
+    },
+    "revoke_google_token": {
+      "title": {"en": "Disconnect this app", "lt": "Atjungti šią programėlę"},
+      "button": {"en": "Yes, disconnect this app (cannot be undone)", "lt": "Taip, atjungti šią programėlę (atšaukti negalima)"},
+      "roles": {"en": "Google admin roles have not been researched yet.", "lt": "„Google“ administratorių vaidmenų dar netyrėme."},
+      "does": {"en": "Removes this app's access to this person's account.", "lt": "Pašalina šios programėlės prieigą prie šio žmogaus paskyros."},
+      "staff": {"en": ["The app stops working for this person until they connect it again.", "To stop people connecting it again, block it in the Admin console (API controls)."], "lt": ["Programėlė šiam žmogui neveiks, kol jis jos neprijungs iš naujo.", "Kad žmonės jos neprijungtų vėl, užblokuokite ją administravimo konsolėje (API controls)."]},
+      "warning": {"en": "This cannot be undone by this tool. Only the person can connect the app again.", "lt": "Šio veiksmo šiuo įrankiu atšaukti negalima. Programėlę iš naujo prijungti gali tik pats žmogus."},
+      "sources": ["https://developers.google.com/workspace/admin/directory/reference/rest/v1/tokens/delete", "https://support.google.com/a/answer/7281227"]
+    }
+  },
+  "guides": {
+    "clear_smtp_forwarding": {
+      "title": {"en": "Stop mailbox forwarding (Exchange admin centre)", "lt": "Sustabdyti pašto dėžutės persiuntimą (Exchange administravimo centras)"},
+      "why": {"en": "Microsoft Graph cannot change this setting. It is done in the Exchange admin centre (or with Exchange Online PowerShell).", "lt": "„Microsoft Graph“ šio nustatymo pakeisti negali. Tai daroma Exchange administravimo centre (arba per „Exchange Online PowerShell“)."},
+      "steps": {
+        "en": ["Open the Exchange admin centre (link below) and sign in as an admin.", "Go to Recipients > Mailboxes.", "Click the mailbox: {mailbox}.", "Under Mailbox > Email forwarding, click Manage email forwarding.", "Turn 'Forward all emails sent to this mailbox' OFF and click Save.", "Ask the person why it was set up. If they did not do it, reset their password."],
+        "lt": ["Atidarykite Exchange administravimo centrą (nuoroda žemiau) ir prisijunkite kaip administratorius.", "Eikite į Recipients > Mailboxes.", "Spustelėkite pašto dėžutę: {mailbox}.", "Skiltyje Mailbox > Email forwarding spustelėkite Manage email forwarding.", "Išjunkite „Forward all emails sent to this mailbox“ ir spustelėkite Save.", "Paklauskite žmogaus, kodėl tai buvo nustatyta. Jei jis to nedarė, pakeiskite jo slaptažodį."]
+      },
+      "advanced": {"en": "For IT helpers: Connect-ExchangeOnline, then Set-Mailbox -Identity {mailbox} -ForwardingSmtpAddress $null -DeliverToMailboxAndForward $false", "lt": "IT pagalbininkams: Connect-ExchangeOnline, tada Set-Mailbox -Identity {mailbox} -ForwardingSmtpAddress $null -DeliverToMailboxAndForward $false"},
+      "link": "https://admin.exchange.microsoft.com/#/mailboxes",
+      "sources": ["https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/configure-email-forwarding", "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailbox"]
+    },
+    "review_new_admin": {
+      "title": {"en": "Check a new admin (Microsoft Entra admin centre)", "lt": "Patikrinti naują administratorių (Microsoft Entra administravimo centras)"},
+      "why": {"en": "Find out who added this admin and why before deciding.", "lt": "Prieš nuspręsdami išsiaiškinkite, kas ir kodėl pridėjo šį administratorių."},
+      "steps": {
+        "en": ["Ask your other admins whether anyone made {upn} an admin on purpose.", "If yes and it is fine: come back and click 'Mark as expected'.", "If nobody knows: use 'Remove this admin role' here, then reset {upn}'s password in the admin centre.", "In the Entra admin centre, open Roles & admins > {role} > Assignments to see the full list.", "Look at the audit log soon if auditing is on (see the 'Is audit logging on?' check): the free Entra audit history goes back only 7 days."],
+        "lt": ["Paklauskite kitų administratorių, ar kas nors tyčia padarė {upn} administratoriumi.", "Jei taip ir viskas gerai: grįžkite ir spustelėkite „Pažymėti kaip laukiamą“.", "Jei niekas nežino: čia naudokite „Pašalinti šį administratoriaus vaidmenį“, tada administravimo centre pakeiskite {upn} slaptažodį.", "Entra administravimo centre atidarykite Roles & admins > {role} > Assignments ir pamatysite visą sąrašą.", "Greitai peržiūrėkite audito žurnalą, jei auditas įjungtas (žr. patikrinimą „Ar įjungtas audito žurnalas?“): nemokama „Entra“ audito istorija siekia tik 7 dienas."]
+      },
+      "link": "https://entra.microsoft.com/#view/Microsoft_AAD_IAM/AllRolesBlade",
+      "sources": ["https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/manage-roles-portal", "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"]
+    },
+    "enforce_2sv_google": {
+      "title": {"en": "Require 2-Step Verification (Google Admin console)", "lt": "Privalomas dviejų veiksmų patvirtinimas („Google“ administravimo konsolė)"},
+      "why": {"en": "There is no safe API to change this; it is set in the Admin console.", "lt": "Saugaus API šiam nustatymui pakeisti nėra; jis nustatomas administravimo konsolėje."},
+      "steps": {
+        "en": ["Open the Google Admin console (link below).", "Go to Security > Authentication > 2-step verification.", "Pick the organisational unit that {user} is in (or the top level for everyone).", "Tick 'Allow users to turn on 2-Step Verification' and set Enforcement to On (you can give people a start date).", "Click Save, and tell {user} how to enrol."],
+        "lt": ["Atidarykite „Google“ administravimo konsolę (nuoroda žemiau).", "Eikite į Security > Authentication > 2-step verification.", "Pasirinkite organizacinį padalinį, kuriam priklauso {user} (arba viršutinį lygį visiems).", "Pažymėkite „Allow users to turn on 2-Step Verification“ ir nustatykite Enforcement į On (galite nurodyti pradžios datą).", "Spustelėkite Save ir paaiškinkite {user}, kaip užsiregistruoti."]
+      },
+      "link": "https://admin.google.com/ac/security/2sv",
+      "sources": ["https://support.google.com/a/answer/9176657"]
+    },
+    "secdef_with_ca": {
+      "title": {"en": "Check for a second sign-in step in your sign-in rules (Conditional Access)", "lt": "Patikrinti antrąjį prisijungimo žingsnį prisijungimo taisyklėse (sąlyginėje prieigoje)"},
+      "why": {"en": "Your organisation uses its own sign-in rules (Conditional Access), so security defaults cannot be switched on. This tool does not read those rules yet.", "lt": "Jūsų organizacija naudoja savo prisijungimo taisykles (sąlyginę prieigą), todėl numatytųjų saugos nustatymų įjungti negalima. Šis įrankis kol kas tų taisyklių neskaito."},
+      "steps": {
+        "en": ["Open the Entra admin centre > Protection > Conditional Access.", "Check that a policy requires MFA for all users, and that it is On (not 'Report-only')."],
+        "lt": ["Atidarykite Entra administravimo centrą > Protection > Conditional Access.", "Patikrinkite, ar yra įjungta (ne „Report-only“) politika, reikalaujanti MFA visiems naudotojams."]
+      },
+      "link": "https://entra.microsoft.com/",
+      "sources": ["https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"]
+    },
+    "turn_on_audit": {
+      "title": {"en": "Turn audit logging on (Microsoft Purview)", "lt": "Įjungti audito žurnalą („Microsoft Purview“)"},
+      "why": {"en": "Without auditing, Microsoft keeps no record of who changed what in your account, so after a problem nobody can tell who did it. Microsoft says auditing is not on by default for Business Basic, Standard and Premium. Once it is on, records are kept for 180 days.", "lt": "Be audito „Microsoft“ nesaugo įrašų, kas ką pakeitė jūsų paskyroje, todėl po incidento niekas negali pasakyti, kas tai padarė. „Microsoft“ teigia, kad auditas pagal nutylėjimą neįjungtas „Business Basic“, „Standard“ ir „Premium“ planuose. Įjungus įrašai saugomi 180 dienų."},
+      "steps": {
+        "en": ["Open the Microsoft Purview portal (link below) and sign in as an admin. Your account needs the 'Audit Logs' role in Exchange Online (the Organization Management and Compliance Management role groups have it).", "Open the Audit solution card. If you do not see it, choose View all solutions, then Audit.", "If auditing is off, a banner offers 'Start recording user and admin activity'. Click it.", "Wait up to 60 minutes for it to take effect. New events can take several hours before they show up in searches."],
+        "lt": ["Atidarykite „Microsoft Purview“ portalą (nuoroda žemiau) ir prisijunkite kaip administratorius. Jūsų paskyrai reikia vaidmens „Audit Logs“ „Exchange Online“ (jį turi vaidmenų grupės „Organization Management“ ir „Compliance Management“).", "Atidarykite kortelę „Audit“. Jei jos nematote, pasirinkite „View all solutions“, tada „Audit“.", "Jei auditas išjungtas, juostoje bus siūloma „Start recording user and admin activity“. Spustelėkite ją.", "Palaukite iki 60 minučių, kol pakeitimas įsigalios. Nauji įvykiai paieškoje gali atsirasti tik po kelių valandų."]
+      },
+      "advanced": {"en": "For IT helpers (Exchange Online PowerShell): Connect-ExchangeOnline, then Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled. If it says False, run Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true", "lt": "IT pagalbininkams („Exchange Online PowerShell“): Connect-ExchangeOnline, tada Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled. Jei rodo False, paleiskite Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true"},
+      "link": "https://purview.microsoft.com/",
+      "sources": ["https://learn.microsoft.com/en-us/purview/audit-log-enable-disable?view=o365-worldwide", "https://learn.microsoft.com/en-us/purview/audit-solutions-overview"]
+    }
+  },
+  "consentScopes": {
+    "Application.ReadWrite.All": {"en": "Change or delete the apps connected to your organisation. This tool would use it only for the one app you picked.", "lt": "Keisti ar ištrinti prie jūsų organizacijos prijungtas programėles. Šis įrankis tai naudotų tik jūsų pasirinktai programėlei."},
+    "MailboxSettings.ReadWrite": {"en": "Read and change mailbox settings, such as inbox rules. This tool would use it only for the one rule you picked.", "lt": "Skaityti ir keisti pašto dėžutės nustatymus, pvz., pašto taisykles. Šis įrankis tai naudotų tik jūsų pasirinktai taisyklei."},
+    "Files.ReadWrite.All": {"en": "Read, change and delete files in OneDrive and SharePoint. This tool would use it only to remove the one sharing link you picked.", "lt": "Skaityti, keisti ir trinti failus „OneDrive“ ir „SharePoint“. Šis įrankis tai naudotų tik jūsų pasirinktai bendrinimo nuorodai pašalinti."},
+    "Policy.Read.All": {"en": "Read your organisation's security policies.", "lt": "Skaityti jūsų organizacijos saugos politikas."},
+    "Policy.ReadWrite.ConditionalAccess": {"en": "Change sign-in security policies, including security defaults.", "lt": "Keisti prisijungimo saugos politikas, įskaitant numatytuosius saugos nustatymus."},
+    "Policy.ReadWrite.Authorization": {"en": "Change your organisation's rules for what staff may do on their own, such as connecting apps.", "lt": "Keisti jūsų organizacijos taisykles, ką darbuotojai gali daryti patys, pvz., jungti programėles."},
+    "RoleManagement.ReadWrite.Directory": {"en": "Change who holds admin roles. This tool would use it only to take one role from one person.", "lt": "Keisti, kas turi administratoriaus vaidmenis. Šis įrankis tai naudotų tik vienam vaidmeniui iš vieno žmogaus atimti."},
+    "https://www.googleapis.com/auth/gmail.settings.sharing": {"en": "Change mail forwarding and delegation settings for this person.", "lt": "Keisti šio žmogaus laiškų persiuntimo ir įgaliojimų nustatymus."},
+    "https://www.googleapis.com/auth/drive": {"en": "Read, change, share and delete Drive files. This tool would use it only to remove the one public link you picked.", "lt": "Skaityti, keisti, bendrinti ir trinti „Drive“ failus. Šis įrankis tai naudotų tik jūsų pasirinktai viešai nuorodai pašalinti."},
+    "https://www.googleapis.com/auth/admin.directory.user.security": {"en": "Change people's security settings, including which apps are connected to their account.", "lt": "Keisti žmonių saugos nustatymus, įskaitant tai, kurios programėlės prijungtos prie jų paskyros."},
+    "https://www.googleapis.com/auth/admin.directory.user": {"en": "Change user accounts, including admin rights. This tool would use it only to take super admin rights from one person.", "lt": "Keisti naudotojų paskyras, įskaitant administratoriaus teises. Šis įrankis tai naudotų tik vieno žmogaus pagrindinio administratoriaus teisėms atimti."}
+  },
+  "roleGlosses": {
+    "Global Administrator": {"en": "can change everything in your account", "lt": "gali keisti viską jūsų paskyroje"},
+    "Privileged Role Administrator": {"en": "can give or take away admin roles", "lt": "gali suteikti ar atimti administratoriaus vaidmenis"},
+    "Privileged Authentication Administrator": {"en": "can reset sign-in details, including for admins", "lt": "gali iš naujo nustatyti prisijungimo duomenis, taip pat administratoriams"},
+    "Security Administrator": {"en": "can change security settings and read security reports", "lt": "gali keisti saugos nustatymus ir skaityti saugos ataskaitas"},
+    "Conditional Access Administrator": {"en": "can change the sign-in rules (Conditional Access)", "lt": "gali keisti prisijungimo taisykles (sąlyginę prieigą)"},
+    "Exchange Administrator": {"en": "can manage everyone's email settings", "lt": "gali valdyti visų pašto nustatymus"},
+    "SharePoint Administrator": {"en": "can manage SharePoint and OneDrive sharing", "lt": "gali valdyti „SharePoint“ ir „OneDrive“ bendrinimą"},
+    "User Administrator": {"en": "can create people and reset most passwords", "lt": "gali kurti žmones ir keisti daugumos slaptažodžius"},
+    "Application Administrator": {"en": "can manage the apps connected to your account", "lt": "gali valdyti prie paskyros prijungtas programėles"},
+    "Cloud Application Administrator": {"en": "can manage the apps connected to your account", "lt": "gali valdyti prie paskyros prijungtas programėles"},
+    "AI Administrator": {"en": "can manage Microsoft's AI features", "lt": "gali valdyti „Microsoft“ dirbtinio intelekto funkcijas"},
+    "Super Admin": {"en": "can change everything in your Google account", "lt": "gali keisti viską jūsų „Google“ paskyroje"}
+  },
+  "plainPermissions": {
+    "Mail.Read": {"en": "read all email", "lt": "skaityti visus laiškus"},
+    "Mail.ReadWrite": {"en": "read, change and delete email", "lt": "skaityti, keisti ir trinti laiškus"},
+    "Mail.Send": {"en": "send email as the person", "lt": "siųsti laiškus žmogaus vardu"},
+    "Files.Read.All": {"en": "read all files in OneDrive and SharePoint", "lt": "skaityti visus failus „OneDrive“ ir „SharePoint“"},
+    "Files.ReadWrite.All": {"en": "read, change and delete all files in OneDrive and SharePoint", "lt": "skaityti, keisti ir trinti visus failus „OneDrive“ ir „SharePoint“"},
+    "Sites.Read.All": {"en": "read all SharePoint sites", "lt": "skaityti visas „SharePoint“ svetaines"},
+    "offline_access": {"en": "keep access after the person closes the app", "lt": "išlaikyti prieigą, kai žmogus uždaro programėlę"},
+    "User.Read": {"en": "see the person's name and profile", "lt": "matyti žmogaus vardą ir profilį"},
+    "Contacts.Read": {"en": "read contacts", "lt": "skaityti kontaktus"},
+    "Calendars.ReadWrite": {"en": "read and change calendars", "lt": "skaityti ir keisti kalendorius"},
+    "Directory.Read.All": {"en": "read the list of people and groups in your organisation", "lt": "skaityti jūsų organizacijos žmonių ir grupių sąrašą"},
+    "Application.Read.All": {"en": "see which apps are connected to your organisation", "lt": "matyti, kurios programėlės prijungtos prie jūsų organizacijos"},
+    "Policy.Read.All": {"en": "read your organisation's security policies", "lt": "skaityti jūsų organizacijos saugos politikas"},
+    "openid": {"en": "confirm who the person is", "lt": "patvirtinti, kas žmogus yra"},
+    "https://www.googleapis.com/auth/userinfo.email": {"en": "see the email address", "lt": "matyti el. pašto adresą"},
+    "https://www.googleapis.com/auth/userinfo.profile": {"en": "see the name and profile picture", "lt": "matyti vardą ir profilio nuotrauką"},
+    "https://www.googleapis.com/auth/gmail.readonly": {"en": "read all email", "lt": "skaityti visus laiškus"},
+    "https://www.googleapis.com/auth/gmail.modify": {"en": "read, change and delete email", "lt": "skaityti, keisti ir trinti laiškus"},
+    "https://www.googleapis.com/auth/gmail.send": {"en": "send email as the person", "lt": "siųsti laiškus žmogaus vardu"},
+    "https://mail.google.com/": {"en": "full access to the mailbox, including permanent deletion", "lt": "visiška prieiga prie pašto dėžutės, įskaitant negrįžtamą trynimą"},
+    "https://www.googleapis.com/auth/gmail.settings.sharing": {"en": "set up mail forwarding and delegation", "lt": "nustatyti laiškų persiuntimą ir įgaliojimus"},
+    "https://www.googleapis.com/auth/drive": {"en": "read, change, share and delete all Drive files", "lt": "skaityti, keisti, bendrinti ir trinti visus „Drive“ failus"},
+    "https://www.googleapis.com/auth/drive.readonly": {"en": "read all Drive files", "lt": "skaityti visus „Drive“ failus"},
+    "https://www.googleapis.com/auth/drive.file": {"en": "use only the Drive files the app created or was opened with", "lt": "naudoti tik tuos „Drive“ failus, kuriuos programėlė sukūrė arba kuriuos atidarė su ja"},
+    "https://www.googleapis.com/auth/calendar": {"en": "read and change calendars", "lt": "skaityti ir keisti kalendorius"},
+    "https://www.googleapis.com/auth/calendar.readonly": {"en": "read calendars", "lt": "skaityti kalendorius"},
+    "https://www.googleapis.com/auth/contacts.readonly": {"en": "read contacts", "lt": "skaityti kontaktus"}
+  }
+}

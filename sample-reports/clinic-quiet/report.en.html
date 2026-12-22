@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App access check: Example Community Clinic (synthetic)</title>
+<style>
+:root{--fg:#1b1b1b;--muted:#4a4a4a;--bg:#fff;--line:#d0d0d0;--card:#f7f7f5;
+--crit:#8a1414;--high:#a33d00;--med:#6b5800;--low:#2f5d2f;--unk:#4b3f72;--link:#0b4f9c}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fg);
+background:var(--bg);margin:0 auto;max-width:60rem;padding:1rem 1.25rem 3rem}
+a{color:var(--link)} a:focus,summary:focus{outline:3px solid #f0b400;outline-offset:2px}
+.skip{position:absolute;left:-999px} .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+header{border-bottom:2px solid var(--fg);margin-bottom:1rem}
+h1{margin:.2rem 0;font-size:1.8rem} h2{margin-top:2rem;border-bottom:1px solid var(--line)}
+h3{margin:.2rem 0 .4rem;font-size:1.2rem}
+.tag{color:var(--muted);margin:.2rem 0 .8rem}
+.banner{background:#fff4ce;border:2px solid #8a6d00;padding:.6rem .8rem;margin:.8rem 0;font-weight:600}
+.note{color:var(--muted);font-size:.92rem}
+.warn{background:#fde8e8;border-left:6px solid var(--crit);padding:.6rem .8rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;padding:0;list-style:none}
+.summary li{background:var(--card);border:1px solid var(--line);padding:.6rem .8rem}
+.summary b{display:block;font-size:1.6rem}
+.card{border:1px solid var(--line);border-left:8px solid var(--line);background:var(--card);
+padding:.8rem 1rem;margin:1rem 0}
+.card.critical{border-left-color:var(--crit)} .card.high{border-left-color:var(--high)}
+.card.medium{border-left-color:var(--med)} .card.low{border-left-color:var(--low)}
+.card.unknown{border-left-color:var(--unk)}
+.rank{display:inline-block;background:var(--fg);color:#fff;padding:.05rem .5rem;font-weight:700;margin-right:.4rem}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:3px;color:#fff;font-size:.85rem;font-weight:700}
+.badge.critical{background:var(--crit)} .badge.high{background:var(--high)}
+.badge.medium{background:var(--med)} .badge.low{background:var(--low)} .badge.unknown{background:var(--unk)}
+.new{display:inline-block;border:1px solid var(--fg);font-size:.8rem;padding:0 .3rem;margin-left:.3rem}
+.perm{border-top:1px dashed var(--line);padding:.5rem 0}
+code{background:#ececec;padding:0 .25rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:#ececec}
+ol.steps li{margin:.25rem 0}
+.status-pass{color:var(--low);font-weight:700} .status-fail{color:var(--crit);font-weight:700}
+.status-missing{color:var(--muted);font-weight:700}
+footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.6rem;color:var(--muted);font-size:.9rem}
+@media print{.skip{display:none} a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#do-first">Skip to “Do this first”</a>
+<header>
+<h1>App access check</h1>
+<p class="tag">Which apps can reach your organisation&#x27;s email and files, and what changed since the last check.</p>
+<p><a href="report.lt.html" hreflang="lt" lang="lt">Lietuviškai</a></p>
+</header><main>
+<p class="banner" role="note">Synthetic test data. This report uses a made-up organisation. No real Microsoft 365 tenant was contacted.</p>
+<p class="note">The Lithuanian texts are drafts that still need review by a native speaker.</p>
+<p><b>Organisation:</b> Example Community Clinic (synthetic)<br><b>Report made:</b> 2026-12-06 21:31</p>
+<p class="banner" role="note">This kit only reads policy and settings. It changes nothing.</p>
+<h2 id="gap">Changes since the previous check, 1 day ago</h2>
+<p>Previous snapshot: 2026-12-04 09:00. Latest snapshot: 2026-12-05 09:00. Times are Europe/Vilnius.</p>
+<h2 id="consent">Can staff connect apps on their own?</h2>
+<p>These settings decide who can let apps in. The checks are derived from CISA ScubaGear (public domain). This kit only reads them; it does not change them.</p>
+<table><thead><tr><th scope="col">Status</th><th scope="col">Consent settings</th></tr></thead><tbody>
+<tr><td class="status-pass">OK</td><td><b>Only admins can register new apps</b><p>Only admins can register new apps.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad51v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.1v1.</a></p></td></tr>
+<tr><td class="status-pass">OK</td><td><b>Staff cannot approve any app on their own</b><p>Staff can&#x27;t approve risky apps on their own. They either can&#x27;t approve apps at all, or only low-risk permissions for apps from verified publishers.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad52v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.2v1.</a></p></td></tr>
+<tr><td class="status-pass">OK</td><td><b>Staff can ask an admin to approve an app</b><p>Staff can send a request, and named reviewers decide.</p><p class="note"><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad53v1" rel="noopener noreferrer">Derived from CISA ScubaGear policy MS.AAD.5.3v1.</a></p></td></tr>
+</tbody></table>
+<h2>Summary</h2><ul class="summary"><li><b>0</b>New or widened risky access</li><li><b>0</b>Other changes</li><li><b>5</b>Apps with access now</li><li><b>0</b>Consent settings to fix</li></ul>
+<h2 id="do-first">Do this first</h2>
+<p><b>Nothing changed since the previous snapshot.</b></p>
+<h2 id="inventory">All apps with access now</h2><table><thead><tr><th scope="col">App</th><th scope="col">Publisher</th><th scope="col">Permissions</th><th scope="col">Highest risk</th></tr></thead><tbody>
+<tr><td>Donor CRM Connector (fictional)</td><td>Publisher verified by Microsoft: Donor CRM Co (fictional)</td><td><code>Sites.Read.All</code> <span class="badge high">High</span> <span class="note">The app itself, with nobody signed in</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>InboxPilot AI Assistant (fictional)</td><td>Publisher not verified by Microsoft</td><td><code>Files.ReadWrite.All</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>Mail.ReadWrite</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>NewsletterSync (fictional)</td><td>Publisher not verified by Microsoft</td><td><code>Mail.Send</code> <span class="badge high">High</span> <span class="note">People who approved it: 1</span><br><code>Contacts.Read</code> <span class="badge medium">Medium</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge high">High</span></td></tr>
+<tr><td>Microsoft Graph Command Line Tools</td><td>Made by Microsoft<br><span class="note">Microsoft admin or developer tool. Ask your IT helper first before changing access.</span></td><td><code>Directory.Read.All</code> <span class="badge medium">Medium</span> <span class="note">People who approved it: 1</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">People who approved it: 1</span></td><td><span class="badge medium">Medium</span></td></tr>
+<tr><td>RotaPlanner (fictional)</td><td>Publisher verified by Microsoft: RotaPlanner Ltd (fictional)</td><td><code>Calendars.ReadWrite</code> <span class="badge medium">Medium</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span><br><code>User.Read</code> <span class="badge low">Low</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span><br><code>offline_access</code> <span class="badge low">Low</span> <span class="note">Everyone in the organisation (an admin approved it for all)</span></td><td><span class="badge medium">Medium</span></td></tr>
+</tbody></table>
+</main><footer><p>Read-only. This report was made on your own computer from saved snapshots. Nothing was sent anywhere.</p><p>This is a prototype. It explains app access; it is not a full security audit.</p><p>Code: Apache-2.0. Permission catalogue and texts: CC BY 4.0. <a href="https://learn.microsoft.com/en-us/graph/permissions-reference" rel="noopener noreferrer">Microsoft Graph permissions reference</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md" rel="noopener noreferrer">CISA ScubaGear</a></p></footer>
+</body>
+</html>

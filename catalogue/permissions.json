@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "attribution": "Open App Access Catalogue contributors",
+  "basis": {
+    "en": "Explanations are written in our own words. The technical facts (permission names, IDs, whether admin consent is required) come from Microsoft's Graph permissions reference, which we link to instead of copying its text.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "checked": "2026-12-06"
+  },
+  "riskLevels": {
+    "critical": {"en": "Organisation-wide access to mail or files, without anyone signed in.", "lt": "Prieiga prie visos organizacijos pašto ar failų, net kai niekas neprisijungęs."},
+    "high": {"en": "Can read, change or send someone's mail or files.", "lt": "Gali skaityti, keisti ar siųsti žmogaus laiškus ar failus."},
+    "medium": {"en": "Can see or change less sensitive data such as contacts, calendars or the directory.", "lt": "Gali matyti ar keisti mažiau jautrius duomenis: kontaktus, kalendorius ar katalogą."},
+    "low": {"en": "Basic sign-in or a helper permission that adds little access on its own.", "lt": "Paprastas prisijungimas arba pagalbinis leidimas, kuris pats savaime suteikia mažai prieigos."}
+  },
+  "permissions": [
+    {
+      "name": "Mail.Read",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "mail",
+      "ids": {"delegated": "570282fd-fa5c-430d-a7fd-fc8dc98a9dca", "application": "810c84a8-4a9e-49e6-bf7d-12d183f40d01"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "high", "application": "critical"},
+      "explain": {
+        "en": {
+          "delegated": "Can open and read every email in the mailbox of each person who approved it, including old messages and attachments. It cannot send or delete mail.",
+          "application": "Can read every email in every mailbox in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali atidaryti ir skaityti visus kiekvieno ją patvirtinusio žmogaus pašto dėžutės laiškus, įskaitant senus laiškus ir priedus. Negali siųsti ar trinti laiškų.",
+          "application": "Gali skaityti visus laiškus visose jūsų organizacijos pašto dėžutėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Email holds password-reset links, invoices and personal details of patients, donors or members. Whoever controls this app can read all of it.",
+        "lt": "Pašte yra slaptažodžių atkūrimo nuorodų, sąskaitų ir asmeninių pacientų, rėmėjų ar narių duomenų. Kas valdo šią programėlę, gali visa tai perskaityti."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailread"
+    },
+    {
+      "name": "Mail.ReadWrite",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "mail",
+      "ids": {"delegated": "024d486e-b451-40bb-833d-3e66d98c5c73", "application": "e2a3a72e-5f79-4c64-b1b1-878b674786c9"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "high", "application": "critical"},
+      "explain": {
+        "en": {
+          "delegated": "Can read, write, change, move and delete email in the mailbox of each person who approved it. This permission alone does not send mail, but it can create drafts and quietly hide or delete messages.",
+          "application": "Can read, change and delete email in every mailbox in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali skaityti, rašyti, keisti, perkelti ir trinti laiškus kiekvieno ją patvirtinusio žmogaus pašto dėžutėje. Vien šis leidimas laiškų nesiunčia, bet gali kurti juodraščius ir tyliai slėpti ar trinti laiškus.",
+          "application": "Gali skaityti, keisti ir trinti laiškus visose jūsų organizacijos pašto dėžutėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "An attacker with this access can read everything and delete the warning emails you would otherwise see, such as security alerts or replies to fraud.",
+        "lt": "Užpuolikas su tokia prieiga gali viską perskaityti ir ištrinti įspėjamuosius laiškus, kuriuos kitaip pamatytumėte, pvz., saugumo pranešimus ar atsakymus į sukčiavimą."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite"
+    },
+    {
+      "name": "Mail.Send",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "mail",
+      "ids": {"delegated": "e383f46e-2787-4529-855e-0e479a3ffac0", "application": "b633e1c5-b582-4048-a93e-9f11b44c7e96"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "high", "application": "critical"},
+      "explain": {
+        "en": {
+          "delegated": "Can send email that comes from the real address of the person who approved it.",
+          "application": "Can send email as anyone in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali siųsti laiškus iš tikrojo ją patvirtinusio žmogaus adreso.",
+          "application": "Gali siųsti laiškus bet kurio jūsų organizacijos žmogaus vardu, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Mail sent this way comes from your genuine address, so people trust it. It is a common route for phishing and fake-invoice fraud against your contacts.",
+        "lt": "Taip išsiųsti laiškai ateina iš jūsų tikro adreso, todėl žmonės jais pasitiki. Tai dažnas būdas siuntinėti apgaulingus laiškus ir netikras sąskaitas jūsų kontaktams."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailsend"
+    },
+    {
+      "name": "Files.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "files",
+      "ids": {"delegated": "df85f4d6-205c-4ac5-a5ea-6bf408dba283", "application": "01d4889c-1287-42c6-ac1f-5d1e02578ef6"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "high", "application": "critical"},
+      "explain": {
+        "en": {
+          "delegated": "Can read every file the approving person can open in OneDrive, SharePoint and Teams, including files other people shared with them.",
+          "application": "Can read every file on every OneDrive and SharePoint site in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali skaityti visus failus, kuriuos patvirtinęs žmogus gali atidaryti „OneDrive“, „SharePoint“ ir „Teams“, įskaitant kitų su juo bendrintus failus.",
+          "application": "Gali skaityti visus failus visose jūsų organizacijos „OneDrive“ ir „SharePoint“ svetainėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Shared folders often hold the most sensitive documents: patient lists, staff records, finance spreadsheets.",
+        "lt": "Bendruose aplankuose dažnai laikomi jautriausi dokumentai: pacientų sąrašai, darbuotojų duomenys, finansų lentelės."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadall"
+    },
+    {
+      "name": "Files.ReadWrite.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "files",
+      "ids": {"delegated": "863451e7-0667-486c-a5d6-d135439485f0", "application": "75359482-378d-4052-8f01-80520e7db3cd"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "high", "application": "critical"},
+      "explain": {
+        "en": {
+          "delegated": "Can read, change, upload and delete every file the approving person can reach in OneDrive, SharePoint and Teams.",
+          "application": "Can read, change and delete every file on every OneDrive and SharePoint site in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali skaityti, keisti, įkelti ir trinti visus failus, kuriuos patvirtinęs žmogus pasiekia „OneDrive“, „SharePoint“ ir „Teams“.",
+          "application": "Gali skaityti, keisti ir trinti visus failus visose jūsų organizacijos „OneDrive“ ir „SharePoint“ svetainėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Besides reading documents, this access can overwrite or delete them, which is how data is destroyed or held to ransom.",
+        "lt": "Be dokumentų skaitymo, ši prieiga leidžia juos perrašyti ar ištrinti. Taip duomenys sunaikinami arba užšifruojami išpirkai."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#filesreadwriteall"
+    },
+    {
+      "name": "Sites.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "files",
+      "ids": {"delegated": "205e70e5-aba6-4c52-a976-6d2d46c48043", "application": "332a536c-c7ef-4017-ab91-336970924f0d"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "medium", "application": "high"},
+      "explain": {
+        "en": {
+          "delegated": "Can read documents and lists on the SharePoint sites the approving person can open.",
+          "application": "Can read documents and lists on every SharePoint site in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali skaityti dokumentus ir sąrašus tose „SharePoint“ svetainėse, kurias patvirtinęs žmogus gali atidaryti.",
+          "application": "Gali skaityti dokumentus ir sąrašus visose jūsų organizacijos „SharePoint“ svetainėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Team sites often hold shared documents and lists that nobody remembers are there.",
+        "lt": "Komandų svetainėse dažnai yra bendrų dokumentų ir sąrašų, apie kuriuos niekas nebeprisimena."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#sitesreadall"
+    },
+    {
+      "name": "offline_access",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "session",
+      "ids": {"delegated": "7427e0e9-2fba-42fe-b0c0-848c9e6a8182"},
+      "adminConsentRequired": {"delegated": false},
+      "risk": {"delegated": "low"},
+      "explain": {
+        "en": {
+          "delegated": "Lets the app keep working when the person is not using it, by quietly renewing its access in the background. It gives no extra access by itself, but it makes the other permissions last."
+        },
+        "lt": {
+          "delegated": "Leidžia programėlei veikti ir tada, kai žmogus ja nesinaudoja, fone tyliai atnaujinant prieigą. Pats savaime papildomos prieigos nesuteikia, bet kiti leidimai išlieka ilgai."
+        }
+      },
+      "whyItMatters": {
+        "en": "Together with mail or file permissions, this is what lets an app keep reading data for months after a single click.",
+        "lt": "Kartu su pašto ar failų leidimais būtent tai leidžia programėlei skaityti duomenis mėnesius po vieno paspaudimo."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#offline_access"
+    },
+    {
+      "name": "User.Read",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "identity",
+      "ids": {"delegated": "e1fe6dd8-ba31-4d61-89e7-88639da4683d"},
+      "adminConsentRequired": {"delegated": false},
+      "risk": {"delegated": "low"},
+      "explain": {
+        "en": {
+          "delegated": "Lets the person sign in to the app with their work account, and lets the app see their basic profile (such as name and email address) and basic details about your organisation."
+        },
+        "lt": {
+          "delegated": "Leidžia žmogui prisijungti prie programėlės darbo paskyra, o programėlei matyti jo pagrindinį profilį (pvz., vardą ir el. pašto adresą) ir pagrindinę informaciją apie jūsų organizaciją."
+        }
+      },
+      "whyItMatters": {
+        "en": "Low risk by itself. Worth a look only if you don't recognise the app at all.",
+        "lt": "Pats savaime mažai rizikingas. Verta pažiūrėti tik tada, jei programėlės visai neatpažįstate."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#userread"
+    },
+    {
+      "name": "Contacts.Read",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "contacts",
+      "ids": {"delegated": "ff74d97f-43af-4b68-9f2a-b77ee6968c5d", "application": "089fe4d0-434a-44c5-8827-41ba8a0b17f5"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "medium", "application": "high"},
+      "explain": {
+        "en": {
+          "delegated": "Can read the approving person's saved contacts: names, email addresses, phone numbers and notes.",
+          "application": "Can read the saved contacts in every mailbox in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali skaityti patvirtinusio žmogaus išsaugotus kontaktus: vardus, el. pašto adresus, telefonų numerius ir pastabas.",
+          "application": "Gali skaityti išsaugotus kontaktus visose jūsų organizacijos pašto dėžutėse, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Contact lists show who you work with, which makes targeted phishing against them easier.",
+        "lt": "Kontaktų sąrašai parodo, su kuo dirbate, todėl lengviau juos apgauti tiksliniais apgaulingais laiškais."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#contactsread"
+    },
+    {
+      "name": "Calendars.ReadWrite",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "calendar",
+      "ids": {"delegated": "1ec239c2-d7c9-4623-a91a-a9775856bb36", "application": "ef54d2bf-783f-4e0f-bca1-3210c0444d99"},
+      "adminConsentRequired": {"delegated": false, "application": true},
+      "risk": {"delegated": "medium", "application": "high"},
+      "explain": {
+        "en": {
+          "delegated": "Can see, add, change and delete events in the approving person's calendars.",
+          "application": "Can see, add, change and delete events in every calendar in your organisation, even when nobody is signed in."
+        },
+        "lt": {
+          "delegated": "Gali matyti, pridėti, keisti ir trinti įvykius patvirtinusio žmogaus kalendoriuose.",
+          "application": "Gali matyti, pridėti, keisti ir trinti įvykius visuose jūsų organizacijos kalendoriuose, net kai niekas neprisijungęs."
+        }
+      },
+      "whyItMatters": {
+        "en": "Calendars reveal who meets whom and when, and appointment titles can include personal details.",
+        "lt": "Kalendoriai atskleidžia, kas su kuo ir kada susitinka, o susitikimų pavadinimuose gali būti asmeninių duomenų."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsreadwrite"
+    },
+    {
+      "name": "Directory.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "directory",
+      "ids": {"delegated": "06da0dbc-49e2-44d2-8312-53f166ab848a", "application": "7ab1d382-f21e-4acd-a863-ba3e13f7da61"},
+      "adminConsentRequired": {"delegated": true, "application": true},
+      "risk": {"delegated": "medium", "application": "medium"},
+      "explain": {
+        "en": {
+          "delegated": "Can read your organisation's directory on behalf of the signed-in person: users, groups, apps and how they are set up. It cannot change anything.",
+          "application": "Can read your organisation's directory (users, groups, apps) even when nobody is signed in. It cannot change anything."
+        },
+        "lt": {
+          "delegated": "Prisijungusio žmogaus vardu gali skaityti jūsų organizacijos katalogą: naudotojus, grupes, programėles ir jų nustatymus. Nieko keisti negali.",
+          "application": "Gali skaityti jūsų organizacijos katalogą (naudotojus, grupes, programėles), net kai niekas neprisijungęs. Nieko keisti negali."
+        }
+      },
+      "whyItMatters": {
+        "en": "A full staff list helps attackers plan phishing. This tool itself asks for this permission (read-only) so it can list your apps.",
+        "lt": "Visas darbuotojų sąrašas padeda užpuolikams planuoti apgaulingus laiškus. Ši priemonė pati prašo šio leidimo (tik skaitymui), kad galėtų išvardyti jūsų programėles."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#directoryreadall"
+    },
+    {
+      "name": "Application.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "directory",
+      "ids": {"delegated": "c79f8feb-a9db-4090-85f9-90d820caa0eb", "application": "9a5d68dd-52b0-4cc2-bd40-abcf44ac3a30"},
+      "adminConsentRequired": {"delegated": true, "application": true},
+      "risk": {"delegated": "low", "application": "medium"},
+      "explain": {
+        "en": {
+          "delegated": "Can read the list of apps registered or connected in your organisation and their settings, on behalf of the signed-in person. It cannot change anything.",
+          "application": "Can read the list of apps in your organisation and their settings, even when nobody is signed in. It cannot change anything."
+        },
+        "lt": {
+          "delegated": "Prisijungusio žmogaus vardu gali skaityti jūsų organizacijoje užregistruotų ar prijungtų programėlių sąrašą ir jų nustatymus. Nieko keisti negali.",
+          "application": "Gali skaityti jūsų organizacijos programėlių sąrašą ir jų nustatymus, net kai niekas neprisijungęs. Nieko keisti negali."
+        }
+      },
+      "whyItMatters": {
+        "en": "Mostly used by admin and inventory tools, including this one.",
+        "lt": "Dažniausiai naudoja administravimo ir apskaitos priemonės, įskaitant šią."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#applicationreadall"
+    },
+    {
+      "name": "Policy.Read.All",
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "category": "directory",
+      "ids": {
+        "delegated": "572fea84-0151-49b2-9301-11cb16974376",
+        "application": "246dd0d5-5bd0-4def-940b-0421030a5b68"
+      },
+      "adminConsentRequired": {
+        "delegated": true,
+        "application": true
+      },
+      "risk": {
+        "delegated": "low",
+        "application": "medium"
+      },
+      "explain": {
+        "en": {
+          "delegated": "Can read your organisation's policy settings (for example, who may let apps in) on behalf of the signed-in person. It cannot change those settings.",
+          "application": "Can read your organisation's policy settings even when nobody is signed in. It cannot change those settings."
+        },
+        "lt": {
+          "delegated": "Prisijungusio žmogaus vardu gali skaityti jūsų organizacijos politikos nustatymus (pvz., kas gali įsileisti programėles). Šių nustatymų keisti negali.",
+          "application": "Gali skaityti jūsų organizacijos politikos nustatymus, net kai niekas neprisijungęs. Šių nustatymų keisti negali."
+        }
+      },
+      "whyItMatters": {
+        "en": "Mostly used by inventory and audit tools, including this one, so they can check who is allowed to approve apps. It does not let the tool change any setting.",
+        "lt": "Dažniausiai naudoja apskaitos ir audito priemonės, įskaitant šią, kad patikrintų, kas gali tvirtinti programėles. Šis leidimas neduoda teisės keisti nustatymų."
+      },
+      "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference#policyreadall"
+    }
+  ]
+}

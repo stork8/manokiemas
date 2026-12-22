@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "derivedFrom": {
+    "name": "CISA ScubaGear, Microsoft Entra ID baseline, section 5 (Application Registration and Consent)",
+    "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md",
+    "licence": "CC0 1.0 (public domain), per https://github.com/cisagov/ScubaGear/blob/main/LICENSE",
+    "checked": "2026-12-06",
+    "note": "Only the policy choices are taken from ScubaGear. The wording is our own, rewritten for non-specialists. ScubaGear's baselines are written for US federal agencies."
+  },
+  "checks": [
+    {
+      "id": "consent.users-cannot-register-apps",
+      "scubaPolicy": "MS.AAD.5.1v1",
+      "scubaUrl": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad51v1",
+      "graphSource": "GET /v1.0/policies/authorizationPolicy",
+      "rule": "allowedToCreateApps_is_false",
+      "title": {
+        "en": "Only admins can register new apps",
+        "lt": "Naujas programėles registruoti gali tik administratoriai"
+      },
+      "explainFail": {
+        "en": "Any staff member can register a new app in your organisation. A small organisation rarely needs this, and it makes it easier to slip in a harmful app.",
+        "lt": "Bet kuris darbuotojas gali užregistruoti naują programėlę jūsų organizacijoje. Mažai organizacijai to retai reikia, o kenksmingą programėlę įsiūlyti tampa lengviau."
+      },
+      "explainPass": {
+        "en": "Only admins can register new apps.",
+        "lt": "Naujas programėles registruoti gali tik administratoriai."
+      },
+      "fix": {
+        "en": "Entra admin centre > Entra ID > Users > User settings: set “Users can register applications” to No, then Save.",
+        "lt": "„Entra“ administravimo centras > Entra ID > Users > User settings: nustatykite „Users can register applications“ į No ir spauskite Save."
+      }
+    },
+    {
+      "id": "consent.user-consent-restricted",
+      "scubaPolicy": "MS.AAD.5.2v1",
+      "scubaUrl": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad52v1",
+      "graphSource": "GET /v1.0/policies/authorizationPolicy",
+      "rule": "user_consent_not_legacy",
+      "title": {
+        "en": "Staff cannot approve any app on their own",
+        "lt": "Darbuotojai negali patys patvirtinti bet kokios programėlės"
+      },
+      "explainFail": {
+        "en": "Any staff member can let any app read their mail and files with one click on an approval screen. This is how most unwanted apps get in, including the phishing “approve this app” trick.",
+        "lt": "Bet kuris darbuotojas vienu paspaudimu patvirtinimo lange gali leisti bet kuriai programėlei skaityti jo laiškus ir failus. Taip patenka dauguma nepageidaujamų programėlių, įskaitant apgaulingą „patvirtinkite šią programėlę“ triuką."
+      },
+      "explainPass": {
+        "en": "Staff can't approve risky apps on their own. They either can't approve apps at all, or only low-risk permissions for apps from verified publishers.",
+        "lt": "Darbuotojai negali patys patvirtinti rizikingų programėlių: arba visai negali tvirtinti programėlių, arba tik mažos rizikos leidimus patvirtintų leidėjų programėlėms."
+      },
+      "fix": {
+        "en": "Entra admin centre > Entra ID > Enterprise apps > Consent and permissions > User consent settings: choose “Do not allow user consent”, or “Allow user consent for apps from verified publishers, for selected permissions”. Save.",
+        "lt": "„Entra“ administravimo centras > Entra ID > Enterprise apps > Consent and permissions > User consent settings: pasirinkite „Do not allow user consent“ arba „Allow user consent for apps from verified publishers, for selected permissions“. Spauskite Save."
+      }
+    },
+    {
+      "id": "consent.admin-consent-workflow",
+      "scubaPolicy": "MS.AAD.5.3v1",
+      "scubaUrl": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md#msaad53v1",
+      "graphSource": "GET /v1.0/policies/adminConsentRequestPolicy",
+      "rule": "admin_consent_workflow_enabled",
+      "title": {
+        "en": "Staff can ask an admin to approve an app",
+        "lt": "Darbuotojai gali paprašyti administratoriaus patvirtinti programėlę"
+      },
+      "explainFail": {
+        "en": "There is no way for staff to request an app. Once you stop staff approving apps themselves, turn this on so they can still ask, and someone you trust reviews each request.",
+        "lt": "Darbuotojai neturi būdo paprašyti programėlės. Uždraudę darbuotojams patiems tvirtinti programėles, įjunkite šią funkciją: jie vis tiek galės paprašyti, o kiekvieną prašymą peržiūrės patikimas žmogus."
+      },
+      "explainPass": {
+        "en": "Staff can send a request, and named reviewers decide.",
+        "lt": "Darbuotojai gali pateikti prašymą, o sprendžia paskirti peržiūrėtojai."
+      },
+      "fix": {
+        "en": "Entra admin centre > Entra ID > Enterprise apps > Consent and permissions > Admin consent settings: set “Users can request admin consent to apps they are unable to consent to” to Yes, add reviewers, then Save.",
+        "lt": "„Entra“ administravimo centras > Entra ID > Enterprise apps > Consent and permissions > Admin consent settings: nustatykite „Users can request admin consent to apps they are unable to consent to“ į Yes, pridėkite peržiūrėtojus ir spauskite Save."
+      }
+    }
+  ]
+}

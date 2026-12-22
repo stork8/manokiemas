@@ -1,0 +1,16 @@
+appwatch prototype
+Copyright 2026 the appwatch contributors
+
+Code (appwatch/, tests/, fixtures/make_fixtures.py) is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+The catalogue (catalogue/) and written content (locales/, docs/, README) are
+licensed under Creative Commons Attribution 4.0 International (see
+catalogue/LICENSE).
+
+Third-party sources:
+- Permission explanations are our own words, based on the Microsoft Graph
+  permissions reference (https://learn.microsoft.com/en-us/graph/permissions-reference).
+  No Microsoft text is copied. Permission names and IDs are factual identifiers.
+- The tenant consent-settings checks follow policy choices from CISA ScubaGear
+  (https://github.com/cisagov/ScubaGear), released under CC0 1.0 (public domain).

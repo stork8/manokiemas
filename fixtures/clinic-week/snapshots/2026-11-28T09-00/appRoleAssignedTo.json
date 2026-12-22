@@ -1,0 +1,16 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#servicePrincipals('82ca708c-5f27-4273-b438-37fe5d30cebd')/appRoleAssignedTo",
+  "value": [
+    {
+      "id": "Ao5xJ3mR1kWnV7qs_SYNTHETIC_donor_sites",
+      "deletedDateTime": null,
+      "appRoleId": "332a536c-c7ef-4017-ab91-336970924f0d",
+      "createdDateTime": "2025-02-14T09:30:00Z",
+      "principalDisplayName": "Donor CRM Connector (fictional)",
+      "principalId": "f8f79a87-f775-44b4-a397-58c98f51b0f8",
+      "principalType": "ServicePrincipal",
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "82ca708c-5f27-4273-b438-37fe5d30cebd"
+    }
+  ]
+}

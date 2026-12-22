@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC test data for a fictional organisation. Not from a real tenant.",
+  "scenario": "Baseline snapshot.",
+  "tenantId": "2caedae7-ae0d-488f-9e25-fe859c340bf4",
+  "tenantDisplayName": "Example Community Clinic (synthetic)",
+  "primaryDomain": "clinic.example.org",
+  "capturedAt": "2026-11-28T09:00:00+02:00",
+  "source": "recorded-fixture",
+  "toolVersion": "0.1.0"
+}

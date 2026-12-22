@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Generated reports (rebuild with the commands in README). sample-reports/ is committed.
+reports/
+demo-state/

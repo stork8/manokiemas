@@ -1,0 +1,45 @@
+{
+  "note": "Wrapper: Drive files with their permissions lists.",
+  "value": [
+    {
+      "kind": "drive#file",
+      "id": "1SYNTHETICfileMembers",
+      "name": "Members and phone numbers.xlsx",
+      "owners": [
+        {
+          "emailAddress": "treasurer@choir.example.org"
+        }
+      ],
+      "webViewLink": "https://docs.google.example/d/1SYNTHETICfileMembers/view",
+      "permissions": [
+        {
+          "kind": "drive#permission",
+          "id": "perm-owner-1SYNTHETICfileMembers",
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "treasurer@choir.example.org"
+        }
+      ]
+    },
+    {
+      "kind": "drive#file",
+      "id": "1SYNTHETICfileScores",
+      "name": "Christmas concert scores.pdf",
+      "owners": [
+        {
+          "emailAddress": "music@choir.example.org"
+        }
+      ],
+      "webViewLink": "https://docs.google.example/d/1SYNTHETICfileScores/view",
+      "permissions": [
+        {
+          "kind": "drive#permission",
+          "id": "perm-owner-1SYNTHETICfileScores",
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "music@choir.example.org"
+        }
+      ]
+    }
+  ]
+}

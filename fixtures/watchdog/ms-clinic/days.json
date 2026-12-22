@@ -1,0 +1,414 @@
+{
+  "synthetic": true,
+  "timezone": "Europe/Vilnius",
+  "checkTime": "09:00",
+  "demoStartsAfter": "2026-12-06",
+  "days": [
+    {
+      "date": "2026-11-30",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "First check: the watchdog saves today's settings as the starting point.",
+        "lt": "Pirmas patikrinimas: šiandienos nustatymai išsaugomi kaip atskaitos taškas."
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "Nothing changed.",
+        "lt": "Niekas nepasikeitė."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "append",
+          "file": "messageRules.json",
+          "path": [
+            "value",
+            {
+              "userId": "06b16cc8-2d07-4445-b74a-e493cbe78603"
+            },
+            "rules"
+          ],
+          "value": {
+            "id": "AQAAAJ5dZqA=SYN3",
+            "displayName": "Send everything to my backup",
+            "sequence": 2,
+            "isEnabled": true,
+            "hasError": false,
+            "isReadOnly": false,
+            "conditions": {},
+            "actions": {
+              "stopProcessingRules": false,
+              "redirectTo": [
+                {
+                  "emailAddress": {
+                    "name": "reception.backup@mailbox.example.net",
+                    "address": "reception.backup@mailbox.example.net"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "Reception made an inbox rule that sends all mail to an outside address.",
+        "lt": "Registratūra sukūrė pašto taisyklę, kuri visus laiškus siunčia išorės adresu."
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "machineOn": false,
+      "events": [
+        {
+          "op": "append",
+          "file": "servicePrincipals.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "id": "3d823e8d-7926-4ada-ba96-adaf477b1888",
+            "accountEnabled": true,
+            "appDisplayName": "InboxPilot AI Assistant (fictional)",
+            "appId": "ea73a628-4a88-4290-9bb0-e09e1f31dd9f",
+            "appOwnerOrganizationId": "09a1ddd7-3533-40fd-9dc4-031efa15e100",
+            "displayName": "InboxPilot AI Assistant (fictional)",
+            "publisherName": "InboxPilot (fictional)",
+            "servicePrincipalType": "Application",
+            "signInAudience": "AzureADMultipleOrgs",
+            "tags": [
+              "WindowsAzureActiveDirectoryIntegratedApp"
+            ],
+            "verifiedPublisher": {
+              "displayName": null,
+              "verifiedPublisherId": null,
+              "addedDateTime": null
+            },
+            "appRoles": [],
+            "oauth2PermissionScopes": []
+          }
+        },
+        {
+          "op": "append",
+          "file": "oauth2PermissionGrants.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "clientId": "3d823e8d-7926-4ada-ba96-adaf477b1888",
+            "consentType": "Principal",
+            "id": "Wm2cQ8rT6yHa4Jb0_SYNTHETIC_inbox_recep",
+            "principalId": "06b16cc8-2d07-4445-b74a-e493cbe78603",
+            "resourceId": "82ca708c-5f27-4273-b438-37fe5d30cebd",
+            "scope": "User.Read offline_access Mail.ReadWrite Mail.Send"
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "Computer off. Reception connected an AI email assistant from an unverified publisher.",
+        "lt": "Kompiuteris išjungtas. Registratūra prijungė DI pašto asistentą iš nepatvirtinto leidėjo."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "machineOn": false,
+      "events": [
+        {
+          "op": "append",
+          "file": "directoryRoles.json",
+          "path": [
+            "value",
+            {
+              "roleTemplateId": "62e90394-69f5-4237-9190-012177145e10"
+            },
+            "members"
+          ],
+          "value": {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "5b0f3c1e-7a8d-4f2b-9c6e-1d2a3b4c5d6e",
+            "displayName": "Weekend volunteer (fictional)",
+            "userPrincipalName": "volunteer@clinic.example.org"
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "Computer off. A weekend volunteer was made a Global Administrator.",
+        "lt": "Kompiuteris išjungtas. Savaitgalio savanoris tapo visuotiniu administratoriumi."
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "Check runs again after two days off and catches up.",
+        "lt": "Patikrinimas vėl veikia po dviejų dienų pertraukos ir pasiveja."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "set",
+          "file": "securityDefaults.json",
+          "path": [
+            "isEnabled"
+          ],
+          "value": false
+        },
+        {
+          "op": "set",
+          "file": "mailboxForwarding.json",
+          "path": [
+            "value",
+            {
+              "UserPrincipalName": "coordinator@clinic.example.org"
+            },
+            "ForwardingSmtpAddress"
+          ],
+          "value": "smtp:coordinator.home@personal.example.com"
+        },
+        {
+          "op": "set",
+          "file": "mailboxForwarding.json",
+          "path": [
+            "value",
+            {
+              "UserPrincipalName": "coordinator@clinic.example.org"
+            },
+            "DeliverToMailboxAndForward"
+          ],
+          "value": true
+        },
+        {
+          "op": "append",
+          "file": "sharedItems.json",
+          "path": [
+            "value",
+            {
+              "itemId": "01SYNTHETICITEM0001"
+            },
+            "permissions"
+          ],
+          "value": {
+            "id": "aTowIy5mfG1lbWJlcnNoaXA",
+            "roles": [
+              "read"
+            ],
+            "hasPassword": false,
+            "expirationDateTime": null,
+            "link": {
+              "scope": "anonymous",
+              "type": "view",
+              "webUrl": "https://clinic-my.sharepoint.example/:x:/g/SYNTHETIC-aTowIy5mfG1lbWJlcnNoaXA"
+            }
+          }
+        },
+        {
+          "op": "append",
+          "file": "sharedItems.json",
+          "path": [
+            "value",
+            {
+              "itemId": "01SYNTHETICITEM0002"
+            },
+            "permissions"
+          ],
+          "value": {
+            "id": "bTowIy5mfG1lbWJlcnNoaXB",
+            "roles": [
+              "write"
+            ],
+            "hasPassword": false,
+            "expirationDateTime": null,
+            "link": {
+              "scope": "anonymous",
+              "type": "edit",
+              "webUrl": "https://clinic-my.sharepoint.example/:x:/g/SYNTHETIC-bTowIy5mfG1lbWJlcnNoaXB"
+            }
+          }
+        },
+        {
+          "op": "append",
+          "file": "serviceAnnouncementMessages.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "id": "MC1152323",
+            "title": "Microsoft 365 Copilot Apps installation on devices with Microsoft 365 Apps",
+            "startDateTime": "2025-09-12T00:00:00Z",
+            "lastModifiedDateTime": "2025-09-12T00:00:00Z",
+            "category": "planForChange",
+            "severity": "normal",
+            "isMajorChange": true,
+            "services": [
+              "Microsoft 365 apps",
+              "Microsoft 365 Copilot Chat"
+            ],
+            "tags": [],
+            "body": {
+              "contentType": "html",
+              "content": "(body omitted in synthetic fixture)"
+            }
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "Security defaults were switched off; the coordinator's mailbox forwards to a home address; two files got 'anyone with the link' sharing; Microsoft posted about the Copilot app.",
+        "lt": "Išjungti numatytieji saugos nustatymai; koordinatoriaus pašto dėžutė persiunčia laiškus į asmeninį adresą; du failai bendrinami „bet kam, turinčiam nuorodą“; „Microsoft“ paskelbė apie „Copilot“ programėlę."
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "machineOn": true,
+      "events": [
+        {
+          "op": "append",
+          "file": "servicePrincipals.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "id": "6c1d2e3f-4a5b-4c6d-8e7f-90a1b2c3d4e5",
+            "accountEnabled": true,
+            "appDisplayName": "MeetingNotes Bot (fictional)",
+            "appId": "7d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6",
+            "appOwnerOrganizationId": "8e3f4a5b-6c7d-4e8f-90a1-b2c3d4e5f6a7",
+            "displayName": "MeetingNotes Bot (fictional)",
+            "publisherName": "MeetingNotes Inc (fictional)",
+            "servicePrincipalType": "Application",
+            "signInAudience": "AzureADMultipleOrgs",
+            "tags": [
+              "WindowsAzureActiveDirectoryIntegratedApp"
+            ],
+            "verifiedPublisher": {
+              "displayName": "MeetingNotes Inc (fictional)",
+              "verifiedPublisherId": "9100003",
+              "addedDateTime": "2025-05-01T08:00:00Z"
+            },
+            "appRoles": [],
+            "oauth2PermissionScopes": []
+          }
+        },
+        {
+          "op": "append",
+          "file": "oauth2PermissionGrants.json",
+          "path": [
+            "value"
+          ],
+          "value": {
+            "clientId": "6c1d2e3f-4a5b-4c6d-8e7f-90a1b2c3d4e5",
+            "consentType": "Principal",
+            "id": "Qa7bRc8dSe9fTg0h_SYNTHETIC_notes_coord",
+            "principalId": "07bb92e6-9915-4bbc-84ee-b522a485dfb1",
+            "resourceId": "82ca708c-5f27-4273-b438-37fe5d30cebd",
+            "scope": "User.Read Calendars.ReadWrite"
+          }
+        }
+      ],
+      "whatHappened": {
+        "en": "The coordinator connected a meeting-notes app (verified publisher, calendar access).",
+        "lt": "Koordinatorius prijungė susitikimų užrašų programėlę (patvirtintas leidėjas, prieiga prie kalendoriaus)."
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "machineOn": false,
+      "events": [],
+      "whatHappened": {
+        "en": "Computer off (holiday).",
+        "lt": "Kompiuteris išjungtas (atostogos)."
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "machineOn": true,
+      "events": [],
+      "whatHappened": {
+        "en": "Back after 10 days off. Longer than Microsoft keeps sign-in and audit logs on the free tier (7 days).",
+        "lt": "Grįžta po 10 dienų pertraukos. Tai ilgiau, nei „Microsoft“ nemokamame plane saugo prisijungimo ir audito žurnalus (7 dienas)."
+      }
+    }
+  ]
+}

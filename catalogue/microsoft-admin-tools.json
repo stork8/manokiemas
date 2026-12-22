@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "checked": "2026-12-06",
+  "note": "A short allowlist of Microsoft-owned admin or developer tools, matched by appId only, and only if appOwnerOrganizationId is also a documented Microsoft first-party tenant. These are not Outlook, Teams or other everyday Microsoft 365 services. The list is not claimed to be complete.",
+  "apps": [
+    {
+      "appId": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
+      "name": "Microsoft Graph Command Line Tools",
+      "alsoKnownAs": [
+        "Microsoft Graph PowerShell (default public client; same application ID — see sources and the unverified note)"
+      ],
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in",
+          "what": "Microsoft Learn lists Microsoft Graph Command Line Tools with this application ID."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/reference/cli/develop-mcp",
+          "what": "Microsoft Learn (Agent 365 CLI) says a command signs in as the Microsoft Graph Command Line Tools application with this ID."
+        }
+      ]
+    },
+    {
+      "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+      "name": "Graph Explorer",
+      "alsoKnownAs": [],
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in",
+          "what": "Microsoft Learn lists Graph Explorer with this application ID."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-consent-single-user",
+          "what": "Microsoft Learn uses this application ID as the Graph Explorer client in an official consent example."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "licence": "CC-BY-4.0",
+  "checked": "2026-12-06",
+  "note": "A Microsoft-owned (first-party) app is detected only by servicePrincipal.appOwnerOrganizationId matching one of these tenant IDs, never by display name. First-party Microsoft apps often have no verified-publisher badge. This list is not claimed to be complete.",
+  "tenants": [
+    {
+      "id": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+      "name": "Microsoft Services",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/understand-service-principal-creation-with-new-audit-log-properties",
+          "what": "Microsoft Learn says Microsoft-owned apps have an AppOwnerOrganizationId that matches this Microsoft services tenant ID."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/reference-office-365-application-contents",
+          "what": "Microsoft Learn says Microsoft first-party service principals are owned by the Microsoft Services tenant with this ID, and shows filtering on appOwnerOrganizationId."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in",
+          "what": "Microsoft Learn labels this ID as the Microsoft Services Microsoft Entra tenant ID when reading AppOwnerOrganizationId."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-faq",
+          "what": "Microsoft Learn (app governance FAQ) calls this the first-party app tenant owned by Microsoft."
+        }
+      ]
+    },
+    {
+      "id": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+      "name": "Microsoft",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in",
+          "what": "Microsoft Learn lists Microsoft Graph Command Line Tools and Graph Explorer as Microsoft tenant-owned applications under this tenant ID. The page says the table is some, but not all, such apps."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/cli/azure/microsoft-graph-migration",
+          "what": "Microsoft Learn (Azure CLI) refers to this ID as the Microsoft tenant."
+        }
+      ]
+    }
+  ]
+}
