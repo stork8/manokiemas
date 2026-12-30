@@ -48,7 +48,6 @@ which small organisations on Business Basic don't have.
 Needs Python 3.10 or newer. The tool uses only the standard library.
 
 ```bash
-cd prototype
 # Compare the two snapshots in the "week" scenario, print the report, write EN + LT HTML reports
 python3 -m appwatch compare --store fixtures/clinic-week --out-dir reports
 # Open reports/report.en.html (or report.lt.html) in any browser.

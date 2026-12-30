@@ -63,7 +63,6 @@ All screenshots are of the real running app (`python3 -m appwatch serve`) on mad
 Needs Python 3.10 or newer. Uses only the Python standard library.
 
 ```bash
-cd prototype
 python3 -m appwatch serve
 # then open http://127.0.0.1:8765/ in a browser
 ```
